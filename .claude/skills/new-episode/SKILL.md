@@ -1,16 +1,18 @@
 ---
 name: new-episode
-description: Make a new Guttu episode from a topic or script, from the first idea to the finished Reel, using the model library in this repository.
+description: Turn the maker's finished script into an animated episode. Works out which library models to reuse, which to build, and how to animate each shot. Does not write scripts, dialogue or sound effects.
 ---
 
-Make a new episode about: $ARGUMENTS
+The maker's input (a script, a file path, or an episode name): $ARGUMENTS
 
-1. Read PLAYBOOK.md, library/README.md and episodes/ep01_kabooter/ (script.md, scenes.py, episode.json).
-2. Run `python make.py new epNN_short_name`, using the next free number.
-3. Write script.md: the hook question, one true fact with a source, the disaster, and a last line that leads back to the hook. List which library models each shot uses and which new ones are needed. **Stop and wait for the user's OK.**
-4. Give the user the voice table for Google AI Studio (Devanagari text, English style, voice name). Ask for the clips in the episode's voice/ folder. Carry on with the shots while waiting.
-5. Add any missing model to library/ first, then build the shots in scenes.py. Run `scenes`, `web`, `check`, and look at build/contact_sheet.jpg.
-6. When the clips arrive: `clips`, set `at`, `timing` and `captions` in episode.json, `sound`, `check`. Fix every line marked TOO LONG.
-7. Show the user the contact sheet and offer `preview`. After their OK: `film`, then `finish`.
-8. Say you can't hear audio, and ask them to listen before posting.
-9. Commit the episode folder and any new library models. Push only if the user asks.
+The maker owns the script, dialogue and sound effects. You turn them into shots. Follow "Who decides what" in CLAUDE.md.
+
+1. **Get the script.** If the input has no script, ask for it and stop. Don't write one. Otherwise run `python make.py new epNN_short_name` and save the maker's text into script.md word for word.
+2. **Read** PLAYBOOK.md sections 3 to 6, library/README.md, and episodes/ep01_kabooter/.
+3. **Write build_sheet.md** using section 3 of the playbook: every character, prop and set with reuse, restyle, build new or simple shape; then every shot with its set, camera, movement and key frames. List questions and suggestions separately.
+4. **Show the maker** a short summary: what is reused, what is new, the questions. Stop for their OK.
+5. **Build missing models** into library/ (section 5). Show their preview pictures.
+6. **Animate** in scenes.py (section 4). Run `scenes`, `web`, `check` and look at build/contact_sheet.jpg yourself. Fix what looks wrong.
+7. **Voices and sounds** come from the maker, in voice/ and sounds/. Run `clips`, then fill in episode.json with their exact words and only the sounds they listed. Run `sound` and fix every line marked TOO LONG by stretching the shot.
+8. **Show the contact sheet** and offer `preview`. Ask them to listen, because you can't hear. After their OK: `film`, then `finish`.
+9. **Commit** the episode and any new models. Push only if asked.

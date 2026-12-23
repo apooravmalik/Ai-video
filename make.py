@@ -71,7 +71,7 @@ def main():
     if name == "new":
         to = ROOT / "episodes" / step
         shutil.copytree(ROOT / "episodes/_template", to)
-        return print(f"Created {to.relative_to(ROOT)}. Start with script.md")
+        return print(f"Created {to.relative_to(ROOT)}. The maker fills in script.md first.")
     from timeline import Episode
 
     ep = Episode(ROOT / "episodes" / name)

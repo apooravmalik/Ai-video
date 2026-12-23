@@ -1,30 +1,14 @@
 {
-  "title": "New episode",
+  "title": "Untitled",
   "fps": 30,
   "shots": [
-    {"id": "S1", "name": "1. Hook", "timing": [[0, 0], [75, 75]], "acting": {"flail": [0, 75]}},
-    {"id": "S2", "name": "2. Expert", "timing": [[0, 0], [60, 60]], "acting": {"mood": "smug", "blink": [28], "hits": [[9, 0.07], [43, 0.13]]}},
-    {"id": "S3", "name": "3. The fact", "studio": true, "timing": [[0, 0], [90, 90]], "acting": {}},
-    {"id": "S4", "name": "4. Punchline", "timing": [[0, 0], [75, 75]], "acting": {"mood": "fail", "blink": [30, 60], "hits": [[14, 0.12]]}}
+    {"id": "S1", "name": "1. Character", "timing": [[0, 0], [75, 75]], "acting": {"mood": "smug", "blink": [30, 60]}},
+    {"id": "S2", "name": "2. Studio", "studio": true, "timing": [[0, 0], [75, 75]], "acting": {}}
   ],
   "lines": {
-    "n1": {"file": "voice/01.wav", "who": "narr", "shot": "S1", "at": 1, "text": "", "height": 0.74, "captions": [[0, "Hook ka *sawaal?*"], [2.4, null]]},
-    "g2": {"file": "voice/02.wav", "who": "guttu", "shot": "S2", "at": 10, "text": "", "height": 0.74, "captions": [[0, "Main *expert* hoon"], [1.0, null]]},
-    "n3": {"file": "voice/03.wav", "who": "narr", "shot": "S3", "at": 1, "text": "", "height": 0.12, "captions": [[0, "Asli *fact*"], [2.8, null]]},
-    "g4": {"file": "voice/04.wav", "who": "guttu", "shot": "S4", "at": 26, "text": "", "height": 0.76, "captions": [[0, "Sab *plan* tha"], [1.4, null]]}
+    "l1": {"file": "voice/01.wav", "who": "guttu", "shot": "S1", "at": 5, "text": "", "height": 0.74, "captions": [[0, "(line 1 from the script)"], [2, null]]}
   },
-  "sound_words": [
-    {"text": "SNAP!", "at": ["S2", 42], "seconds": 0.55, "height": 0.76, "size": 150, "tilt": 7},
-    {"text": "PLOP!", "at": ["S4", 13], "seconds": 0.5, "height": 0.14, "size": 150, "tilt": -7}
-  ],
-  "music": {"sound": "music_loop", "gain": 1, "silent": [[["S4", 0], ["S4", 24]]], "softer": [[["S1", 0], ["S1", 74], 0.5]]},
-  "sounds": [
-    {"sound": "horn_short", "at": ["S1", 35], "gain": 0.3},
-    {"sound": "whoosh", "at": ["S2", 0, -0.12], "gain": 0.8},
-    {"sound": "coo", "at": ["S2", 2], "gain": 0.7},
-    {"sound": "snap", "at": ["S2", 42], "gain": 1.2},
-    {"sound": "whoosh_short", "at": ["S3", 0, -0.1], "gain": 0.55},
-    {"sound": "ding", "at": ["S3", 42], "gain": 0.5},
-    {"sound": "plop", "at": ["S4", 13], "gain": 1.2}
-  ]
+  "sound_words": [],
+  "music": {},
+  "sounds": []
 }

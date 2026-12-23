@@ -1,12 +1,12 @@
 # Guttu Studio playbook
 
-How to turn a new script into a finished Reel without building the same models twice.
+How to turn the maker's script into a finished Reel without building the same models twice.
 
-**The idea in one line:** models are built once and live in `library/`. An episode is only a script, some voice clips, and a list of what moves when.
+**The idea in one line:** the maker brings the script, dialogue and sounds. Claude Code reuses the models in `library/`, builds only what's missing, and animates it.
 
 | Folder | What it holds | Changes per episode? |
 |---|---|---|
-| `library/` | Finished Blender models, sets and sounds. See the [picture catalogue](library/README.md) | Only when you add something new |
+| `library/` | Finished Blender models, sets and sounds. See the [picture catalogue](library/README.md) | When a script needs something new |
 | `episodes/ep01_kabooter/` | Episode 1: script, voices, scenes and timing | One folder per episode |
 | `episodes/_template/` | A small working episode to copy | No |
 | `studio/` | The tools | Rarely |
@@ -14,69 +14,101 @@ How to turn a new script into a finished Reel without building the same models t
 
 ---
 
-## 1. Make a new episode
+## Who does what
 
-| Step | You do | Command | Time |
+| The maker | Claude Code |
+|---|---|
+| Writes the script | Reads it and never changes it |
+| Writes the dialogue and chooses or records the voices | Moves mouths and captions to match, word for word |
+| Chooses the sound effects and music, and where they go | Places them at the right frame, and adds nothing extra |
+| Approves the build sheet and the contact sheet | Decides which models to reuse or build, the shots, the cameras and the animation |
+| Listens to the final video | Can't hear, so it asks |
+
+If Claude has an idea or spots a problem, it goes under "Suggestions" or "Questions" in `build_sheet.md`. It is not used until the maker says yes.
+
+---
+
+## 1. Make an episode
+
+| Step | Who | What | Command |
 |---|---|---|---|
-| 1 | Create the folder | `python make.py new ep02_topic` | instant |
-| 2 | Write the script in `script.md` | | |
-| 3 | Record voices into `voice/` | `python make.py ep02_topic clips` lists lengths and pauses | |
-| 4 | Build the shots in `scenes.py` | `python make.py ep02_topic scenes` | under a minute |
-| 5 | Convert them for the web player | `python make.py ep02_topic web` | under a minute |
-| 6 | Fill in `episode.json`, then mix | `python make.py ep02_topic sound` | seconds |
-| 7 | Look at everything at once | `python make.py ep02_topic check` | about a minute |
-| 8 | Watch it live | `python make.py ep02_topic preview` | live |
-| 9 | Export and finish | `python make.py ep02_topic film`, then `finish` | 13 min for 30 s without a graphics card |
+| 1 | Maker | Write the script, in any layout | |
+| 2 | Claude | Create the folder and save the script word for word | `python make.py new ep02_name` |
+| 3 | Claude | Fill in `build_sheet.md`: models, shots, questions | |
+| 4 | Maker | Approve the build sheet | |
+| 5 | Claude | Build only the missing models, into `library/` | |
+| 6 | Claude | Animate the shots | `scenes`, `web`, `check` |
+| 7 | Maker | Add clips to `voice/` and any own effects to `sounds/` | |
+| 8 | Claude | Fit the shots to the voices, place the sounds | `clips`, `sound`, `check` |
+| 9 | Maker | Look, listen, ask for changes | `preview` |
+| 10 | Claude | Export | `film`, `finish` |
 
-The video lands in `episodes/ep02_topic/build/ep02_topic.mp4`. After changing one shot, repeat only that shot: `scenes S3`, `web S3`, `film S3`, then `finish`.
+Every command looks like `python make.py ep02_name scenes`. The video lands in `episodes/ep02_name/build/ep02_name.mp4`. After changing one shot, repeat only that shot: `scenes S3`, `web S3`, `film S3`, then `finish`.
 
-**With Claude Code:** type `/new-episode your topic` (section 10). **In a normal Claude chat:** attach this repository and say:
-
-> Read PLAYBOOK.md. Make a new episode about [topic]. Write the script first and wait for my OK. Use library models where you can, and tell me which new ones you need.
-
----
-
-## 2. The script formula
-
-Topics don't have to be about pigeons. Guttu is the host; the fact can be about anything odd.
-
-| Beat | Length | Job |
-|---|---|---|
-| Hook | 2-3 s | A silly question over the strangest picture in the episode |
-| "Main expert hoon" | 2-3 s | Guttu is wrong with total confidence |
-| The fact | 4-6 s | One true fact and one big number, in the grid studio |
-| The problem | 2-3 s | The number collides with reality |
-| The disaster | 5-7 s | Guttu tries it anyway |
-| Punchline | 4-6 s | "Sab plan tha. Agla sawaal..." and cut back to the hook |
-
-- Aim for 20-30 seconds and 50-60 spoken words.
-- Check the fact against a source and write the source in `script.md`.
-- Avoid stunts a child could copy, real brand logos, and jokes about harming cows.
-- Give every shot one idea. If you need the word "and", split it.
+**In Claude Code:** type `/new-episode` and paste your script, or give it a file path. **In a normal Claude chat:** attach this repository and say "Follow PLAYBOOK.md and build this script", then paste it.
 
 ---
 
-## 3. Voices (Google AI Studio)
+## 2. For the maker: what to put in the script
 
-Audio page, Gemini TTS. Generate **one line per clip**. Never paste timestamps or sound effects.
+Any layout works. The clearer these are, the closer the first version will be:
 
-| Character | Voice | Base style |
+- **Dialogue:** the exact words and who says them.
+- **What we see:** one main action per shot.
+- **Sound effects and when:** "crash when the auto lands", "silence, then one plop". Name a sound from `library/sounds/`, or put your own `.wav` in the episode's `sounds/` folder. Your file wins if the names match.
+- **Music:** the library loop, your own file, or none.
+- **Anything fixed:** colours, a character, something to avoid.
+
+**Voice clips:** one line per `.wav`, named `01.wav`, `02.wav` and so on. Don't trim or speed them up; shots stretch to fit.
+
+**Settings used for Episode 1 in Google AI Studio, if you want the same voices**
+
+| Character | Voice | Style |
 |---|---|---|
 | Narrator | Charon | curious, quick, like sharing a crazy fact with a friend |
 | Guttu | Algenib | smug, lazy, overconfident fake expert, slightly nasal |
 | Auto driver | Fenrir | panicking auto driver, high-pitched, shouting |
 
-- Write Hindi in **Devanagari**, English words included (एक्सपर्ट, लोकेशन). Captions stay in Hinglish.
-- Put the feeling in the **style** box, in English.
-- Pauses go in the text: `...` or `<short pause>`. Human sounds too: `<sigh>`, `<gasp>`.
-- For escalation, make separate clips with stronger styles.
-- Brand words may need Latin spelling. "Kabooter" worked where कबूट-अर did not.
-- Keep the best take even if it is long. The shot stretches to fit it (section 5).
-- Save as `voice/01_narrator_hook.wav` and so on, then run `clips`.
+Hindi in Devanagari gave the best pronunciation. Pauses go in the text (`...` or `<short pause>`), feelings in the style box.
 
 ---
 
-## 4. Building shots (`scenes.py`)
+## 3. For Claude: from script to build sheet
+
+**Step A. List everything visible.** Go line by line. Write down every character, prop, place and on-screen text, including things only implied. "Guttu calls Uber" needs a phone.
+
+**Step B. Decide for each one.** Take the first answer that fits:
+
+| Question | Decision |
+|---|---|
+| Is it in `library/README.md`? | **Reuse** it with `add()` |
+| Is it a library model with a different colour, size, number, screen or expression? | **Restyle** it: `studio_colour`, `set_text`, `screen`, `expression`, `scale` |
+| Is it on screen for under a second, far away, or a plain shape? | **Simple shape** in `scenes.py`: `ball`, `box`, `cyl`, `tube`, `label` |
+| Does it talk, act, fill the frame, or will it come back? | **Build new**, into the library (section 5) |
+| Can it be suggested without showing it? | Ask the maker: shadow, sound, or off-screen reaction |
+
+Guttu appears only if the script includes him. Never swap a character in the script for one that is easier.
+
+**Step C. Cut it into shots.** Start a new shot when the place changes, the speaker changes, or a new main action begins. Most shots last 2 to 5 seconds. Count about 2.5 spoken words a second until the clips arrive.
+
+**Step D. Choose the set and camera.**
+
+| Moment in the script | Set | Camera |
+|---|---|---|
+| Joke, dialogue, everyday life | `terrace`, or a new set | Medium, slow drift in |
+| Fact, number, comparison | `studio` | Straight on, object centred, slow slide |
+| Something goes wrong | `studio` in red, or outdoors | Wide enough to see it land, with a small shake |
+| High up, flying, falling | `skyline` lowered 9 to 14 units | Below the subject, looking up |
+| A claim or a reaction | Any | Fast push to the face, then hold |
+| Punchline | Same set as the setup | `punch_in`, or one still frame |
+
+**Step E. Write the build sheet** with frame numbers, for example "auto falls 16 to 28, plank tips 26 to 29, dust 27". Then stop for the maker's OK.
+
+---
+
+## 4. For Claude: how to animate
+
+### The tools
 
 Each shot is one function: begin, add models, animate, camera. `save()` writes the `.blend`, which you can open and adjust in Blender too.
 
@@ -109,16 +141,84 @@ def S3_fact():
 | `screen(phone, png)` | Phone screen. `phone_ui.py` draws one |
 | `label(text, loc, size)`, `pop_in(obj, frame)`, `dust(loc, frame)` | Big 3D text, pop-in, impact puffs |
 
-**Style rules**
+### Recipes
 
-- Always drift the camera a little. Push in fast on punchlines.
-- Things pop in with overshoot, then settle. Impacts get squash, dust and a small camera shake.
-- Terrace for jokes, blue studio for the fact, red for the problem, purple for maths.
-- Leave clear space for captions: around 74% down, or 12% from the top when something sits low. Instagram covers the bottom and right edge.
+Frames are source frames, 30 per second.
+
+| The script says | Do this |
+|---|---|
+| Appears, pops up | `pop_in()`: 0 to 115% in 7 frames, settle by 12 |
+| Falls and lands | 10 to 14 frames down, land 0.3 too low, bounce once, settle by +8. Add `dust()` and `auto_hits` or `hits` |
+| Hit, crash | Squash on the exact frame, camera target moves 0.18, -0.12, 0.06, 0 over 9 frames |
+| Thrown, launched | 2 or 3 frames of wind-up the other way, then 10 frames out with spin |
+| Flies, floats | Keys every 18 frames, 0.2 to 0.4 up and down, tilt 4 to 8 degrees the opposite way |
+| Struggles, panics | Small fast keys every 6 to 8 frames, or `flail` for the driver |
+| Looks, turns | Head first, body 4 frames later. Slow turns take 14 or more |
+| Thinks, is unsure | Hold still 15 frames, one blink, a small head tilt |
+| Talks | Set `who` on the line. The mouth and head move by themselves |
+| Counts, grows | `count()`, or scale over 30 frames and overshoot at the end |
+| Crowd, flock, many | `pigeon(detail="low")` or copies with different timing. Never all in step |
+| Realises, is shocked | 6 to 10 still frames, then change expression in one frame with a cut |
+| Silence, awkward pause | Freeze everything except the camera drift |
+
+### Rules that keep the style
+
+- One main movement at a time. Everything else stays quiet.
+- The camera always drifts a little. It moves fast only on a punchline.
+- Let every gag stay readable for at least half a second.
+- Put a movement 1 or 2 frames before its sound, never after.
+- Leave space for captions: around 74% down, or 12% from the top when something sits low. Instagram covers the bottom and right edge.
+- Look at the contact sheet yourself before showing it. Check cropped heads, captions over faces, objects floating or cutting into each other.
 
 ---
 
-## 5. Timing (`episode.json`)
+## 5. For Claude: building a new model
+
+New models go into `library/` first, so the next script can reuse them.
+
+**House style**
+
+- Rounded, glossy, toy-like. Built from simple shapes with soft edges.
+- Big head, about a third of the height. Big white eyes with small pupils. Short limbs.
+- One silhouette you recognise in black: a hat, a tool, an odd shape.
+- Three main colours at most, plus one bright accent. Matte skin or feathers, shiny metal and plastic.
+- About 3 units tall for a main character, facing -y, feet at z = 0.
+- An original design. No real brands, logos or known characters.
+
+**Part names matter.** Everything hangs from one empty called `NAME_root`. Anything that will move gets its own empty:
+
+| Empty | What happens by itself |
+|---|---|
+| `NAME_mouth_pivot` | Opens with the voice when a line has `"who": "name"` (lower case) |
+| `NAME_head_pivot` | Bobs with the voice |
+| `NAME_lid0_pivot`, `NAME_lid1_pivot` | Close on every `blink`. How far they turn: `"close": {"name": 1.3}` for half-open eyes, about 2.2 for wide-open ones. Check it is a full blink |
+| Any other `..._pivot` | Nothing: animate it with `key()` |
+
+Put the mouth pivot at the hinge, so turning it on x opens the jaw. `guttu()` and `drv()` in `studio/models.py` are the examples to follow.
+
+**Check it** in the preview picture, then in one test shot, before building the rest of the episode.
+
+**A model you downloaded or built in Blender**
+
+```
+python studio/add_model.py octopus.glb octopus characters --height 2 --about "Shy octopus" --credit "Name, CC BY 4.0, link"
+```
+
+It is scaled, centred, photographed and added to the catalogue. If it faces the wrong way, add `--turn 90`. Check that the licence allows commercial use, and always fill in `--credit`.
+
+**A model made in code** goes in `studio/models.py`, with one line in `studio/build_library.py`. Then run `python studio/build_library.py octopus`.
+
+**Editing in Blender:** open the file in `library/` and save it. Keep the collection name, the single root and the part names, because episodes find parts by name. A later `build_library.py` run would overwrite hand edits to that model.
+
+**In Blender's Asset Browser:** Preferences > File Paths > Asset Libraries > add the `library` folder. Every model then drags in with its picture.
+
+**Sounds:** drop a `.wav` in `library/sounds/` and use its file name. The existing ones were all generated by `studio/build_sounds.py`, so they need no licence.
+
+> Rule: if an episode needs a model that isn't here, add it to the library first and then use it. That is how the next episode gets cheaper.
+
+---
+
+## 6. For Claude: timing (`episode.json`)
 
 There are two clocks, and this is the one idea to learn:
 
@@ -143,32 +243,11 @@ Here output frames 8 to 72 play source frames 8 to 38. The picture slows while G
 | `punch_in` | Source frame | Fast push to a face; the phone slides away |
 
 - In captions `*stars*` make yellow and `+plus+` makes green. Show 1-3 words at a time.
-- `who` must be `guttu` for the beak to move, or `driver` for the driver's panic.
+- `who` is the character's name in lower case: `guttu`, `driver`, or a new one. Use `narr` for a voice we don't see.
 - `mood` must match the expression set in `scenes.py`, so blinks close fully.
 - Sounds can repeat: `every [count, seconds apart]`, `spread [count, seconds]`, `slowing [count, seconds]`. `pitch` above 1 is higher.
-- Music drops out in `silent`. Silence right before a punchline makes it land.
-
----
-
-## 6. Adding to the library
-
-**A model you downloaded or built in Blender**
-
-```
-python studio/add_model.py octopus.glb octopus characters --height 2 --about "Shy octopus" --credit "Name, CC BY 4.0, link"
-```
-
-It is scaled, centred, photographed and added to the catalogue. If it faces the wrong way, add `--turn 90`. Check that the licence allows commercial use, and always fill in `--credit`.
-
-**A model made in code** goes in `studio/models.py`, with one line in `studio/build_library.py`. Then run `python studio/build_library.py octopus`.
-
-**Editing in Blender:** open the file in `library/` and save it. Keep the collection name, the single root and the part names, because episodes find parts by name. A later `build_library.py` run would overwrite hand edits to that model.
-
-**In Blender's Asset Browser:** Preferences > File Paths > Asset Libraries > add the `library` folder. Every model then drags in with its picture.
-
-**Sounds:** drop a `.wav` in `library/sounds/` and use its file name. The existing ones were all generated by `studio/build_sounds.py`, so they need no licence.
-
-> Rule: if an episode needs a model that isn't here, add it to the library first and then use it. That is how the next episode gets cheaper.
+- Music drops out in `silent`, where the maker asks for silence.
+- `sounds`, `sound_words` and `music` hold only what the maker asked for.
 
 ---
 
@@ -284,17 +363,18 @@ The first time, follow the browser prompts to log in. It reads `CLAUDE.md` by it
 **4. Every new episode.** This repository includes a ready-made command:
 
 ```
-/new-episode Do octopuses really have three hearts?
+/new-episode my_script.md
 ```
 
-It writes the script and waits for your OK, gives you the voice lines for AI Studio, builds the shots from the library, and asks again before the long export.
+You can also paste the script straight after the command. Claude Code saves it untouched, plans which models to reuse or build, and shows you that plan. After your OK it builds and animates, and it asks again before the long export.
 
 **Useful things to say**
 
 | You want | Say |
 |---|---|
-| Faster joke | "In ep02, S4 drags. Shorten its timing by half a second and run check." |
+| Faster shot | "In ep02, S4 drags. Shorten its timing by half a second and run check." |
 | Different look | "Move the S3 camera closer and lower. Redo only S3." |
+| New sound | "Put my sounds/splash.wav where the bucket falls in S3." |
 | New voice take | "I replaced voice/07. Run clips and sound, and refit the captions." |
 | New model | "Add octopus.glb to the library as a character, 2 units tall, credit: ..." |
 | Save it | "Commit this episode and push." |

@@ -108,8 +108,11 @@ async function build(s) {
   const N = {}; // nodes moved by the acting layer, with their rest pose
   for (const n of ['Lid0','Lid1','Beak_low_pivot','Head_pivot','GUTTU_root','Wing_L_pivot','AUTO_root','DRIVER_head_pivot','DRIVER_arm_L_pivot','DRIVER_arm_R_pivot']) {
     const o = find(n); if (o) N[n] = {o, p:o.position.clone(), q:o.quaternion.clone(), s:o.scale.clone(), tr:!!meta.anim[n]?.t}; }
+  // Any other character talks and blinks if its empties are named NAME_mouth_pivot, NAME_head_pivot, NAME_lid..._pivot
+  const cast = [];
+  root.traverse(o => { const m = /^(.+?)_(mouth|head|lid\w*)_pivot/.exec(o.name); if (m && m[1] !== 'DRIVER') cast.push({o, who:m[1].toLowerCase(), part:m[2].slice(0, 3), q:o.quaternion.clone(), moved:Object.keys(meta.anim).some(k => meta.anim[k].t && find(k) === o)}); });
   const birds = Object.keys(meta.flap).filter(n => !/^Swarm/.test(n) && !meta.anim[n]).map(find).filter(Boolean).map(o => ({o, p:o.position.clone()}));
-  return {scene, root, rig, meta, tracks, flaps, swarms, N, birds, id:s.id, shot:s};
+  return {scene, root, rig, meta, tracks, flaps, swarms, N, cast, birds, id:s.id, shot:s};
 }
 
 /* ---------- acting layer: blinks, lip-sync, squash and shake on top of the blocked keys ---------- */
@@ -135,6 +138,11 @@ function act(S, f, t = f) {
   if (A.flail && f >= A.flail[0]) { const w = .35 + d * .4;
     spin(N.DRIVER_arm_L_pivot, Y, Math.sin(t * .8) * w); spin(N.DRIVER_arm_R_pivot, Y, Math.sin(t * .8 + 1.4) * w);
     spin(N.DRIVER_head_pivot, Y, Math.sin(t * .55) * .14); spin(N.DRIVER_head_pivot, X, -d * .22); }
+  for (const c of S.cast) {   // mouth opens with the voice, head bobs, lids close on each blink
+    if (!c.moved) c.o.quaternion.copy(c.q);
+    const e = env(c.who), a = c.part === 'mou' ? e * .6 : c.part === 'hea' ? -e * .09 : Math.min(1, b * 1.3) * (A.close?.[c.who] ?? 1.3);
+    c.o.quaternion.multiply(Q.setFromAxisAngle(X, a));
+  }
   S.birds.forEach((x, i) => x.o.position.set(x.p.x, x.p.y, x.p.z + Math.sin(t * 1.15 + i * 1.7) * .03));
 }
 function shake(S, f, t = f) { for (const [a, b, k] of S.shot.acting?.shake || []) if (f >= a && f <= b) { const e = k * Math.min(1, (f - a) / 4, (b - f) / 6); V.x += Math.sin(t * 2.1) * e; V.z += Math.sin(t * 2.9 + 1) * e; } }

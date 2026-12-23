@@ -1,19 +1,28 @@
-# Episode title (the silly question)
+<!-- THE MAKER WRITES THIS FILE. Claude reads it and never changes it.
+     Any layout works: paste your script as it is, or use the tables below. -->
 
-- **Real fact:**
-- **Source for the fact:**
-- **Disaster at the end:**
-- **Last line leads back to the hook:** yes / no
+# Title:
 
-| # | Who | Hindi text for AI Studio (Devanagari) | Style (English) | Caption (Hinglish) | Shot |
-|---|---|---|---|---|---|
-| 1 | Narrator | | curious, quick, like sharing a crazy fact with a friend | | S1 |
-| 2 | Guttu | मैं... एक्सपर्ट हूँ। | smug, lazy, overconfident fake expert, slightly nasal | Main expert hoon | S2 |
-| 3 | Narrator | | curious, clear, friendly | | S3 |
-| 4 | Guttu | सब प्लान था। | smug, completely calm after a disaster | Sab plan tha | S4 |
+## Dialogue
+<!-- The exact words. The voice clip number is the file name in voice/, such as 01.wav. -->
+
+| Clip | Character | Exact words | How it is said |
+|---|---|---|---|
+| 01 | | | |
 
 ## Shots
+<!-- What we see. As much or as little detail as you like. -->
 
-| Shot | Picture | Library models | New models needed | Sounds |
-|---|---|---|---|---|
-| S1 | | | | |
+| Shot | What happens | Clips | Sound effects, and when |
+|---|---|---|---|
+| S1 | | | |
+
+## Sound
+<!-- Your own files go in sounds/. Library sounds: library/sounds/. Write "none" for no music. -->
+
+- Music:
+
+## Must have, or must not have
+<!-- Anything fixed: a colour, a character, a caption style, something to avoid. -->
+
+-

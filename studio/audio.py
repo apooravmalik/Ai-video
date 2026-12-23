@@ -82,9 +82,10 @@ def mix(ep):
 
     # effects
     def put(name, t, gain, pitch):
-        files = sorted(SOUNDS.glob(f"{name}.wav")) or sorted(SOUNDS.glob(f"{name}_[0-9].wav"))
+        own = ep.dir / "sounds"  # the maker's own files come first
+        files = sorted(own.glob(f"{name}.wav")) or sorted(SOUNDS.glob(f"{name}.wav")) or sorted(SOUNDS.glob(f"{name}_[0-9].wav"))
         if not files:
-            raise SystemExit(f"No sound called {name!r}. See library/sounds/")
+            raise SystemExit(f"No sound called {name!r} in the episode's sounds/ folder or library/sounds/")
         y = load(files[rng.integers(len(files))]) * 2
         if pitch != 1:
             y = np.interp(np.arange(0, len(y) - 1, pitch), np.arange(len(y)), y)
@@ -92,7 +93,7 @@ def mix(ep):
         y = y[: max(0, n - i)]
         fx[i : i + len(y)] += y * gain
 
-    for s in ep.d["sounds"]:
+    for s in ep.d.get("sounds", []):
         t0, g, p = ep.time(s["at"]), s.get("gain", 0.5), s.get("pitch", 1)
         if "every" in s:  # [how many, seconds apart]
             times = [t0 + i * s["every"][1] for i in range(s["every"][0])]
@@ -108,7 +109,8 @@ def mix(ep):
     # music, with gaps for the jokes
     m = ep.d.get("music", {})
     if m.get("sound"):
-        loop = load(SOUNDS / f"{m['sound']}.wav")
+        own = ep.dir / "sounds" / f"{m['sound']}.wav"
+        loop = load(own if own.exists() else SOUNDS / f"{m['sound']}.wav")
         music = np.resize(loop, n) / np.sqrt(np.mean(loop**2)) * 0.03 * m.get("gain", 1)
         gate, ramp = np.ones(n), int(0.06 * SR)
         for a, b in m.get("silent", []):
@@ -123,7 +125,7 @@ def mix(ep):
     fx = np.tanh(fx * 0.9) * 0.30 * (1 - 0.6 * e)
     body, wide = voice * 1.15 + fx + music, np.roll(fx, int(0.012 * SR)) * 0.18
     o = np.stack([np.tanh(body + wide), np.tanh(body - wide)], 1)
-    o *= 0.89 / np.abs(o).max()
+    o *= 0.89 / max(np.abs(o).max(), 1e-6)
     o[-600:] *= np.linspace(1, 0, 600)[:, None]
     sf.write(ep.build / "mix.wav", o, SR)
     (ep.build / "web").mkdir(exist_ok=True)

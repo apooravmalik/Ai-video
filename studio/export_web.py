@@ -3,7 +3,7 @@
 Usage: python studio/export_web.py episodes/<name>
 """
 
-import json, sys
+import json, re, sys
 from PIL import Image, ImageDraw
 from core import *
 
@@ -151,6 +151,7 @@ def run(path, out):
         for o in O
         if o.name in anim
         or (o.type == "EMPTY" and "pivot" in o.name.lower() and "DRIVER" in o.name)
+        or (o.type == "EMPTY" and re.search(r"_(mouth|head|lid\w*)_pivot", o.name))  # any talking character
         or o.name
         in (
             "SWARMBIRD",

@@ -353,7 +353,7 @@ If an export stops, run the same command again and it carries on.
 
 ## 11. Using Claude Code
 
-Claude Code works directly in this folder: it edits the scenes, runs `make.py` and looks at the results. It needs a paid Claude plan or a Console account. Full instructions: https://code.claude.com/docs/en/setup
+Claude Code works directly in this folder: it edits the scenes, runs `make.py` and looks at the results, mostly through the agents in section 12. It needs a paid Claude plan or a Console account. Full instructions: https://code.claude.com/docs/en/setup
 
 **1. Install it**
 
@@ -417,3 +417,22 @@ You can also paste the script straight after the command. Claude Code saves it u
 - Push after every episode, so the library is always backed up.
 
 **From a phone or claude.ai:** attach this repository to a chat and use the same requests. Exports are slower there, because there is no graphics card. Voice downloads stay on the computer where Chrome runs, so attach those clips to the chat yourself.
+
+---
+
+## 12. Saving usage
+
+The main chat runs on Sonnet (`.claude/settings.json`) and directs. It hands work to four agents in `.claude/agents/`, one at a time.
+
+| Agent | Model | Job | When |
+|---|---|---|---|
+| `model-maker` | Opus | Builds one new model | Only if the library lacks it. You are told first |
+| `animator` | Sonnet | Animates the whole episode, redoes or stretches shots | After you approve the build sheet |
+| `voice-recorder` | Sonnet, low effort | Records and files the clips in AI Studio | After you approve the voice list |
+| `runner` | Haiku | Runs `make.py` commands | Clips, sound, check, film, finish |
+
+Opus is used only for new models, so reusing the library is the biggest saving.
+
+- Type `/clear` between episodes, so the last one isn't carried along.
+- Type `/usage` to see what uses the most.
+- Redo single shots, not everything: "Redo only S3."

@@ -7,6 +7,18 @@ Episode, and optionally which clips: $ARGUMENTS
 
 The maker owns the words, the voices and the feelings. You operate AI Studio for them. **If anything is unclear, stop and ask. Never guess a word, a voice or a feeling.**
 
+| Sections | Who |
+|---|---|
+| 1, the trial approval, 5 | Main chat |
+| 2 to 4, in the browser | `voice-recorder` agent |
+
+Run `voice-recorder` twice. Each time its task holds the approved voice list (clip number, character, voice, exact words, style) and the collect command, `.venv\Scripts\python.exe make.py <episode> collect NN` (Mac/Linux: `.venv/bin/python`).
+
+1. **Trial run:** name the first clip of each character. It records those and returns. The main chat asks the maker to listen.
+2. **Rest:** after the maker's OK, name the remaining clips.
+
+The voice-recorder can't ask the maker. Wherever this file says to ask, it stops and returns the question, and the main chat asks.
+
 ## 1. Before opening the browser
 
 1. Read the episode's script.md and library/cast.md.
@@ -28,7 +40,7 @@ The maker owns the words, the voices and the feelings. You operate AI Studio for
 
 ## 3. Record one trial per character first
 
-Record the first line of each character, collect it (step 4), then ask the maker to listen. You can't hear. Go on only when they like each voice.
+Record the first line of each character and collect it (step 4), then return. The main chat asks the maker to listen, because Claude can't hear. Go on only when they like each voice.
 
 ## 4. For every clip, in order
 
@@ -40,7 +52,7 @@ Record the first line of each character, collect it (step 4), then ask the maker
 6. Press **Download** once.
 7. **File it straight away,** before making the next one:
 
-   `python make.py <episode> collect 01`
+   `.venv\Scripts\python.exe make.py <episode> collect 01` (Mac/Linux: `.venv/bin/python`)
 
    It takes the newest download, saves it as voice/01.wav and prints the length. If it refuses, read the reason. Don't work around it by copying some other file.
 
@@ -48,9 +60,9 @@ Buttons move when the window changes size, so take a fresh screenshot instead of
 
 ## 5. Finish
 
-1. Run `python make.py <episode> clips` and compare it with the voice list. Every clip should be there, with a believable length. About 2.5 words a second is normal.
-2. Fill in `lines` in episode.json with the maker's exact words, run `sound`, and stretch any shot marked TOO LONG.
-3. Ask the maker to listen to all of it. To redo a line, record it again and run `collect 07 --replace`.
+1. Have `runner` run `clips` and compare it with the voice list. Every clip should be there, with a believable length. About 2.5 words a second is normal.
+2. Fill in `lines` in episode.json with the maker's exact words, have `runner` run `sound`, and have `animator` stretch any shot marked TOO LONG.
+3. Ask the maker to listen to all of it. To redo a line, run `voice-recorder` for that clip only, with `collect 07 --replace`.
 4. Add any newly approved voice to library/cast.md.
 
 ## Stop and ask when

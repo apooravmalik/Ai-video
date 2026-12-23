@@ -11,12 +11,13 @@ Read PLAYBOOK.md first, then library/README.md, then episodes/ep01_kabooter/ as 
 - Use only the sounds, sound words and music the maker asked for. Add nothing extra, not even a whoosh.
 - If there is no script yet, ask for it. Do not draft one.
 - If something is unclear, impossible, unsafe or looks factually wrong, ask in build_sheet.md under "Questions". Put ideas under "Suggestions" and leave them out until the maker says yes.
+- **Voice-over:** record it in Google AI Studio through Claude in Chrome. Follow `.claude/skills/record-voices/SKILL.md` exactly. Voices come from library/cast.md. If a word, voice, feeling or pronunciation is unclear, ask the maker before recording.
 - If a voice clip is longer than its shot, stretch the shot. Never cut or speed up the clip.
 
 ## Working rules
 
 - Never rebuild a model that is in library/. Load it with `add()`. New models go into the library first, then into the episode.
-- Order: read script.md, write build_sheet.md (get the maker's OK), new models, scenes, web, sound, check (look at build/contact_sheet.jpg), maker's OK, film, finish.
+- Order: read script.md, write build_sheet.md (get the maker's OK), new models, scenes, web, voices (record-voices), sound, check (look at build/contact_sheet.jpg), maker's OK, film, finish.
 - In a workspace without a graphics card: `export SOFTWARE_GL=1`, and `export CHROME=/usr/bin/google-chrome` if Playwright has no browser. The film step can take over 10 minutes: run it in the background and wait. It resumes if stopped.
 - `scenes`, `web` and `film` accept shot ids (S3), so redo only what changed.
 - You cannot hear audio. Say so, and ask the maker to listen.

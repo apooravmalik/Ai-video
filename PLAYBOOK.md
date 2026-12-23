@@ -19,7 +19,7 @@ How to turn the maker's script into a finished Reel without building the same mo
 | The maker | Claude Code |
 |---|---|
 | Writes the script | Reads it and never changes it |
-| Writes the dialogue and chooses or records the voices | Moves mouths and captions to match, word for word |
+| Writes the dialogue, chooses the voices, approves how they sound | Records them in Google AI Studio through Chrome, then matches mouths and captions word for word |
 | Chooses the sound effects and music, and where they go | Places them at the right frame, and adds nothing extra |
 | Approves the build sheet and the contact sheet | Decides which models to reuse or build, the shots, the cameras and the animation |
 | Listens to the final video | Can't hear, so it asks |
@@ -38,7 +38,8 @@ If Claude has an idea or spots a problem, it goes under "Suggestions" or "Questi
 | 4 | Maker | Approve the build sheet | |
 | 5 | Claude | Build only the missing models, into `library/` | |
 | 6 | Claude | Animate the shots | `scenes`, `web`, `check` |
-| 7 | Maker | Add clips to `voice/` and any own effects to `sounds/` | |
+| 7 | Claude | Record the voices in AI Studio through Chrome. Asks when a word, voice or feeling is unclear | `/record-voices ep02_name` |
+| | Maker | Approve one trial line per character. Add any own effects to `sounds/` | |
 | 8 | Claude | Fit the shots to the voices, place the sounds | `clips`, `sound`, `check` |
 | 9 | Maker | Look, listen, ask for changes | `preview` |
 | 10 | Claude | Export | `film`, `finish` |
@@ -59,9 +60,9 @@ Any layout works. The clearer these are, the closer the first version will be:
 - **Music:** the library loop, your own file, or none.
 - **Anything fixed:** colours, a character, something to avoid.
 
-**Voice clips:** one line per `.wav`, named `01.wav`, `02.wav` and so on. Don't trim or speed them up; shots stretch to fit.
+**Voices:** say who speaks, how they feel, and how to say any odd word. Claude Code then records the lines for you in Google AI Studio (section 7). Prefer your own recordings? Put them in `voice/` as `01.wav`, `02.wav` and so on, and it skips that step. Shots stretch to fit the clips.
 
-**Settings used for Episode 1 in Google AI Studio, if you want the same voices**
+**Voices so far** (the full list is in [library/cast.md](library/cast.md))
 
 | Character | Voice | Style |
 |---|---|---|
@@ -251,7 +252,24 @@ Here output frames 8 to 72 play source frames 8 to 38. The picture slows while G
 
 ---
 
-## 7. How Episode 1 was built
+## 7. For Claude: recording the voices
+
+Run `/record-voices ep02_name`. The exact steps are in `.claude/skills/record-voices/SKILL.md`; follow them in order. In short:
+
+1. Make a voice list from the script and `library/cast.md`. Ask about anything unclear, in one message, and get the maker's OK.
+2. Open AI Studio with **Claude in Chrome**, in the maker's own signed-in browser.
+3. Record **one trial line per character** and let the maker listen before doing the rest.
+4. For each clip: set voice, style and text, check a screenshot, Run, wait, Download.
+5. File each clip straight after its download: `python make.py ep02_name collect 01`. It refuses old, repeated or unfinished files, so clips can't get mixed up.
+6. Run `clips`, then `sound`, and stretch shots that are too short.
+
+**When in doubt, ask.** A wrong guess wastes a recording and the maker's limit. Never guess a word, a voice, a feeling or a pronunciation. Sign-ins, CAPTCHAs, terms and payments are always for the maker.
+
+To redo one line: `/record-voices ep02_name 07`, and say what was wrong with it.
+
+---
+
+## 8. How Episode 1 was built
 
 1. **Format:** studied a short 3D meme video. About 12 shots in 21 seconds, one true fact, absurd escalation, a loop.
 2. **Host:** designed Guttu with a silhouette you can recognise (kadhai, goggles, gamcha, chappals) and a tiffin that can hold a sponsor's product.
@@ -277,7 +295,7 @@ Here output frames 8 to 72 play source frames 8 to 38. The picture slows while G
 
 ---
 
-## 8. Before posting
+## 9. Before posting
 
 - [ ] Watched once on a phone, with sound, then once muted
 - [ ] The first second is strange, and the opening line is clear
@@ -290,7 +308,7 @@ Here output frames 8 to 72 play source frames 8 to 38. The picture slows while G
 
 ---
 
-## 9. Setting up a computer
+## 10. Setting up a computer
 
 You need Python 3.13, Node 20 or newer, ffmpeg and Git. A graphics card makes exporting much faster.
 
@@ -333,7 +351,7 @@ If an export stops, run the same command again and it carries on.
 
 ---
 
-## 10. Using Claude Code
+## 11. Using Claude Code
 
 Claude Code works directly in this folder: it edits the scenes, runs `make.py` and looks at the results. It needs a paid Claude plan or a Console account. Full instructions: https://code.claude.com/docs/en/setup
 
@@ -356,14 +374,27 @@ claude
 
 The first time, follow the browser prompts to log in. It reads `CLAUDE.md` by itself, so it already knows the rules of this repository.
 
-**3. First session.** Ask it to check the setup:
+**3. Connect Chrome, for the voices.** Install the [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) and sign in with the same Claude account. Sign in to [Google AI Studio](https://aistudio.google.com/generate-speech) in that browser too. Then start Claude Code like this:
 
-> Follow section 9 of PLAYBOOK.md and check that this computer can build Episode 1. Run scenes, web, sound and check, then show me the contact sheet. Fix anything that is missing.
+```powershell
+claude --chrome
+```
 
-**4. Every new episode.** This repository includes a ready-made command:
+- Use a paid Claude plan and log in with `/login`. An API key doesn't work for Chrome.
+- It works on Windows, Mac and Linux, but not inside WSL.
+- Run Claude Code **on the same computer** as that Chrome, so the downloads land where it can find them.
+- If it can't see the browser, type `/chrome` and choose "Reconnect extension".
+- It asks before acting on a new site. Allow aistudio.google.com.
+
+**4. First session.** Ask it to check the setup:
+
+> Follow section 10 of PLAYBOOK.md and check that this computer can build Episode 1. Run scenes, web, sound and check, then show me the contact sheet. Fix anything that is missing.
+
+**5. Every new episode.** This repository includes ready-made commands:
 
 ```
 /new-episode my_script.md
+/record-voices ep02_name
 ```
 
 You can also paste the script straight after the command. Claude Code saves it untouched, plans which models to reuse or build, and shows you that plan. After your OK it builds and animates, and it asks again before the long export.
@@ -375,7 +406,7 @@ You can also paste the script straight after the command. Claude Code saves it u
 | Faster shot | "In ep02, S4 drags. Shorten its timing by half a second and run check." |
 | Different look | "Move the S3 camera closer and lower. Redo only S3." |
 | New sound | "Put my sounds/splash.wav where the bucket falls in S3." |
-| New voice take | "I replaced voice/07. Run clips and sound, and refit the captions." |
+| New voice take | "/record-voices ep02 07. It sounds too calm, make him panic more." |
 | New model | "Add octopus.glb to the library as a character, 2 units tall, credit: ..." |
 | Save it | "Commit this episode and push." |
 
@@ -385,4 +416,4 @@ You can also paste the script straight after the command. Claude Code saves it u
 - It can't hear. You judge voices and sound.
 - Push after every episode, so the library is always backed up.
 
-**From a phone or claude.ai:** attach this repository to a chat and use the same requests. Exports are slower there, because there is no graphics card.
+**From a phone or claude.ai:** attach this repository to a chat and use the same requests. Exports are slower there, because there is no graphics card. Voice downloads stay on the computer where Chrome runs, so attach those clips to the chat yourself.

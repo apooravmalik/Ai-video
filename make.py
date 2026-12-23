@@ -1,6 +1,7 @@
 """Guttu Studio: one command for every step of an episode.
 
     python make.py new ep02_my_topic         start an episode from the template
+    python make.py ep02_my_topic collect 01  file the newest AI Studio download as voice/01.wav
     python make.py ep02_my_topic clips       list voice clip lengths and pauses
     python make.py ep02_my_topic scenes      build scenes/*.blend from the library      (add S3 for one shot)
     python make.py ep02_my_topic web         convert the scenes for the web player      (add S3 for one shot)
@@ -64,6 +65,43 @@ def film(ep, folder, w, h, step, start=0, end=None):
         raise SystemExit("Filming stopped early. Run the same command again: it carries on from where it stopped.")
 
 
+def collect(ep, args):
+    """File the newest voice download as voice/<clip>.wav. Refuses anything old, already filed or unfinished."""
+    import argparse, hashlib, time, wave
+
+    p = argparse.ArgumentParser(prog="make.py <episode> collect")
+    p.add_argument("clip", help="clip number from the script, such as 01")
+    p.add_argument("--from", dest="folder", type=Path, default=Path.home() / "Downloads")
+    p.add_argument("--replace", action="store_true", help="record this line again")
+    p.add_argument("--minutes", type=float, default=5, help="how recent the download must be")
+    a = p.parse_args(args)
+    to = ep.dir / "voice" / f"{Path(a.clip).stem}.wav"
+    if to.exists() and not a.replace:
+        raise SystemExit(f"{to.name} already exists. Add --replace to record it again.")
+    if not a.folder.is_dir():
+        raise SystemExit(f"No folder {a.folder}. Ask the maker where Chrome saves files, then use --from.")
+    if list(a.folder.glob("*.crdownload")):
+        time.sleep(3)
+    found = sorted(a.folder.glob("*.wav"), key=lambda f: f.stat().st_mtime)
+    if not found:
+        raise SystemExit(f"No .wav files in {a.folder}. Is Chrome on this computer, and saving here?")
+    new, age = found[-1], (time.time() - found[-1].stat().st_mtime) / 60
+    if age > a.minutes:
+        raise SystemExit(f"The newest .wav ({new.name}) is {age:.0f} minutes old, so this download did not arrive. Check Chrome.")
+    mark = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()
+    same = [f.name for f in to.parent.glob("*.wav") if mark(f) == mark(new)]
+    if same:
+        raise SystemExit(f"{new.name} is already filed as {same[0]}. The new clip was not downloaded. Check AI Studio.")
+    try:
+        with wave.open(str(new)) as w:
+            seconds = w.getnframes() / w.getframerate()
+    except (wave.Error, EOFError):
+        raise SystemExit(f"{new.name} is not finished or is not a WAV file. Wait a moment and try again.")
+    to.parent.mkdir(exist_ok=True)
+    shutil.copy2(new, to)
+    print(f"Saved voice/{to.name}  {seconds:.2f}s  (from {new.name})")
+
+
 def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
@@ -78,7 +116,9 @@ def main():
     steps = ["scenes", "web", "sound", "film", "finish"] if step == "all" else [step]
     for s in steps:
         print(f"== {s}")
-        if s == "clips":
+        if s == "collect":
+            collect(ep, only)
+        elif s == "clips":
             run(PY, "studio/audio.py", ep.dir, "--clips")
         elif s == "scenes":
             run(PY, ep.dir / "scenes.py", *only)

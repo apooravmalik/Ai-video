@@ -10,8 +10,8 @@ Makes short 3D comedy-fact videos in Hinglish, hosted by Guttu the pigeon.
 
 ## Start here
 
-1. Set up your computer: [playbook, section 9](PLAYBOOK.md#9-setting-up-a-computer)
-2. Set up Claude Code: [playbook, section 10](PLAYBOOK.md#10-using-claude-code)
+1. Set up your computer: [playbook, section 10](PLAYBOOK.md#10-setting-up-a-computer)
+2. Set up Claude Code: [playbook, section 11](PLAYBOOK.md#11-using-claude-code)
 3. In Claude Code, type `/new-episode` followed by your script or its file name
 
-**You write the script, the dialogue and the sound effects.** Claude Code decides which models to reuse or build, and animates it.
+**You write the script, the dialogue and the sound effects.** Claude Code decides which models to reuse or build, animates it, and records your dialogue in Google AI Studio with `/record-voices`.

@@ -13,6 +13,6 @@ The maker owns the script, dialogue and sound effects. You turn them into shots.
 4. **Show the maker** a short summary: what is reused, what is new, the questions. Stop for their OK.
 5. **Build missing models** into library/ (section 5). Show their preview pictures.
 6. **Animate** in scenes.py (section 4). Run `scenes`, `web`, `check` and look at build/contact_sheet.jpg yourself. Fix what looks wrong.
-7. **Voices and sounds** come from the maker, in voice/ and sounds/. Run `clips`, then fill in episode.json with their exact words and only the sounds they listed. Run `sound` and fix every line marked TOO LONG by stretching the shot.
+7. **Record the voices** in Google AI Studio with Claude in Chrome: follow .claude/skills/record-voices/SKILL.md. Skip this if the maker already put clips in voice/. Sound effects come from the script, the episode's sounds/ folder or library/sounds/. Run `clips`, then fill in episode.json with their exact words and only the sounds they listed. Run `sound` and fix every line marked TOO LONG by stretching the shot.
 8. **Show the contact sheet** and offer `preview`. Ask them to listen, because you can't hear. After their OK: `film`, then `finish`.
 9. **Commit** the episode and any new models. Push only if asked.

@@ -1,0 +1,139 @@
+"""Mix voices, effects and music, and write the beak movement for the player.
+
+Usage: python studio/audio.py episodes/<name>          mix
+       python studio/audio.py episodes/<name> --clips  list voice clip lengths and pauses
+"""
+
+import json, sys
+import numpy as np, soundfile as sf
+from pathlib import Path
+from scipy.signal import resample_poly, butter, sosfilt
+from timeline import Episode
+
+SR = 48000
+SOUNDS = Path(__file__).resolve().parent.parent / "library/sounds"
+
+
+def load(path):
+    y, r = sf.read(path)
+    y = y.mean(1) if y.ndim > 1 else y
+    return resample_poly(y, SR, r) if r != SR else y
+
+
+def speech(y, floor=0.05):
+    """Start and end of each stretch of speech, in seconds."""
+    h = SR // 100
+    e = np.array([np.sqrt(np.mean(y[i : i + h] ** 2)) for i in range(0, len(y) - h, h)])
+    on, out, i = e > max(0.012, floor * e.max()), [], 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[j : j + 12].any():
+                j += 1
+            out.append((round(i / 100, 2), round(j / 100, 2)))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def clips(ep):
+    for f in sorted((ep.dir / "voice").glob("*.wav")):
+        y = load(f)
+        print(f"{f.name:28s} {len(y) / SR:5.2f}s   speech at {speech(y)}")
+
+
+def mix(ep):
+    n = int(SR * ep.seconds)
+    rng = np.random.default_rng(1)
+    voice, fx, music = np.zeros(n), np.zeros(n), np.zeros(n)
+    talk, late = {s: {} for s in ep.shots}, []
+
+    # voices: even loudness, then the same clip drives the beak
+    for k, l in ep.lines.items():
+        path = ep.dir / l["file"]
+        if not path.exists():
+            print(f"  missing voice: {path}")
+            continue
+        y = sosfilt(butter(2, 80, "high", fs=SR, output="sos"), load(path))
+        loud = y[np.abs(y) > 0.02]
+        y = y / np.sqrt(np.mean(loud**2)) * 0.17 * l.get("gain", 1)
+        for a, b, g in l.get("quieten", []):
+            y[int(a * SR) : int(b * SR)] *= g
+        y = np.tanh(y * 1.4) / 1.4
+        y[-600:] *= np.linspace(1, 0, 600)
+        t, shot = ep.line_time(k), l["shot"]
+        i = int(t * SR)
+        end, stop = t + speech(y)[-1][1], ep.start[shot] + ep.length[shot] / ep.fps
+        print(
+            f"  {k:5s} {l['who']:7s} {t:6.2f} - {end:6.2f}s   shot {shot} ends {stop:6.2f}s{'   << TOO LONG' if end > stop + 0.1 else ''}"
+        )
+        if end > stop + 0.1:
+            late.append((k, shot, round((end - stop) * ep.fps) + 3))
+        y = y[: n - i]
+        voice[i : i + len(y)] += y
+        h = SR // ep.fps
+        e = np.array([np.sqrt(np.mean(y[j * h : (j + 1) * h] ** 2)) for j in range(len(y) // h)])
+        e = np.convolve(np.clip((e / np.percentile(e, 88) - 0.06) / 0.94, 0, 1), [0.2, 0.6, 0.2], "same")
+        row = talk[shot].setdefault(l["who"], [0] * (ep.length[shot] + 2))
+        for j, x in enumerate(e):
+            if round(l["at"]) + j < len(row):
+                row[round(l["at"]) + j] = round(float(x), 2)
+
+    # effects
+    def put(name, t, gain, pitch):
+        files = sorted(SOUNDS.glob(f"{name}.wav")) or sorted(SOUNDS.glob(f"{name}_[0-9].wav"))
+        if not files:
+            raise SystemExit(f"No sound called {name!r}. See library/sounds/")
+        y = load(files[rng.integers(len(files))]) * 2
+        if pitch != 1:
+            y = np.interp(np.arange(0, len(y) - 1, pitch), np.arange(len(y)), y)
+        i = max(0, int(t * SR))
+        y = y[: max(0, n - i)]
+        fx[i : i + len(y)] += y * gain
+
+    for s in ep.d["sounds"]:
+        t0, g, p = ep.time(s["at"]), s.get("gain", 0.5), s.get("pitch", 1)
+        if "every" in s:  # [how many, seconds apart]
+            times = [t0 + i * s["every"][1] for i in range(s["every"][0])]
+        elif "spread" in s:  # [how many, over how many seconds]
+            times = list(t0 + rng.uniform(0, s["spread"][1], s["spread"][0]))
+        elif "slowing" in s:  # [how many, over how many seconds]
+            times = [t0 + s["slowing"][1] * (i / s["slowing"][0]) ** 1.35 for i in range(s["slowing"][0])]
+        else:
+            times = [t0]
+        for t in times:
+            put(s["sound"], t, g * (rng.uniform(0.6, 1) if "spread" in s else 1), p)
+
+    # music, with gaps for the jokes
+    m = ep.d.get("music", {})
+    if m.get("sound"):
+        loop = load(SOUNDS / f"{m['sound']}.wav")
+        music = np.resize(loop, n) / np.sqrt(np.mean(loop**2)) * 0.03 * m.get("gain", 1)
+        gate, ramp = np.ones(n), int(0.06 * SR)
+        for a, b in m.get("silent", []):
+            gate[max(0, int(ep.time(a) * SR)) : int(ep.time(b) * SR)] = 0
+        for a, b, g in m.get("softer", []):
+            gate[int(ep.time(a) * SR) : int(ep.time(b) * SR)] *= g
+        c = np.cumsum(np.pad(gate, (ramp, 0), mode="edge"))
+        music *= (c[ramp:] - c[:-ramp]) / ramp
+
+    e = np.clip(np.sqrt(np.convolve(voice**2, np.ones(4800) / 4800, "same")) / 0.06, 0, 1)
+    music *= 1 - 0.55 * e
+    fx = np.tanh(fx * 0.9) * 0.30 * (1 - 0.6 * e)
+    body, wide = voice * 1.15 + fx + music, np.roll(fx, int(0.012 * SR)) * 0.18
+    o = np.stack([np.tanh(body + wide), np.tanh(body - wide)], 1)
+    o *= 0.89 / np.abs(o).max()
+    o[-600:] *= np.linspace(1, 0, 600)[:, None]
+    sf.write(ep.build / "mix.wav", o, SR)
+    (ep.build / "web").mkdir(exist_ok=True)
+    sf.write(ep.build / "web/mix.wav", o, SR, subtype="PCM_16")
+    (ep.build / "web/talk.json").write_text(json.dumps(talk))
+    print(f"  mixed {ep.seconds:.1f}s")
+    for k, shot, extra in late:
+        print(f"  FIX: line {k} runs past shot {shot}. Add about {extra} output frames to that shot's timing.")
+
+
+if __name__ == "__main__":
+    e = Episode(sys.argv[1])
+    clips(e) if "--clips" in sys.argv else mix(e)

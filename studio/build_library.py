@@ -1,0 +1,130 @@
+"""Rebuild library/*.blend from models.py. Only needed when a model's design changes.
+
+python studio/build_library.py            # everything
+python studio/build_library.py guttu auto # just these
+"""
+
+import json, sys, tempfile
+from core import *
+import models as M
+import lib
+
+BLANK = str(Path(tempfile.gettempdir()) / "blank_screen.png")
+M.Image.new("RGB", (710, 1530), (255, 247, 228)).save(BLANK)
+# name: (kind, builder, what it is, camera position, look-at point, lens)
+MODELS = {
+    "guttu": (
+        "characters",
+        M.guttu,
+        "The host. Four expressions, moving beak, eyelids, wings, goggles and tiffin.",
+        (-1.2, -8, 1.9),
+        (-0.1, 0, 1.6),
+        72,
+    ),
+    "driver": ("characters", M.driver, "Auto driver, torso up. Moving head and arms.", (-0.6, -4, 0.7), (0, 0, 0.42), 88),
+    "pigeon": (
+        "characters",
+        M.pigeon,
+        "Background bird at three detail levels. Wings flap by themselves.",
+        (-0.8, -5, 1.2),
+        (0, 0, 0.05),
+        58,
+    ),
+    "auto": ("props", M.auto, "Auto-rickshaw with the driver inside. Wheels turn.", (5.5, -7, 3), (0.1, 0, 0.95), 82),
+    "phone": ("props", lambda: M.phone(BLANK), "Phone. Any PNG goes on the screen.", (-0.9, -4, 0.3), (0, 0, 0), 68),
+    "scale": ("props", M.scale, "Weighing scale with a live number.", (-1.2, -6, 2.4), (0, 0, 0.2), 78),
+    "weight": ("props", M.weight, "Weight on a string with a live number.", (-0.6, -5, -0.4), (0, 0, -0.95), 92),
+    "seesaw": ("props", M.seesaw, "Seesaw. Tilt SEESAW_pivot to launch things.", (-2, -9, 3), (0, 0, 0.4), 62),
+    "counter": ("props", M.counter, "Five-digit spinning counter.", (-1.5, -9, 1.2), (0, 0, 0), 62),
+    "tower": ("props", M.tower, "Mobile tower with a platform to stand on.", (-3, -13, 2.4), (0, 0, 0.2), 62),
+    "logo": ("props", M.logo, "Kaboot-er logo: winged map pin in a kadhai.", (0, -6, 1.0), (0, 0, 0.82), 92),
+    "splat": (
+        "props",
+        lambda: M.splat("SPLAT_root", (0, 0, 0), 1, (0, 0, 0)),
+        "Bird splat. Pop its scale to land it.",
+        (-0.3, -2.2, 2.6),
+        (0, 0, 0),
+        88,
+    ),
+    "cloud": ("props", M.cloud, "One cartoon cloud.", (0, -14, 0), (0, 0, 0.1), 70),
+    "terrace": ("sets", M.set_terrace, "Rooftop with washing line, buildings and clouds.", (-0.75, -10, 2.6), (0, 0, 2.4), 36),
+    "studio": ("sets", M.set_studio, "Grid studio for facts. Any two colours.", (0, -10, 2.4), (0, 0, 2.4), 36),
+    "skyline": ("sets", M.set_skyline, "City seen from above. Lower its root to go higher.", (0, -12, 9), (0, 9, 2), 32),
+}
+
+
+def build(name, spec=None):
+    kind, make, about, eye, look, lens = spec or MODELS[name]
+    reset()
+    lib._birds.clear()
+    col = bpy.data.collections.new(name)
+    bpy.context.scene.collection.children.link(col)
+    bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children[name]
+    root = make()
+    bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection
+    parts = list(col.objects)
+    if name == "guttu":
+        lib.expression(lib.Model(root, parts), "smug")
+    # a lit camera view, kept outside the model's collection, so the file opens looking right
+    light(kind != "sets")
+    if kind != "sets":
+        bpy.ops.mesh.primitive_plane_add(
+            size=80,
+            location=(
+                0,
+                0,
+                (
+                    -1.7
+                    if name == "weight"
+                    else -6 if name in ("cloud", "tower", "counter", "phone") else -0.3 if name == "pigeon" else 0
+                ),
+            ),
+        )
+        fin(bpy.context.object, "Preview floor", mat("Preview floor", (0.30, 0.42, 0.72), 0.9))
+        bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 12, 0), rotation=(R(90), 0, 0))
+        fin(bpy.context.object, "Preview wall", mat("Preview floor", (0.30, 0.42, 0.72), 0.9))
+    cam(eye, look, lens)
+    setup(512, 512, 32)
+    bpy.context.scene.view_settings.exposure = -0.35 if kind != "sets" else 0
+    pic = LIBRARY / "previews" / f"{name}.jpg"
+    bpy.context.scene.render.image_settings.file_format = "JPEG"
+    shot(str(pic))
+    # show up in Blender's Asset Browser with a picture
+    col.asset_mark()
+    col.asset_data.description = about
+    col.asset_data.tags.new(kind)
+    im = M.Image.open(pic).convert("RGBA").resize((256, 256)).transpose(M.Image.FLIP_TOP_BOTTOM)
+    p = col.preview_ensure()
+    p.image_size = (256, 256)
+    p.image_pixels_float = [v / 255 for px in im.getdata() for v in px]
+    bpy.ops.file.pack_all()
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(LIBRARY / kind / f"{name}.blend"), compress=True)
+    moving = sorted(
+        {lib.base(o.name) for o in parts if o.type == "EMPTY"}
+        | {lib.base(o.name) for o in parts if o.type == "FONT" and not o.name.startswith(("Digit", "Comma"))}
+    )
+    print("BUILT", name, len(parts))
+    return dict(kind=kind, about=about, root=root.name, move_these=moving)
+
+
+def write_catalog(cat):
+    """library/README.md: the picture catalogue shown on GitHub."""
+    t = ["# Model library", "", "Load any of these in a shot with `add(\"name\")`. This page is written by `build_library.py` and `add_model.py`.", ""]
+    for kind in lib.KINDS:
+        t += [f"## {kind.title()}", "", "| Preview | Name | What it is | Parts you can move or edit |", "|---|---|---|---|"]
+        for n, c in sorted(cat.items()):
+            if c["kind"] == kind:
+                parts = ", ".join(f"`{p}`" for p in c["move_these"] if p != c["root"]) or "whole model only"
+                t.append(f"| <img src=\"previews/{n}.jpg\" width=\"140\"> | **{n}** | {c['about']} | {parts} |")
+        t.append("")
+    (LIBRARY / "README.md").write_text("\n".join(t), encoding="utf8")
+
+
+if __name__ == "__main__":
+    book = LIBRARY / "catalog.json"
+    cat = json.loads(book.read_text()) if book.exists() else {}
+    for n in sys.argv[1:] or MODELS:
+        cat[n] = build(n)
+    book.write_text(json.dumps(cat, indent=1))
+    write_catalog(cat)

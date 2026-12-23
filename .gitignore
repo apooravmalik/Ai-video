@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.blend1
+episodes/*/build/
+.DS_Store
+.venv/
+.claude/settings.local.json

@@ -1,0 +1,186 @@
+{
+  "title": "Kya 1,000 kabootar ek auto utha sakte hain?",
+  "fps": 30,
+  "shots": [
+    {"id": "S1", "name": "1. Hook", "timing": [[0, 0], [75, 75]], "acting": {}},
+    {
+      "id": "S2",
+      "name": "2. Expert",
+      "timing": [[0, 0], [8, 8], [72, 38], [96, 60]],
+      "acting": {"mood": "smug", "blink": [30, 58], "hits": [[9, 0.07], [43, 0.13]]}
+    },
+    {"id": "S3", "name": "3. The fact", "studio": true, "timing": [[0, 0], [165, 165]], "acting": {}},
+    {"id": "S4", "name": "4. The problem", "studio": true, "timing": [[0, 0], [90, 90]], "acting": {"auto_hits": [[28, 0.28]], "flail": [0, 90]}},
+    {
+      "id": "S5",
+      "name": "5. The answer",
+      "studio": true,
+      "timing": [[0, 0], [60, 60], [98, 89]],
+      "acting": {"mood": "shock", "blink": [22, 82, 86], "hits": [[72, 0.1]], "waving": 0.6}
+    },
+    {
+      "id": "S6",
+      "name": "6. Kaboot-er",
+      "timing": [[0, 0], [34, 34], [84, 51], [120, 72], [131, 83], [196, 118], [212, 135]],
+      "acting": {"mood": "idea", "blink": [16, 58, 102, 125, 170], "hits": [[8, 0.1], [48, 0.08]], "flail": [78, 135], "shake": [[24, 46, 0.018], [96, 116, 0.035]]}
+    },
+    {
+      "id": "S7",
+      "name": "7. Loop",
+      "timing": [[0, 0], [82, 82], [180, 128]],
+      "acting": {"mood": "smug", "blink": [12, 30, 50, 104, 142], "hits": [[22, 0.12]], "flail": [0, 129], "shake": [[0, 129, 0.008]]},
+      "punch_in": {"from": 74, "over": 7, "camera": [-1.3, -4.0, 1.55], "look": [-1.0, -0.45, 1.22]}
+    }
+  ],
+  "lines": {
+    "n1": {
+      "file": "voice/01_narrator_question.wav",
+      "who": "narr",
+      "shot": "S1",
+      "at": 0,
+      "text": "क्या हज़ार कबूतर... एक ऑटो उठा सकते हैं?",
+      "captions": [[0.05, "Kya *hazaar*"], [0.62, "*kabootar*"], [1.34, "ek *auto*"], [1.86, "utha sakte hain?"], [2.5, null]],
+      "height": 0.74
+    },
+    "g2": {
+      "file": "voice/02_guttu_expert.wav",
+      "who": "guttu",
+      "shot": "S2",
+      "at": 8,
+      "text": "मैं... एक्सपर्ट हूँ।",
+      "captions": [[0, "Main..."], [1.0, "*expert* hoon"], [2.25, null]],
+      "height": 0.74
+    },
+    "n3": {
+      "file": "voice/03_narrator_fact.wav",
+      "who": "narr",
+      "shot": "S3",
+      "at": 0.6,
+      "text": "एक कबूतर आराम से अपने वज़न का दस परसेंट उठा सकता है। यानी बस... पैंतीस ग्राम।",
+      "captions": [[0, "Ek *kabootar*"], [0.68, "aaram se"], [1.15, "apne *wazan* ka"], [1.72, "*das percent*"], [2.3, "utha sakta hai"], [3.5, "yaani bas..."], [4.22, "*paintees gram*"], [5.1, null]],
+      "height": 0.115
+    },
+    "n4": {
+      "file": "voice/04_narrator_aur_auto.wav",
+      "who": "narr",
+      "shot": "S4",
+      "at": 1,
+      "text": "और ऑटो?",
+      "captions": [[0, "Aur *auto?*"], [0.85, null]],
+      "height": 0.12
+    },
+    "n5": {
+      "file": "voice/05_narrator_360_kilo.wav",
+      "who": "narr",
+      "shot": "S4",
+      "at": 40,
+      "text": "तीन सौ साठ किलो!",
+      "captions": [[0, "Teen sau"], [0.68, "*saath kilo!*"], [1.6, null]],
+      "height": 0.12
+    },
+    "n6": {
+      "file": "voice/06_narrator_das_hazaar.wav",
+      "who": "narr",
+      "shot": "S5",
+      "at": 1,
+      "text": "मतलब, दस हज़ार से ज़्यादा कबूतर चाहिए!",
+      "captions": [[0, "Matlab"], [0.6, "+das hazaar+"], [1.36, "se zyada"], [1.95, "kabootar chahiye!"], [3.1, null]],
+      "height": 0.14
+    },
+    "g7": {
+      "file": "voice/07_guttu_kabooter.wav",
+      "who": "guttu",
+      "shot": "S6",
+      "at": 34,
+      "text": "पेश है... Kabooter!",
+      "captions": [[0, "Pesh hai..."], [1.64, "*Kaboot-er!*"], [3.0, null]],
+      "height": 0.47,
+      "size": 122
+    },
+    "d8": {
+      "file": "voice/08_driver_shout.wav",
+      "who": "driver",
+      "shot": "S6",
+      "at": 131,
+      "text": "भैया! ड्रॉप लोकेशन तो पूछ लो!",
+      "captions": [[0, "Bhaiya!"], [0.76, "*drop location*"], [1.5, "toh pooch lo!"], [2.4, null]],
+      "height": 0.19,
+      "gain": 1.12
+    },
+    "g9": {
+      "file": "voice/09_guttu_sab_plan.wav",
+      "who": "guttu",
+      "shot": "S7",
+      "at": 76,
+      "text": "(sigh) सब प्लान था।",
+      "captions": [[0.92, "Sab *plan* tha"], [2.02, null]],
+      "height": 0.76,
+      "quieten": [[0, 0.75, 0.6]]
+    },
+    "g10": {
+      "file": "voice/10_guttu_agla_sawaal.wav",
+      "who": "guttu",
+      "shot": "S7",
+      "at": 138,
+      "text": "अगला सवाल...",
+      "captions": [[0, "Agla *sawaal...*"], [1.42, null]],
+      "height": 0.76
+    }
+  },
+  "sound_words": [
+    {"text": "SNAP!", "at": ["S2", 42], "seconds": 0.6, "height": 0.76, "size": 150, "tilt": 7},
+    {"text": "BOOOING!", "at": ["S4", 28], "seconds": 0.36, "height": 0.12, "size": 170, "tilt": -6},
+    {"text": "CLANK!", "at": ["S6", 7], "seconds": 0.5, "height": 0.7, "size": 150, "tilt": 6},
+    {"text": "FADFADFAD!", "at": ["S6", 30, -0.15], "seconds": 0.2, "height": 0.3, "size": 120, "tilt": -4},
+    {"text": "PLOP!", "at": ["S7", 21], "seconds": 0.55, "height": 0.14, "size": 150, "tilt": -7},
+    {"text": "PLOP!", "at": ["S7", 55], "seconds": 0.4, "height": 0.14, "size": 130, "tilt": 6}
+  ],
+  "music": {
+    "sound": "music_loop",
+    "gain": 1,
+    "silent": [[["S4", 0], ["S4", 27]], [["S5", 66], ["S6", 0]], [["g7", 0.7], ["g7", 1.6]], [["S7", 0], ["S7", 72]]],
+    "softer": [[["S1", 0], ["S1", 74], 0.5]]
+  },
+  "sounds": [
+    {"sound": "flap", "at": ["S1", 0.6], "gain": 0.14, "every": [26, 0.095]},
+    {"sound": "horn_short", "at": ["S1", 35], "gain": 0.3},
+    {"sound": "horn_short", "at": ["S1", 72], "gain": 0.25},
+    {"sound": "whoosh", "at": ["S2", 0, -0.12], "gain": 0.8},
+    {"sound": "coo", "at": ["S2", 2], "gain": 0.7},
+    {"sound": "snap", "at": ["S2", 42], "gain": 1.2},
+    {"sound": "ding", "at": ["S2", 45], "gain": 0.25, "pitch": 1.8},
+    {"sound": "whoosh_short", "at": ["S3", 0, -0.1], "gain": 0.55},
+    {"sound": "pop", "at": ["S3", 4], "gain": 0.5},
+    {"sound": "flap", "at": ["S3", 62], "gain": 0.55, "every": [18, 0.18]},
+    {"sound": "whoosh", "at": ["S3", 66], "gain": 0.5},
+    {"sound": "pop", "at": ["S3", 80], "gain": 0.7, "pitch": 0.84},
+    {"sound": "ding", "at": ["S3", 86], "gain": 0.5},
+    {"sound": "ding", "at": ["S3", 122], "gain": 0.3, "pitch": 1.33},
+    {"sound": "whistle", "at": ["S4", 10], "gain": 0.7},
+    {"sound": "crash", "at": ["S4", 27], "gain": 0.9},
+    {"sound": "boing", "at": ["S4", 28], "gain": 0.75},
+    {"sound": "scream", "at": ["S4", 30], "gain": 0.35},
+    {"sound": "ding", "at": ["S4", 41], "gain": 0.3, "pitch": 0.75},
+    {"sound": "tick", "at": ["S5", 6], "gain": 0.55, "slowing": [46, 1.9]},
+    {"sound": "clank", "at": ["S5", 62], "gain": 0.35},
+    {"sound": "scratch", "at": ["S5", 66], "gain": 0.45},
+    {"sound": "whoosh_short", "at": ["S6", 0, -0.12], "gain": 0.55},
+    {"sound": "clank", "at": ["S6", 8], "gain": 0.9},
+    {"sound": "tick", "at": ["S6", 11], "gain": 0.35, "spread": [30, 0.7]},
+    {"sound": "rumble", "at": ["S6", 20], "gain": 0.55},
+    {"sound": "flap", "at": ["S6", 18], "gain": 0.48, "spread": [200, 5.6]},
+    {"sound": "ding", "at": ["g7", 1.68], "gain": 0.4, "pitch": 1.19},
+    {"sound": "ding", "at": ["g7", 1.76], "gain": 0.35, "pitch": 1.78},
+    {"sound": "ding", "at": ["S6", 80], "gain": 0.5, "pitch": 1.19},
+    {"sound": "ding", "at": ["S6", 84], "gain": 0.5, "pitch": 1.59},
+    {"sound": "horn_short", "at": ["S6", 90], "gain": 0.35},
+    {"sound": "whoosh_big", "at": ["S6", 108], "gain": 1.1},
+    {"sound": "wind", "at": ["S7", 0, 0.05], "gain": 0.45},
+    {"sound": "plop", "at": ["S7", 21], "gain": 1.2},
+    {"sound": "pop", "at": ["S7", 38], "gain": 0.4, "pitch": 1.2},
+    {"sound": "ding", "at": ["S7", 40], "gain": 0.4, "pitch": 1.19},
+    {"sound": "plop", "at": ["S7", 55], "gain": 1.2},
+    {"sound": "sad", "at": ["S7", 58], "gain": 0.35},
+    {"sound": "whoosh_short", "at": ["S7", 73], "gain": 0.5}
+  ]
+}

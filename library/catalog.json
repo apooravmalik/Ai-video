@@ -1,0 +1,158 @@
+{
+ "guttu": {
+  "kind": "characters",
+  "about": "The host. Four expressions, moving beak, eyelids, wings, goggles and tiffin.",
+  "root": "GUTTU_root",
+  "move_these": [
+   "Beak_low_pivot",
+   "Beak_top_pivot",
+   "DABBA_sponsor_slot",
+   "Foot",
+   "GUTTU_root",
+   "Goggles_pivot",
+   "Head_pivot",
+   "Kadhai_pivot",
+   "Wing_L_pivot",
+   "Wing_R_pivot"
+  ]
+ },
+ "driver": {
+  "kind": "characters",
+  "about": "Auto driver, torso up. Moving head and arms.",
+  "root": "DRIVER_root",
+  "move_these": [
+   "DRIVER_arm_L_pivot",
+   "DRIVER_arm_R_pivot",
+   "DRIVER_head_pivot",
+   "DRIVER_root"
+  ]
+ },
+ "pigeon": {
+  "kind": "characters",
+  "about": "Background bird at three detail levels. Wings flap by themselves.",
+  "root": "PIGEON_LIB_root",
+  "move_these": [
+   "PIGEON_LIB_root"
+  ]
+ },
+ "auto": {
+  "kind": "props",
+  "about": "Auto-rickshaw with the driver inside. Wheels turn.",
+  "root": "AUTO_root",
+  "move_these": [
+   "AUTO_root",
+   "DRIVER_arm_L_pivot",
+   "DRIVER_arm_R_pivot",
+   "DRIVER_head_pivot",
+   "DRIVER_root",
+   "Plate text",
+   "WHEEL_front_pivot",
+   "WHEEL_rear_pivot"
+  ]
+ },
+ "phone": {
+  "kind": "props",
+  "about": "Phone. Any PNG goes on the screen.",
+  "root": "PHONE_root",
+  "move_these": [
+   "PHONE_root"
+  ]
+ },
+ "scale": {
+  "kind": "props",
+  "about": "Weighing scale with a live number.",
+  "root": "SCALE_root",
+  "move_these": [
+   "LED",
+   "SCALE_root"
+  ]
+ },
+ "weight": {
+  "kind": "props",
+  "about": "Weight on a string with a live number.",
+  "root": "WEIGHT_root",
+  "move_these": [
+   "WEIGHT_root",
+   "Weight text"
+  ]
+ },
+ "seesaw": {
+  "kind": "props",
+  "about": "Seesaw. Tilt SEESAW_pivot to launch things.",
+  "root": "SEESAW_root",
+  "move_these": [
+   "SEESAW_pivot",
+   "SEESAW_root"
+  ]
+ },
+ "counter": {
+  "kind": "props",
+  "about": "Five-digit spinning counter.",
+  "root": "COUNTER_root",
+  "move_these": [
+   "COUNTER_root",
+   "WHEEL1_pivot",
+   "WHEEL2_pivot",
+   "WHEEL3_pivot",
+   "WHEEL4_pivot",
+   "WHEEL5_pivot"
+  ]
+ },
+ "tower": {
+  "kind": "props",
+  "about": "Mobile tower with a platform to stand on.",
+  "root": "TOWER_root",
+  "move_these": [
+   "TOWER_root"
+  ]
+ },
+ "logo": {
+  "kind": "props",
+  "about": "Kaboot-er logo: winged map pin in a kadhai.",
+  "root": "KABOOTER_logo",
+  "move_these": [
+   "KABOOTER_logo",
+   "Pin kadhai"
+  ]
+ },
+ "splat": {
+  "kind": "props",
+  "about": "Bird splat. Pop its scale to land it.",
+  "root": "SPLAT_root",
+  "move_these": [
+   "SPLAT_root"
+  ]
+ },
+ "cloud": {
+  "kind": "props",
+  "about": "One cartoon cloud.",
+  "root": "CLOUD_root",
+  "move_these": [
+   "CLOUD_root"
+  ]
+ },
+ "terrace": {
+  "kind": "sets",
+  "about": "Rooftop with washing line, buildings and clouds.",
+  "root": "TERRACE_root",
+  "move_these": [
+   "TERRACE_root"
+  ]
+ },
+ "studio": {
+  "kind": "sets",
+  "about": "Grid studio for facts. Any two colours.",
+  "root": "STUDIO_root",
+  "move_these": [
+   "STUDIO_root"
+  ]
+ },
+ "skyline": {
+  "kind": "sets",
+  "about": "City seen from above. Lower its root to go higher.",
+  "root": "SKYLINE_root",
+  "move_these": [
+   "SKYLINE_root"
+  ]
+ }
+}

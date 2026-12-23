@@ -1,0 +1,108 @@
+"""Captions, and the final assembly of frames + captions + sound.
+
+In episode.json, *stars* make a word yellow and +plus signs+ make it green.
+"""
+
+import json, re, subprocess, sys
+from PIL import Image, ImageDraw, ImageFont
+from timeline import Episode
+from pathlib import Path
+
+FONT = str(Path(__file__).resolve().parent.parent / "assets/fonts/Baloo2-ExtraBold.ttf")
+WHITE, YELLOW, GREEN, ORANGE, INK = (255, 255, 255), (255, 208, 40), (125, 255, 115), (255, 150, 40), (18, 19, 31)
+
+
+def words(s):
+    out = []
+    for part in re.findall(r"\*[^*]+\*|\+[^+]+\+|[^*+]+", s):
+        out.append((part.strip("*"), YELLOW) if part[0] == "*" else (part.strip("+"), GREEN) if part[0] == "+" else (part, WHITE))
+    return out
+
+
+def events(ep):
+    """Every caption as (start, end, [(text, colour)], height 0-1, size, tilt)."""
+    E = []
+    for k, l in ep.lines.items():
+        t, c = ep.line_time(k), l.get("captions", [])
+        for (a, text), (b, _) in zip(c, c[1:]):
+            if text:
+                E.append((t + a, t + b, words(text), l.get("height", 0.74), l.get("size", 116), 0))
+    for w in ep.d.get("sound_words", []):
+        t = ep.time(w["at"])
+        E.append(
+            (t, t + w.get("seconds", 0.5), [(w["text"], ORANGE)], w.get("height", 0.14), w.get("size", 150), w.get("tilt", -5))
+        )
+    return E
+
+
+def draw(parts, size, width):
+    font = ImageFont.truetype(FONT, size)
+    while sum(font.getlength(t) for t, _ in parts) > width - 120:
+        size -= 4
+        font = ImageFont.truetype(FONT, size)
+    st = round(size * 0.11)
+    im = Image.new("RGBA", (int(sum(font.getlength(t) for t, _ in parts)) + 4 * st + 40, int(size * 1.7) + 4 * st), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for dy, shadow in ((round(size * 0.07), True), (0, False)):
+        x = 2 * st + 20
+        for t, colour in parts:
+            d.text((x, st + dy), t, font=font, fill=INK if shadow else colour, stroke_width=st, stroke_fill=INK)
+            x += font.getlength(t)
+    return im
+
+
+class Captions:
+    def __init__(self, ep, size=(1080, 1920)):
+        self.w, self.h = size
+        self.items = [(a, b, draw(p, s, self.w), y, r) for a, b, p, y, s, r in events(ep)]
+
+    def on(self, im, t):
+        for a, b, pic, y, tilt in self.items:
+            if a <= t < b:
+                u = int((t - a) * 30)
+                k = [0.62, 0.95, 1.1, 1.04][u] if u < 4 else 1  # pop in
+                q = pic.resize((int(pic.width * k), int(pic.height * k)), Image.LANCZOS)
+                if tilt:
+                    q = q.rotate(tilt, Image.BICUBIC, expand=True)
+                im.paste(q, ((self.w - q.width) // 2, int(self.h * y) - q.height // 2), q)
+        return im
+
+
+def finish(ep, name):
+    cap, out = Captions(ep), ep.build / name
+    tmp = out.with_name("part_" + name)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(ep.fps), "-i", "-"]
+    cmd += [
+        "-i",
+        str(ep.build / "mix.wav"),
+        "-map",
+        "0:v",
+        "-map",
+        "1:a",
+        "-vf",
+        "scale=out_color_matrix=bt709",
+        "-colorspace",
+        "bt709",
+    ]
+    cmd += ["-c:v", "libx264", "-crf", "18", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k"]
+    p = subprocess.Popen(cmd + ["-shortest", "-movflags", "+faststart", str(tmp)], stdin=subprocess.PIPE)
+    for i in range(ep.frames):
+        im = Image.open(ep.build / f"frames/{i:04d}.jpg").convert("RGB")
+        p.stdin.write(cap.on(im, (i + 0.5) / ep.fps).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise SystemExit("ffmpeg failed")
+    tmp.replace(out)
+    print("VIDEO", out)
+
+
+def sheet(ep, folder="check", cols=12):
+    """One picture showing the whole episode with captions, for a quick look."""
+    files = sorted((ep.build / folder).glob("*.jpg"))
+    cap, w = Captions(ep), 150
+    im = Image.new("RGB", (cols * w, -(-len(files) // cols) * 267))
+    for i, f in enumerate(files):
+        p = cap.on(Image.open(f).convert("RGB").resize((1080, 1920)), (int(f.stem) + 0.5) / ep.fps)
+        im.paste(p.resize((w - 2, 265)), (i % cols * w, i // cols * 267))
+    im.save(ep.build / "contact_sheet.jpg", quality=90)
+    print("SHEET", ep.build / "contact_sheet.jpg")

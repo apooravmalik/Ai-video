@@ -1,0 +1,263 @@
+"""What an episode uses: load finished models from library/ and animate them.
+
+from lib import *
+begin(90)                                  # a 90-frame shot
+add("studio")
+g = add("guttu", loc=(0, 0, 0))
+expression(g, "shock")
+key(g["Head_pivot"], 1, rot=(0, 0, R(20)))
+"""
+
+import re, sys
+from PIL import Image, ImageDraw, ImageFont
+from core import *
+
+KINDS = ("characters", "props", "sets")
+
+
+def base(name):
+    return re.sub(r"\.\d{3}$", "", name)
+
+
+class Model:
+    """A loaded model. model.root moves all of it; model["Part name"] finds one part."""
+
+    def __init__(self, root, parts):
+        self.root, self.parts = root, parts
+
+    def __getitem__(self, name):
+        for o in self.parts:
+            if o.name == name or base(o.name) == name:
+                return o
+        raise KeyError(f"{name!r} is not in {self.root.name}. Parts: {sorted({base(o.name) for o in self.parts})}")
+
+    def all(self, prefix):
+        return [o for o in self.parts if o.name.startswith(prefix)]
+
+
+def add(name, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
+    """Load library/<kind>/<name>.blend into the scene. `rot` is in degrees."""
+    path = next((LIBRARY / k / f"{name}.blend" for k in KINDS if (LIBRARY / k / f"{name}.blend").exists()), None)
+    if not path:
+        have = sorted(p.stem for k in KINDS for p in (LIBRARY / k).glob("*.blend"))
+        raise FileNotFoundError(f"No model called {name!r}. The library has: {', '.join(have)}")
+    with bpy.data.libraries.load(str(path), link=False) as (src, dst):
+        dst.collections = [c for c in src.collections if c == name]
+    col = dst.collections[0]
+    parts = list(col.objects)
+    for o in parts:
+        bpy.context.scene.collection.objects.link(o)
+    bpy.data.collections.remove(col)
+    root = next(o for o in parts if o.parent is None)
+    root.location, root.scale = loc, (scale,) * 3 if not hasattr(scale, "__len__") else scale
+    root.rotation_euler = [R(a) for a in rot]
+    if parent:
+        root.parent = parent.root if isinstance(parent, Model) else parent
+    bpy.context.view_layer.update()
+    return Model(root, parts)
+
+
+# ---------- Guttu ----------
+EXPRESSIONS = {
+    "smug": dict(lid=(0.16, -0.06), tilt=0.1, brow=(-0.02, 0.035), pup=0.095, open=0.05, look=(0, 0)),
+    "idea": dict(lid=(-0.95, -0.95), tilt=-0.1, brow=(0.04, 0.04), pup=0.12, open=0.34, look=(0.02, 0.05)),
+    "shock": dict(lid=(-1.5, -1.5), tilt=0, brow=(0.045, 0.045), pup=0.05, open=0.55, look=(0, 0)),
+    "fail": dict(lid=(0.1, 0.3), tilt=-0.25, brow=(-0.03, -0.03), pup=0.085, open=0.12, look=(-0.03, -0.05)),
+}
+
+
+def _feathers(g, wing, pointing):
+    sizes = [0.34, 0.24, 0.22, 0.2] if pointing else [0.25, 0.28, 0.26, 0.22]
+    for i, L in enumerate(sizes):
+        a = (-0.15 if i == 0 else 0.12 + 0.27 * i) if pointing else -0.33 + 0.22 * i
+        o = g[f"{wing} feather{i + 1}"]
+        o.location = (
+            Vector((-0.09 + 0.06 * i, -0.005 * i, 0.6 - (0.05 * i if pointing else 0)))
+            + Vector((math.sin(a), 0, math.cos(a))) * L * 0.6
+        )
+        o.scale, o.rotation_euler = (0.075, 0.06, L * 0.85), (0, a, 0)
+
+
+def expression(g, name):
+    """Set Guttu's face and wings: smug, idea, shock or fail. Call before adding animation keys."""
+    e, r = EXPRESSIONS[name], 0.225
+    for k, sx in enumerate((-1, 1)):
+        c = Vector((sx * 0.225, -0.37, 0.12))
+        d = Vector((-sx * 0.10 + e["look"][0] / r, -1, e["look"][1] / r)).normalized()
+        q, p = d.to_track_quat("Z", "Y").to_euler(), e["pup"]
+        for part, dist, size in (("Iris", 0.905, (p * 1.65, p * 1.65, 0.034)), ("Pupil", 1.0, (p, p, 0.026))):
+            o = g[f"{part}{k}"]
+            o.location, o.rotation_euler, o.scale = c + d * r * dist, q, size
+        g[f"Glint{k}"].location = c + d * r * 1.10 + Vector((-0.035, 0, 0.045))
+        g[f"Lid{k}"].rotation_euler = (e["lid"][k], sx * e["tilt"], 0)
+        b = g[f"Brow{k}"]
+        b.location, b.rotation_euler = c + Vector((sx * 0.02, -0.15, 0.275 + e["brow"][k])), (0, sx * e["tilt"] * 1.6, 0)
+    op = e["open"]
+    g["Beak_top_pivot"].rotation_euler.x, g["Beak_low_pivot"].rotation_euler.x = -op * 0.25, op
+    show = op > 0.1
+    g["Mouth"].scale = (0.115, 0.12, 0.03 + op * 0.13) if show else (0.001,) * 3
+    g["Tongue"].location, g["Tongue"].rotation_euler.x = (0, -0.62, -0.12 - op * 0.16), op * 0.8
+    g["Tongue"].scale = (0.07, 0.12, 0.025) if show else (0.001,) * 3
+    g["Wing_R_pivot"].rotation_euler = (R(18), R(-55 if name == "shock" else -152), 0)
+    g["Wing_L_pivot"].rotation_euler = (R(14), R(140 if name == "fail" else 38), 0)
+    _feathers(g, "Wing_L", name != "shock")
+    bpy.context.view_layer.update()
+
+
+def goggles_down(g, frame):
+    """Snap the goggles from the helmet onto Guttu's eyes at `frame`."""
+    p = g["Goggles_pivot"]
+    up_loc, up_rot = tuple(p.location), p.rotation_euler.copy()
+    key(p, 1, up_loc, up_rot, 1)
+    key(p, frame - 5, up_loc, up_rot, 1)
+    key(p, frame, (0, 0.05, 0.18), (R(28), 0, 0), 1.36)
+    strap = g["Goggle_strap_down"]
+    hide(strap, 1, True)
+    hide(strap, frame - 1, True)
+    hide(strap, frame, False)
+
+
+def dabba_open(g, frame):
+    """Blow the lid off the tiffin at `frame`."""
+    for o in [g["Lid"], g["Knob"]]:
+        l = o.location.copy()
+        key(o, 1, tuple(l))
+        key(o, frame, tuple(l))
+        key(o, frame + 8, (l.x - 0.5, l.y - 0.2, l.z + 1.1), (R(70), R(40), 0))
+        key(o, frame + 18, (l.x - 1.6, l.y - 0.3, l.z - 0.9), (R(200), R(90), 0))
+
+
+# ---------- small pigeons ----------
+_birds = {}
+
+
+def pigeon(name="Pigeon", loc=(0, 0, 0), scale=1.0, phase=0.0, rot=(0, 0, 0), parent=None, detail="mid"):
+    """A flapping background bird. detail: high (close-up), mid, low (hundreds of them)."""
+    if detail not in _birds:
+        m = add("pigeon")
+        for d in ("high", "mid", "low"):
+            _birds[d] = m[f"Pigeon_{d}"].data.copy()
+            _birds[d].use_fake_user = True
+        for o in m.parts:
+            bpy.data.objects.remove(o)
+    src = _birds[detail]
+    o = bpy.data.objects.new(name, src.copy())
+    bpy.context.collection.objects.link(o)
+    keys = o.data.shape_keys
+    if keys.animation_data:
+        keys.animation_data_clear()
+    d = keys.key_blocks["Wings down"].driver_add("value").driver
+    d.type, d.expression = "SCRIPTED", f"0.5+0.5*sin(frame*1.15+{phase:.2f})"
+    o.location, o.scale, o.rotation_euler = loc, (scale,) * 3, [R(a) for a in rot]
+    if parent:
+        o.parent = parent.root if isinstance(parent, Model) else parent
+    return o
+
+
+def flock_text(lines, width=8.3, top=14.1, y=7.5, form=(24, 46), step=0.13, size=0.27, seed=8):
+    """A cloud of pigeons that forms words in the sky between two frames."""
+    pts, font, z = [], ImageFont.truetype(FONT, 200), top
+    pics = []
+    for t in lines:
+        b = font.getbbox(t)
+        im = Image.new("L", (b[2] - b[0], b[3] - b[1]))
+        ImageDraw.Draw(im).text((-b[0], -b[1]), t, font=font, fill=255)
+        pics.append(im)
+    k = width / max(i.width for i in pics)
+    for im in pics:
+        for a in range(int(im.width * k / step) + 1):
+            for c in range(int(im.height * k / step) + 1):
+                if im.getpixel((min(im.width - 1, int(a * step / k)), min(im.height - 1, int(c * step / k)))) > 120:
+                    pts.append(
+                        (a * step - im.width * k / 2 + random.uniform(-0.02, 0.02), y + random.uniform(-0.15, 0.15), z - c * step)
+                    )
+        z -= im.height * k + 0.35
+    random.seed(seed)
+    cloud = [(random.uniform(-6, 6), random.uniform(y + 1.5, y + 10.5), random.uniform(9, 17)) for _ in pts]
+    dark = {"P body": (0.05, 0.08, 0.2), "P wing": (0.07, 0.11, 0.26), "P neck": (0.02, 0.1, 0.14), "P head": (0.03, 0.05, 0.14)}
+    dark = {n: mat(n + " swarm", c, 0.9) for n, c in dark.items()}
+    root = empty("SWARM_root", (0, 0, 0))
+    for q in range(4):
+        idx = range(q, len(pts), 4)
+        me = bpy.data.meshes.new(f"Swarm{q}")
+        me.from_pydata([cloud[i] for i in idx], [], [])
+        o = bpy.data.objects.new(f"SWARM_letters{q}", me)
+        bpy.context.collection.objects.link(o)
+        o.parent = root
+        o.shape_key_add(name="Cloud")
+        s = o.shape_key_add(name="Letters")
+        for j, i in enumerate(idx):
+            s.data[j].co = pts[i]
+        o.instance_type = "VERTS"
+        bird = pigeon(f"Swarm bird{q}", (0, 0, 0), size, q * 1.6, (8, 0, -20 + 13 * q), o, "low")
+        for i, m in enumerate(bird.data.materials):
+            if base(m.name) in dark:
+                bird.data.materials[i] = dark[base(m.name)]
+        for f, v in [(1, 0), (form[0] + q * 2, 0), (form[1] + q * 2, 1)]:
+            s.value = v
+            s.keyframe_insert("value", frame=f)
+    return root
+
+
+# ---------- props ----------
+def set_text(model, part, text):
+    model[part].data.body = text
+
+
+def screen(phone, image):
+    """Put a PNG (710 x 1530) on the phone."""
+    m = phone["PHONE_screen"].data.materials[0]
+    node = next(n for n in m.node_tree.nodes if n.type == "TEX_IMAGE")
+    node.image = bpy.data.images.load(str(image))
+    node.image.pack()
+
+
+def count(counter, start, end, f0, f1):
+    """Spin the five wheels from one number to another; each wheel stops 3 frames after the last."""
+    for i, (a, b) in enumerate(zip(f"{start:05d}", f"{end:05d}")):
+        p, turn = counter[f"WHEEL{i + 1}_pivot"], [1, 1, 2, 3, 4][i]
+        at = lambda v, t: (math.tau / 10 * int(v) + math.tau * t, 0, 0)
+        key(p, 1, rot=at(a, 0))
+        key(p, f0, rot=at(a, 0))
+        key(p, f1 + i * 3, rot=at(b, turn))
+
+
+def studio_colour(studio, wall, lines):
+    """Recolour the grid studio, e.g. wall=(0.55, 0.10, 0.16), lines=(1, 0.5, 0.4)."""
+    m = studio["Studio floor"].data.materials[0]
+    node = next(n for n in m.node_tree.nodes if n.type == "TEX_BRICK")
+    for slot in ("Color1", "Color2"):
+        node.inputs[slot].default_value = (*wall, 1)
+    node.inputs["Mortar"].default_value = (*lines, 1)
+
+
+def dust(loc, frame, n=9):
+    """A ring of cartoon dust puffs."""
+    m, (x, y, z) = mat("Dust", (0.95, 0.85, 0.8), 1), loc
+    for i in range(n):
+        a = i * math.tau / n
+        d = ball(f"Dust{i}", loc, 0.01, m, seg=20)
+        key(d, frame, loc, sc=0.001)
+        key(d, frame + 7, (x + math.cos(a) * 1.3, y + math.sin(a) * 1.1 - 0.2, z + 0.07), sc=0.3)
+        key(d, frame + 23, (x + math.cos(a) * 1.7, y + math.sin(a) * 1.4 - 0.2, z + 0.25), sc=0.001)
+
+
+# ---------- shot start and end ----------
+def begin(frames, studio=False):
+    """Start an empty shot with the standard lights. Pass studio=True for grid-studio shots."""
+    reset()
+    _birds.clear()
+    start(frames)
+    light(studio)
+
+
+def save(folder, name):
+    """Save scenes/<name>.blend with everything packed inside."""
+    out = Path(folder) / "scenes"
+    out.mkdir(exist_ok=True)
+    setup(1080, 1920, 64)
+    bpy.context.scene.frame_set(1)
+    bpy.ops.file.pack_all()
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{name}.blend"), compress=True)
+    print("SAVED", name)

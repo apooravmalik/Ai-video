@@ -22,6 +22,14 @@ MODELS = {
         72,
     ),
     "driver": ("characters", M.driver, "Auto driver, torso up. Moving head and arms.", (-0.6, -4, 0.7), (0, 0, 0.42), 88),
+    "driver_full": (
+        "characters",
+        M.driver_full,
+        "Auto driver, whole body with trousers and sandals. Moving head, mouth, arms and legs.",
+        (-1.0, -7, 1.5),
+        (0, 0, 0.86),
+        88,
+    ),
     "pigeon": (
         "characters",
         M.pigeon,
@@ -47,8 +55,59 @@ MODELS = {
         88,
     ),
     "cloud": ("props", M.cloud, "One cartoon cloud.", (0, -14, 0), (0, 0, 0.1), 70),
+    **{
+        f"break_{v.lower()}": (
+            "props",
+            lambda v=v: M.breakable(v),
+            f"Breakable building, {what}. Closed until its upper parts slide or tip east (+x).",
+            (6.5, -19, 7.5),
+            (0, 0, 4),
+            62,
+        )
+        for v, what in (("A", "coral, 3 storeys"), ("B", "teal, wide, 4 storeys"), ("C", "mango, narrow, 5 storeys"))
+    },
+    "earth_brake": (
+        "props",
+        M.earth_brake,
+        "Toy Earth with India in front, held by a giant red brake. Turn EARTH_spin_pivot +z for west to east; slide the pads to x = -3.4 / 3.4 to clamp.",
+        (0, -24, 2),
+        (0, 0, -0.9),
+        66,
+    ),
+    "speedometer": (
+        "props",
+        M.speedometer,
+        "Toy half-dial speedometer with a live number. Turn SPEEDO_needle_pivot about y: -80 degrees is 0, +80 is full.",
+        (-1.2, -8, 1.0),
+        (0, 0, 0.05),
+        92,
+    ),
+    "express_banner": (
+        "props",
+        M.express_banner,
+        "KABOOT-ER EXPRESS banner on a rod. Unroll: BANNER_sheet_pivot scale z 0.12 to 1 with BANNER_roll_pivot z -0.34 to -2.1, same frames and easing.",
+        (-1.2, -9, -0.5),
+        (0, 0, -1.1),
+        62,
+    ),
     "terrace": ("sets", M.set_terrace, "Rooftop with washing line, buildings and clouds.", (-0.75, -10, 2.6), (0, 0, 2.4), 36),
     "studio": ("sets", M.set_studio, "Grid studio for facts. Any two colours.", (0, -10, 2.4), (0, 0, 2.4), 36),
+    "delhi_street": (
+        "sets",
+        M.delhi_street,
+        "Delhi street: two-storey house (roof z=6), long road to the east, rubbish heap (seat z=1, x=40).",
+        (7, -27, 10),
+        (2.2, -3, 3.8),
+        46,
+    ),
+    "sea_coast": (
+        "sets",
+        M.sea_coast,
+        "Toy coast from above: sea in the west, beach, houses and palms in the east. Slide SEA_wave_pivot x from -6 to 6 to flood the land.",
+        (4, -24.6, 31.5),
+        (1.5, 0, 0),
+        36,
+    ),
     "skyline": ("sets", M.set_skyline, "City seen from above. Lower its root to go higher.", (0, -12, 9), (0, 9, 2), 32),
 }
 
@@ -76,7 +135,7 @@ def build(name, spec=None):
                 (
                     -1.7
                     if name == "weight"
-                    else -6 if name in ("cloud", "tower", "counter", "phone") else -0.3 if name == "pigeon" else 0
+                    else -6 if name in ("cloud", "tower", "counter", "phone", "earth_brake", "speedometer", "express_banner") else -0.3 if name == "pigeon" else 0
                 ),
             ),
         )

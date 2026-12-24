@@ -1,0 +1,771 @@
+{
+  "title": "Agar duniya 1 second ke liye ruk jaaye",
+  "fps": 30,
+  "shots": [
+    {
+      "id": "S1",
+      "name": "1. Hook",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          120
+        ]
+      ],
+      "acting": {
+        "blink": [
+          40,
+          100
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "name": "2. Claim",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          126,
+          126
+        ]
+      ],
+      "acting": {
+        "blink": [
+          70,
+          115
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "name": "3. Fact",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          245,
+          245
+        ]
+      ],
+      "acting": {}
+    },
+    {
+      "id": "S4",
+      "name": "4. Brake",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          45
+        ]
+      ],
+      "acting": {
+        "shake": [
+          [
+            9,
+            22,
+            0.12
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S5",
+      "name": "5. Shear",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          63,
+          63
+        ]
+      ],
+      "acting": {
+        "shake": [
+          [
+            14,
+            40,
+            0.05
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S6",
+      "name": "6. Flight",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          48,
+          48
+        ]
+      ],
+      "acting": {
+        "flail": [
+          0
+        ],
+        "waving": 0.001,
+        "blink": [
+          30
+        ]
+      }
+    },
+    {
+      "id": "S7",
+      "name": "7. Coast",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          57,
+          57
+        ]
+      ],
+      "acting": {}
+    },
+    {
+      "id": "S7B",
+      "name": "8. Flight again",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          42,
+          42
+        ]
+      ],
+      "acting": {
+        "flail": [
+          0
+        ],
+        "waving": 0.001
+      }
+    },
+    {
+      "id": "S8",
+      "name": "9. Calm",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          170,
+          170
+        ]
+      ],
+      "acting": {
+        "waving": 0.001,
+        "blink": [
+          88,
+          150
+        ]
+      }
+    },
+    {
+      "id": "S9",
+      "name": "10. Restart",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          175,
+          175
+        ]
+      ],
+      "acting": {
+        "waving": 0.001,
+        "shake": [
+          [
+            40,
+            62,
+            0.1
+          ]
+        ],
+        "blink": [
+          120
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "name": "11. Sab plan tha",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          90,
+          90
+        ]
+      ],
+      "acting": {
+        "blink": [
+          60
+        ],
+        "waving": 0.001
+      }
+    },
+    {
+      "id": "S11",
+      "name": "12. Express",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          174,
+          174
+        ]
+      ],
+      "acting": {
+        "blink": [
+          60,
+          130
+        ],
+        "waving": 0.001
+      }
+    },
+    {
+      "id": "S12",
+      "name": "13. Agla sawaal",
+      "timing": [
+        [
+          0,
+          0
+        ],
+        [
+          138,
+          138
+        ]
+      ],
+      "acting": {
+        "blink": [
+          120
+        ],
+        "waving": 0.001
+      }
+    }
+  ],
+  "lines": {
+    "n01": {
+      "file": "voice/01.wav",
+      "who": "narr",
+      "shot": "S1",
+      "at": 4,
+      "text": "अगर दुनिया सिर्फ़ एक सेकंड के लिए रुक जाए, तो क्या होगा?",
+      "captions": [
+        [
+          0,
+          "Agar duniya"
+        ],
+        [
+          0.98,
+          "sirf *ek second*"
+        ],
+        [
+          1.6,
+          "ke liye ruk jaaye,"
+        ],
+        [
+          2.36,
+          "toh *kya hoga?*"
+        ],
+        [
+          2.95,
+          null
+        ]
+      ],
+      "height": 0.74
+    },
+    "g02": {
+      "file": "voice/02.wav",
+      "who": "guttu",
+      "shot": "S2",
+      "at": 8,
+      "text": "एक सेकंड? कुछ नहीं होगा।",
+      "captions": [
+        [
+          0.05,
+          "Ek second?"
+        ],
+        [
+          2.05,
+          "*Kuch nahi* hoga."
+        ],
+        [
+          3.5,
+          null
+        ]
+      ],
+      "height": 0.74
+    },
+    "n03": {
+      "file": "voice/03.wav",
+      "who": "narr",
+      "shot": "S3",
+      "at": 8,
+      "text": "दिल्ली ज़मीन के साथ चौदह सौ किलोमीटर प्रति घंटे से ज़्यादा स्पीड पर घूम रही है। ज़मीन रुकी, तो बाकी सब उसी स्पीड से आगे जाएगा।",
+      "captions": [
+        [
+          0,
+          "Dilli zameen"
+        ],
+        [
+          0.7,
+          "ke saath"
+        ],
+        [
+          1.34,
+          "*1,400 km/h*"
+        ],
+        [
+          2.7,
+          "se zyada speed"
+        ],
+        [
+          3.5,
+          "par ghoom rahi hai."
+        ],
+        [
+          4.51,
+          "*Zameen ruki,*"
+        ],
+        [
+          5.53,
+          "toh baaki sab"
+        ],
+        [
+          6.27,
+          "usi speed se"
+        ],
+        [
+          6.95,
+          "aage jaayega."
+        ],
+        [
+          7.55,
+          null
+        ]
+      ],
+      "height": 0.14
+    },
+    "n04": {
+      "file": "voice/04.wav",
+      "who": "narr",
+      "shot": "S5",
+      "at": 0,
+      "text": "बिल्डिंग्स नीचे से रुकेंगी, ऊपर से नहीं। इसलिए सब टूट जाएँगी। समुंदर भी ईस्ट की ज़मीन पर चढ़ आएगा।",
+      "captions": [
+        [
+          0,
+          "Buildings neeche"
+        ],
+        [
+          0.7,
+          "se rukengi,"
+        ],
+        [
+          1.46,
+          "upar se nahi."
+        ],
+        [
+          2.17,
+          "Isliye sab"
+        ],
+        [
+          2.8,
+          "*toot jaayengi.*"
+        ],
+        [
+          3.79,
+          "*Samundar* bhi"
+        ],
+        [
+          4.35,
+          "east ki zameen"
+        ],
+        [
+          4.95,
+          "par chadh aayega."
+        ],
+        [
+          5.54,
+          null
+        ]
+      ],
+      "height": 0.14
+    },
+    "d05": {
+      "file": "voice/05.wav",
+      "who": "driver",
+      "shot": "S7B",
+      "at": 0,
+      "text": "गुट्टू भाईईई!",
+      "captions": [
+        [
+          0.1,
+          "*GUTTU BHAIII!*"
+        ],
+        [
+          1.3,
+          null
+        ]
+      ],
+      "height": 0.19
+    },
+    "g06": {
+      "file": "voice/06.wav",
+      "who": "guttu",
+      "shot": "S8",
+      "at": 10,
+      "text": "देखा? हवा भी नहीं है।",
+      "captions": [
+        [
+          0.15,
+          "Dekha?"
+        ],
+        [
+          1.29,
+          "Hawa bhi nahi hai."
+        ],
+        [
+          2.7,
+          null
+        ]
+      ],
+      "height": 0.74
+    },
+    "n07": {
+      "file": "voice/07.wav",
+      "who": "narr",
+      "shot": "S8",
+      "at": 106,
+      "text": "क्योंकि हवा भी उसी स्पीड से उड़ रही है।",
+      "captions": [
+        [
+          0,
+          "Kyunki hawa bhi"
+        ],
+        [
+          0.75,
+          "usi speed se"
+        ],
+        [
+          1.35,
+          "ud rahi hai."
+        ],
+        [
+          2.0,
+          null
+        ]
+      ],
+      "height": 0.74
+    },
+    "n08": {
+      "file": "voice/08.wav",
+      "who": "narr",
+      "shot": "S9",
+      "at": 8,
+      "text": "एक सेकंड बाद, दुनिया फिर चालू। जो चीज़ें रुक चुकी थीं, उन्हें दूसरा झटका!",
+      "captions": [
+        [
+          0,
+          "Ek second baad,"
+        ],
+        [
+          1.0,
+          "duniya"
+        ],
+        [
+          1.43,
+          "phir chalu."
+        ],
+        [
+          2.62,
+          "Jo cheezein"
+        ],
+        [
+          3.15,
+          "ruk chuki thi,"
+        ],
+        [
+          3.96,
+          "unhe *doosra jhatka!*"
+        ],
+        [
+          4.98,
+          null
+        ]
+      ],
+      "height": 0.14
+    },
+    "g09": {
+      "file": "voice/09.wav",
+      "who": "guttu",
+      "shot": "S10",
+      "at": 22,
+      "text": "सब प्लान था।",
+      "captions": [
+        [
+          0.05,
+          "Sab *plan* tha."
+        ],
+        [
+          1.9,
+          null
+        ]
+      ],
+      "height": 0.74
+    },
+    "g10": {
+      "file": "voice/10.wav",
+      "who": "guttu",
+      "shot": "S11",
+      "at": 24,
+      "text": "चार सौ मीटर। एक सेकंड।",
+      "captions": [
+        [
+          0.05,
+          "*400 metre.*"
+        ],
+        [
+          3.1,
+          "Ek second."
+        ],
+        [
+          3.95,
+          null
+        ]
+      ],
+      "height": 0.74
+    },
+    "d11": {
+      "file": "voice/11.wav",
+      "who": "driver",
+      "shot": "S11",
+      "at": 150,
+      "text": "और ब्रेक?",
+      "captions": [
+        [
+          0.1,
+          "Aur *brake?*"
+        ],
+        [
+          0.85,
+          null
+        ]
+      ],
+      "height": 0.74
+    },
+    "g12": {
+      "file": "voice/12.wav",
+      "who": "guttu",
+      "shot": "S12",
+      "at": 45,
+      "text": "अगला सवाल...",
+      "captions": [
+        [
+          0,
+          "Agla *sawaal...*"
+        ],
+        [
+          1.7,
+          null
+        ]
+      ],
+      "height": 0.74
+    }
+  },
+  "sound_words": [],
+  "music": {
+    "sound": "music_loop",
+    "gain": 0.7,
+    "silent": [
+      [
+        [
+          "S1",
+          102
+        ],
+        [
+          "S2",
+          0
+        ]
+      ],
+      [
+        [
+          "S8",
+          0
+        ],
+        [
+          "S9",
+          0
+        ]
+      ],
+      [
+        [
+          "S12",
+          0
+        ],
+        [
+          "S12",
+          45
+        ]
+      ]
+    ]
+  },
+  "sounds": [
+    {
+      "sound": "traffic",
+      "at": [
+        "S1",
+        0
+      ],
+      "gain": 0.55
+    },
+    {
+      "sound": "sip",
+      "at": [
+        "S2",
+        48
+      ],
+      "gain": 0.6
+    },
+    {
+      "sound": "whoosh",
+      "at": [
+        "S3",
+        0
+      ],
+      "gain": 0.6
+    },
+    {
+      "sound": "beep",
+      "at": [
+        "S3",
+        134
+      ],
+      "gain": 0.4
+    },
+    {
+      "sound": "screech",
+      "at": [
+        "S4",
+        8
+      ],
+      "gain": 0.6
+    },
+    {
+      "sound": "boom",
+      "at": [
+        "S5",
+        0
+      ],
+      "gain": 0.8
+    },
+    {
+      "sound": "crash",
+      "at": [
+        "S5",
+        14
+      ],
+      "gain": 0.5
+    },
+    {
+      "sound": "rumble",
+      "at": [
+        "S5",
+        6
+      ],
+      "gain": 0.5
+    },
+    {
+      "sound": "whoosh_big",
+      "at": [
+        "S6",
+        0
+      ],
+      "gain": 0.6
+    },
+    {
+      "sound": "crash",
+      "at": [
+        "S7",
+        12
+      ],
+      "gain": 0.35
+    },
+    {
+      "sound": "engine",
+      "at": [
+        "S9",
+        22
+      ],
+      "gain": 0.5
+    },
+    {
+      "sound": "crash",
+      "at": [
+        "S9",
+        40
+      ],
+      "gain": 1.0
+    },
+    {
+      "sound": "puff",
+      "at": [
+        "S9",
+        96
+      ],
+      "gain": 0.7
+    },
+    {
+      "sound": "snap",
+      "at": [
+        "S11",
+        14
+      ],
+      "gain": 1.0
+    },
+    {
+      "sound": "crash",
+      "at": [
+        "S11",
+        104
+      ],
+      "gain": 0.25
+    },
+    {
+      "sound": "gutar_gu",
+      "at": [
+        "S12",
+        96
+      ],
+      "gain": 0.7
+    }
+  ]
+}

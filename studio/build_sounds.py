@@ -155,6 +155,66 @@ def gutar_gu(d=1.33):
     return y / np.abs(y).max() * 0.8
 
 
+def traffic(d=3.4):
+    """Street noise: engine hum, tyre hiss and two far-off horns."""
+    t = tm(d)
+    x = lp(noise(d), 400) * 1.6 + bp(noise(d), 600, 2000) * 0.12
+    x = x * (0.75 + 0.25 * np.sin(2 * np.pi * 0.7 * t)) + 0.12 * np.sign(osc(62 + 6 * np.sin(2 * np.pi * 0.4 * t))) * 0.5
+    for at, g in ((0.8, 0.25), (2.3, 0.18)):
+        h = horn(0.18) * g
+        i = int(at * SR)
+        x[i : i + len(h)] += h
+    return x * np.minimum(1, t / 0.15) * 0.45
+
+
+def sip():
+    d = 0.6
+    t = tm(d)
+    am = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(28 + 30 * t / d) / SR)
+    return bp(noise(d), 900 , 4200) * am * np.sin(np.pi * np.minimum(1, t / d)) ** 0.6 * 0.6
+
+
+def beep():
+    t = tm(0.34)
+    on = ((t < 0.11) | ((t > 0.19) & (t < 0.31))).astype(float)
+    return np.sin(2 * np.pi * 1760 * t) * lp(on, 400) * 0.45
+
+
+def screech():
+    d = 0.9
+    t = tm(d)
+    f = 1500 - 500 * t / d + 60 * np.sin(2 * np.pi * 37 * t)
+    y = np.tanh(2.5 * (osc(f) + 0.6 * osc(f * 1.51))) * 0.3 + bp(noise(d), 2000, 6000) * 0.25
+    return y * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.25)
+
+
+def boom():
+    """Sonic boom: two sharp thumps and a low tail."""
+    d = 1.4
+    t = tm(d)
+    y = lp(noise(d), 180) * np.exp(-t * 3.5) * 3
+    for at in (0.0, 0.13):
+        u = np.maximum(0, t - at)
+        y += (t >= at) * (osc(55 + 90 * np.exp(-u * 20)) * np.exp(-u * 8) * 1.2 + noise(d) * np.exp(-u * 140) * 0.35)
+    return y
+
+
+def engine():
+    """Auto engine cranking, then catching."""
+    d = 1.3
+    t = tm(d)
+    rate = np.where(t < 0.55, 9.0, 24 + 10 * np.clip((t - 0.55) / 0.4, 0, 1))
+    ph = np.cumsum(rate) / SR % 1
+    pulse = np.exp(-ph * 7)
+    y = (osc(70 + rate) + 0.8 * lp(noise(d), 700) * 2) * pulse
+    return y * np.where(t < 0.55, 0.55, 1.0) * np.minimum(1, (d - t) / 0.3) * 0.7
+
+
+def puff():
+    t = tm(0.28)
+    return lp(noise(0.28), 1100) * np.minimum(1, t / 0.02) * np.exp(-t * 16) * 1.1
+
+
 def na():
     t = tm(0.22)
     return (
@@ -228,6 +288,13 @@ SOUNDS = dict(
     wind=wind,
     sad=sad,
     music_loop=music,
+    traffic=traffic,
+    sip=sip,
+    beep=beep,
+    screech=screech,
+    boom=boom,
+    engine=engine,
+    puff=puff,
 )
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

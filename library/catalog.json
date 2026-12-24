@@ -154,5 +154,124 @@
   "move_these": [
    "SKYLINE_root"
   ]
+ },
+ "driver_full": {
+  "kind": "characters",
+  "about": "Auto driver, whole body with trousers and sandals. Moving head, mouth, arms and legs.",
+  "root": "DRIVERFULL_root",
+  "move_these": [
+   "DRIVERFULL_root",
+   "DRIVER_arm_L_pivot",
+   "DRIVER_arm_R_pivot",
+   "DRIVER_head_pivot",
+   "DRIVER_leg_L_pivot",
+   "DRIVER_leg_R_pivot",
+   "DRIVER_root",
+   "Driver_mouth_pivot"
+  ]
+ },
+ "delhi_street": {
+  "kind": "sets",
+  "about": "Delhi street: two-storey house (roof z=6), long road to the east, rubbish heap (seat z=1, x=40).",
+  "root": "DELHI_STREET_root",
+  "move_these": [
+   "DELHI_STREET_root",
+   "HEAP_pivot",
+   "HOUSE_pivot"
+  ]
+ },
+ "break_a": {
+  "kind": "props",
+  "about": "Breakable building, coral, 3 storeys. Closed until its upper parts slide or tip east (+x).",
+  "root": "BREAKA_root",
+  "move_these": [
+   "BREAKA_root",
+   "BREAKA_top2_pivot",
+   "BREAKA_top_pivot"
+  ]
+ },
+ "break_b": {
+  "kind": "props",
+  "about": "Breakable building, teal, wide, 4 storeys. Closed until its upper parts slide or tip east (+x).",
+  "root": "BREAKB_root",
+  "move_these": [
+   "BREAKB_root",
+   "BREAKB_top2_pivot",
+   "BREAKB_top_pivot"
+  ]
+ },
+ "break_c": {
+  "kind": "props",
+  "about": "Breakable building, mango, narrow, 5 storeys. Closed until its upper parts slide or tip east (+x).",
+  "root": "BREAKC_root",
+  "move_these": [
+   "BREAKC_root",
+   "BREAKC_top2_pivot",
+   "BREAKC_top_pivot"
+  ]
+ },
+ "earth_brake": {
+  "kind": "props",
+  "about": "Toy Earth with India in front, held by a giant red brake. Turn EARTH_spin_pivot +z for west to east; slide the pads to x = -3.4 / 3.4 to clamp.",
+  "root": "EARTH_root",
+  "move_these": [
+   "DELHI_point",
+   "EARTH_brake_pivot",
+   "EARTH_pad_L_pivot",
+   "EARTH_pad_R_pivot",
+   "EARTH_root",
+   "EARTH_spin_pivot"
+  ]
+ },
+ "speedometer": {
+  "kind": "props",
+  "about": "Toy half-dial speedometer with a live number. Turn SPEEDO_needle_pivot about y: -80 degrees is 0, +80 is full.",
+  "root": "SPEEDO_root",
+  "move_these": [
+   "SPEEDO_needle_pivot",
+   "SPEEDO_root",
+   "SPEEDO_text"
+  ]
+ },
+ "sea_coast": {
+  "kind": "sets",
+  "about": "Toy coast from above: sea in the west, beach, houses and palms in the east. Slide SEA_wave_pivot x from -6 to 6 to flood the land.",
+  "root": "SEA_COAST_root",
+  "move_these": [
+   "COAST_house0_pivot",
+   "COAST_house1_pivot",
+   "COAST_house2_pivot",
+   "COAST_house3_pivot",
+   "COAST_house4_pivot",
+   "COAST_house5_pivot",
+   "COAST_house6_pivot",
+   "COAST_house7_pivot",
+   "COAST_house8_pivot",
+   "COAST_palm0_pivot",
+   "COAST_palm10_pivot",
+   "COAST_palm1_pivot",
+   "COAST_palm2_pivot",
+   "COAST_palm3_pivot",
+   "COAST_palm4_pivot",
+   "COAST_palm5_pivot",
+   "COAST_palm6_pivot",
+   "COAST_palm7_pivot",
+   "COAST_palm8_pivot",
+   "COAST_palm9_pivot",
+   "SEA_COAST_root",
+   "SEA_wave_pivot"
+  ]
+ },
+ "express_banner": {
+  "kind": "props",
+  "about": "KABOOT-ER EXPRESS banner on a rod. Unroll: BANNER_sheet_pivot scale z 0.12 to 1 with BANNER_roll_pivot z -0.34 to -2.1, same frames and easing.",
+  "root": "BANNER_root",
+  "move_these": [
+   "BANNER_roll_pivot",
+   "BANNER_root",
+   "BANNER_sheet_pivot",
+   "BANNER_text_bottom",
+   "BANNER_text_top"
+  ]
  }
 }

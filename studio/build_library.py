@@ -21,14 +21,22 @@ MODELS = {
         (-0.1, 0, 1.6),
         72,
     ),
-    "driver": ("characters", M.driver, "Auto driver, torso up. Moving head and arms.", (-0.6, -4, 0.7), (0, 0, 0.42), 88),
+    "driver": ("characters", M.driver, "Old auto driver, torso up. Kept for Episode 1. Use driver_v2.", (-0.6, -4, 0.7), (0, 0, 0.42), 88),
     "driver_full": (
         "characters",
         M.driver_full,
-        "Auto driver, whole body with trousers and sandals. Moving head, mouth, arms and legs.",
+        "Old auto driver, whole body. Use driver_v2.",
         (-1.0, -7, 1.5),
         (0, 0, 0.86),
         88,
+    ),
+    "driver_v2": (
+        "characters",
+        M.driver_v2,
+        "The auto driver. Blinks, brows, elbows, knees, towel, watch. Four expressions with driver_expression(); sits in an auto with seat_driver().",
+        (-1.0, -7, 1.6),
+        (0, 0, 0.92),
+        92,
     ),
     "pigeon": (
         "characters",
@@ -38,7 +46,7 @@ MODELS = {
         (0, 0, 0.05),
         58,
     ),
-    "auto": ("props", M.auto, "Auto-rickshaw with the driver inside. Wheels turn.", (5.5, -7, 3), (0.1, 0, 0.95), 82),
+    "auto": ("props", M.auto, "Auto-rickshaw. Wheels turn. Has the old driver inside: swap him with seat_driver().", (5.5, -7, 3), (0.1, 0, 0.95), 82),
     "phone": ("props", lambda: M.phone(BLANK), "Phone. Any PNG goes on the screen.", (-0.9, -4, 0.3), (0, 0, 0), 68),
     "scale": ("props", M.scale, "Weighing scale with a live number.", (-1.2, -6, 2.4), (0, 0, 0.2), 78),
     "weight": ("props", M.weight, "Weight on a string with a live number.", (-0.6, -5, -0.4), (0, 0, -0.95), 92),
@@ -124,6 +132,8 @@ def build(name, spec=None):
     parts = list(col.objects)
     if name == "guttu":
         lib.expression(lib.Model(root, parts), "smug")
+    if name == "driver_v2":
+        lib.driver_expression(lib.Model(root, parts), "panic")
     # a lit camera view, kept outside the model's collection, so the file opens looking right
     light(kind != "sets")
     if kind != "sets":

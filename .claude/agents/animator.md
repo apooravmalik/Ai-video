@@ -19,7 +19,7 @@ Read build_sheet.md, the episode's scenes.py and episode.json, and sections 4 an
 3. Look at one contact sheet per round: episodes/<episode>/build/contact_sheet.jpg.
 4. Redo only the shots that need it (`scenes S3`, `web S3`, then `check`).
 
-For lines marked TOO LONG, stretch the shot's timing. Never cut or speed up a clip.
+For lines marked TOO LONG, stretch the shot's timing. Never cut a clip. Follow "Pace" in PLAYBOOK.md section 6: `"speed": 1.13` on narrator lines only, and short silences.
 
 Never change the script, dialogue or sounds. In episode.json that means: the words and captions in `lines`, `sounds`, `sound_words` and `music`. If a key frame that a sound depends on has to move, say so in your reply.
 Never build or rebuild a library model. If one is missing, return and say which.

@@ -127,6 +127,66 @@ def dabba_open(g, frame):
         key(o, frame + 18, (l.x - 1.6, l.y - 0.3, l.z - 0.9), (R(200), R(90), 0))
 
 
+# ---------- the driver (driver_v2) ----------
+DRIVER_EXPRESSIONS = {  # lid: -1.35 wide open, 0.2 half shut. brow: (height, tilt). mouth: scale of the mouth pivot
+    "panic": dict(lid=-1.35, brow=(0.03, 0.42), mouth=(1, 1, 1), pupil=0.8, arms=(68, 68), elbow=25),
+    "shock": dict(lid=-1.45, brow=(0.05, 0.12), mouth=(0.6, 1, 0.85), pupil=0.55, arms=(78, 78), elbow=118),
+    "tired": dict(lid=0.12, brow=(0.004, 0.34), mouth=(0.6, 1, 0.16), pupil=1.0, arms=(168, 168), elbow=0),
+    "happy": dict(lid=-0.75, brow=(0.028, 0.1), mouth=(1.12, 1, 0.5), pupil=1.25, arms=(165, 60), elbow=30),
+}
+
+
+def driver_look(d, x=0.0, z=0.0, size=1.0):
+    """Turn both of the driver's eyes the same way. x: his left (+, screen right). z: up (+). About -0.5 to 0.5."""
+    r = 0.09
+    way = Vector((x, -1, z)).normalized()
+    for k, s in enumerate((-1, 1)):
+        p = d[f"Driver_pupil{k}"]
+        p.location = Vector((s * 0.094, -0.178, 0.262)) + way * r * 0.95
+        p.rotation_euler = way.to_track_quat("Z", "Y").to_euler()
+        p.scale = (0.028 * size, 0.03 * size, 0.008)
+
+
+def driver_expression(d, name, arms=True, look=None):
+    """Set driver_v2's face and arms: panic, shock, tired or happy. Call before adding animation keys.
+    arms=False changes only the face. look=(x, z) turns the eyes: see driver_look().
+
+    For a full blink set "close": {"driver": 2.9} beside "blink" in episode.json (2.3 for happy, 1.4 for tired).
+    """
+    e = DRIVER_EXPRESSIONS[name]
+    for k, s in enumerate((-1, 1)):
+        side = "LR"[k]
+        d[f"Driver_lid{k}_pivot"].rotation_euler.x = e["lid"]
+        b = d[f"Driver_brow{k}_pivot"]
+        b.location.z, b.rotation_euler.y = 0.378 + e["brow"][0], s * e["brow"][1]
+        if not arms:
+            continue
+        a = e["arms"][k]
+        d[f"DRIVER_arm_{side}_pivot"].rotation_euler = (R(8), R(s * a), 0)
+        d[f"Driver_elbow_{side}_pivot"].rotation_euler = (0, R(-s * e["elbow"]), 0)
+    d["Driver_mouth_pivot"].scale = e["mouth"]
+    driver_look(d, *(look or ((0, -0.3) if name == "tired" else (0, 0))), e["pupil"])
+    bpy.context.view_layer.update()
+
+
+SEAT = ((0.12, -0.08, 0.07), (0, 0, 18), 0.88)  # place, turn and size of the driver inside an auto
+
+
+def seat_driver(auto, name="tired"):
+    """Swap the simple driver inside an auto for driver_v2, sitting with his hands forward. Returns the driver."""
+    for o in [*auto["DRIVER_root"].children_recursive, auto["DRIVER_root"]]:
+        auto.parts.remove(o)
+        bpy.data.objects.remove(o)
+    d = add("driver_v2", loc=SEAT[0], rot=SEAT[1], scale=SEAT[2], parent=auto)
+    driver_expression(d, name, arms=False)
+    for s, side in ((-1, "L"), (1, "R")):
+        d[f"DRIVER_leg_{side}_pivot"].rotation_euler = (R(-82), 0, R(s * 6))
+        d[f"Driver_knee_{side}_pivot"].rotation_euler = (R(80), 0, 0)
+        d[f"DRIVER_arm_{side}_pivot"].rotation_euler = (R(118), R(s * 14), 0)
+        d[f"Driver_elbow_{side}_pivot"].rotation_euler = (R(-22), 0, 0)
+    return d
+
+
 # ---------- small pigeons ----------
 _birds = {}
 

@@ -68,6 +68,7 @@ Don't force all three into one episode. Each lands best once.
 ## Voice direction
 
 - Slow and flat, with a small pause before the word he's proudest of: "Main... expert hoon."
+- Never speed up his voice to save time. Speed up the narrator or trim silence instead (PLAYBOOK.md, Pace).
 - Never shouts, never rushes. If the scene gets louder, he doesn't.
 - Slightly nasal, like someone important who has been woken from a nap.
 

@@ -4,7 +4,7 @@ Usage: python studio/audio.py episodes/<name>          mix
        python studio/audio.py episodes/<name> --clips  list voice clip lengths and pauses
 """
 
-import json, sys
+import json, subprocess, sys
 import numpy as np, soundfile as sf
 from pathlib import Path
 from scipy.signal import resample_poly, butter, sosfilt
@@ -18,6 +18,12 @@ def load(path):
     y, r = sf.read(path)
     y = y.mean(1) if y.ndim > 1 else y
     return resample_poly(y, SR, r) if r != SR else y
+
+
+def faster(y, k):
+    """Speed up a voice without changing its pitch."""
+    cmd = f"ffmpeg -v error -f f32le -ar {SR} -ac 1 -i - -af atempo={k} -f f32le -".split()
+    return np.frombuffer(subprocess.run(cmd, input=y.astype("<f4").tobytes(), stdout=subprocess.PIPE, check=True).stdout, "<f4").astype(float)
 
 
 def speech(y, floor=0.05):
@@ -56,6 +62,8 @@ def mix(ep):
             print(f"  missing voice: {path}")
             continue
         y = sosfilt(butter(2, 80, "high", fs=SR, output="sos"), load(path))
+        if l.get("speed", 1) != 1:
+            y = faster(y, l["speed"])
         loud = y[np.abs(y) > 0.02]
         y = y / np.sqrt(np.mean(loud**2)) * 0.17 * l.get("gain", 1)
         for a, b, g in l.get("quieten", []):

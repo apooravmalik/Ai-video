@@ -797,6 +797,186 @@ def driver_full():
     return r
 
 
+def turned(name, rings, m, par, seg=40):
+    """A smooth body from rings [(z, half width, half depth, y shift)], closed at both ends."""
+    me = bpy.data.meshes.new(name)
+    v = [(math.cos(a * math.tau / seg) * rx, math.sin(a * math.tau / seg) * ry + y, z) for z, rx, ry, y in rings for a in range(seg)]
+    f = [(i * seg + a, i * seg + (a + 1) % seg, (i + 1) * seg + (a + 1) % seg, (i + 1) * seg + a) for i in range(len(rings) - 1) for a in range(seg)]
+    f += [tuple(reversed(range(seg))), tuple(range((len(rings) - 1) * seg, len(rings) * seg))]
+    me.from_pydata(v, [], f)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    s = o.modifiers.new("s", "SUBSURF")
+    s.levels = s.render_levels = 1
+    return fin(o, name, m, par)
+
+
+def taper(name, pts, radii, m, par):
+    """A soft tube that gets thicker and thinner: moustache, brows, locks of hair, fingers."""
+    o = tube(name, pts, 1, m, par)
+    o.data.resolution_u = 6
+    for p, r in zip(o.data.splines[0].points, radii):
+        p.radius = r
+    return o
+
+
+def driver_v2():
+    """The auto driver in full detail. About 1.7 tall, faces -y, feet at z = 0.
+
+    Same part names as driver_full (DRIVER_head_pivot, DRIVER_arm_L_pivot, DRIVER_leg_L_pivot, Driver_mouth_pivot), so he can
+    replace it in a scene. New: eyelids that blink, brows, elbows and knees. Faces: driver_expression() in lib.py.
+    """
+    sk, sk2 = mat("Skin", (0.5, 0.25, 0.13), 0.5), mat("Skin shade", (0.4, 0.185, 0.095), 0.55)
+    kh, kh2 = mat("Khaki", (0.72, 0.55, 0.3), 0.8), mat("Khaki seam", (0.56, 0.4, 0.2), 0.8)
+    tr = mat("Khaki trousers", (0.4, 0.27, 0.13), 0.85)
+    bk, wh = mat("Hair", (0.015, 0.012, 0.012), 0.65), mat("D eye", (0.96, 0.96, 0.94), 0.15)
+    mo, tn, tt = mat("D mouth", (0.3, 0.01, 0.02), 0.5), mat("D tongue", (0.9, 0.25, 0.25), 0.4), mat("Teeth", (0.97, 0.96, 0.9), 0.3)
+    so, vest = mat("Sandal", (0.13, 0.05, 0.025), 0.5), mat("Vest", (0.93, 0.92, 0.88), 0.8)
+    teal, stripe = mat("Towel teal", (0.03, 0.42, 0.42), 0.9), mat("Towel stripe", (0.95, 0.93, 0.85), 0.9)
+    gold, pen = mat("Watch gold", (0.9, 0.6, 0.18), 0.25, 1), mat("Pen blue", (0.03, 0.12, 0.6), 0.3)
+
+    root = empty("DRIVERV2_root", (0, 0, 0))
+
+    # ---- trousers, legs, chappals
+    turned("Hips", [(0.6, 0.12, 0.1, 0), (0.62, 0.19, 0.155, 0), (0.7, 0.225, 0.185, 0), (0.8, 0.225, 0.185, 0), (0.84, 0.2, 0.17, 0)], tr, root)
+    for s in (-1, 1):
+        side = "L" if s < 0 else "R"
+        g = empty(f"DRIVER_leg_{side}_pivot", (s * 0.112, 0, 0.7), root)
+        ball("Hip joint", (0, 0, -0.02), (0.112, 0.12, 0.11), tr, g)
+        cyl("Thigh", (0, 0, -0.15), 0.092, 0.3, tr, g, bev=0, r2=0.11)
+        k = empty(f"Driver_knee_{side}_pivot", (0, 0, -0.3), g)
+        ball("Knee", (0, 0, 0), 0.093, tr, k)
+        cyl("Shin", (0, 0, -0.13), 0.1, 0.26, tr, k, bev=0.012, r2=0.091)
+        tor("Trouser cuff", (0, 0, -0.25), 0.092, 0.016, kh2, k)
+        cyl("Ankle", (0, 0.01, -0.29), 0.042, 0.1, sk, k, bev=0)
+        ball("Foot", (0, -0.05, -0.335), (0.07, 0.135, 0.048), sk, k)
+        for i in range(4):
+            ball("Toe", ((i - 1.5) * 0.034, -0.168 + abs(i - 1.5) * 0.008, -0.342), (0.02, 0.03, 0.022), sk, k, seg=16)
+        c = cyl("Chappal sole", (0, -0.05, -0.383), 0.09, 0.034, so, k, bev=0.012)
+        c.scale = (1, 1.75, 1)
+        tor("Chappal strap", (0, -0.085, -0.345), 0.068, 0.019, so, k, (R(90), 0, 0), (1, 0.8, 1.6))
+
+    # ---- shirt
+    p = empty("DRIVER_root", (0, 0, 0.78), root)
+    front = [(-0.13, 0.205, 0.004), (-0.1, 0.222, 0), (0.02, 0.232, -0.018), (0.12, 0.226, -0.02), (0.24, 0.196, -0.008), (0.36, 0.165, 0), (0.44, 0.13, 0.002)]
+    turned("Shirt", [
+        (-0.13, 0.235, 0.205, 0.004), (-0.1, 0.25, 0.222, 0), (0.02, 0.255, 0.232, -0.018), (0.12, 0.25, 0.226, -0.02), (0.24, 0.236, 0.196, -0.008),
+        (0.36, 0.22, 0.165, 0), (0.44, 0.17, 0.13, 0.002), (0.49, 0.1, 0.09, 0.005), (0.51, 0.06, 0.06, 0.005),
+    ], kh, p)  # fmt: skip
+
+    def chest_y(z):
+        for (z0, d0, y0), (z1, d1, y1) in zip(front, front[1:]):
+            if z <= z1:
+                k = (z - z0) / (z1 - z0)
+                return -(d0 + (d1 - d0) * k) + y0 + (y1 - y0) * k
+        return -0.128
+
+    tor("Shirt hem", (0, 0.002, -0.125), 0.222, 0.012, kh2, p, sc=(1.04, 0.92, 1))
+    taper("Placket", [(0, chest_y(z) + 0.004, z) for z in (-0.12, -0.04, 0.04, 0.12, 0.2, 0.28, 0.36, 0.42)], [0.016] * 8, kh2, p)
+    for z in (-0.05, 0.06, 0.17, 0.28):
+        ball("Button", (0, chest_y(z) - 0.013, z), (0.017, 0.01, 0.017), vest, p, seg=16)
+    # pocket with a pen, on his left (screen right)
+    px, pz = 0.115, 0.215
+    py = chest_y(pz) * math.sqrt(1 - (px / 0.24) ** 2) - 0.004
+    tip = (R(-14), 0, R(26))
+    box("Pocket", (px, py, pz), (0.1, 0.022, 0.1), kh2, p, tip, 0.01)
+    box("Pocket flap", (px, py - 0.008, pz + 0.045), (0.108, 0.026, 0.03), kh, p, tip, 0.008)
+    cyl("Pen", (px + 0.022, py - 0.004, pz + 0.075), 0.0085, 0.075, pen, p, (R(-14), 0, 0), 0.003)
+    # open collar over a white vest
+    cyl("Neck", (0, 0, 0.51), 0.072, 0.14, sk, p, bev=0)
+    ball("Vest front", (0, -0.075, 0.44), (0.06, 0.05, 0.05), vest, p)
+    for s in (-1, 1):
+        taper("Collar", [(s * 0.02, 0.1, 0.515), (s * 0.095, 0.06, 0.52), (s * 0.115, -0.02, 0.505), (s * 0.085, -0.1, 0.465), (s * 0.06, -0.145, 0.405)], [0.026, 0.027, 0.028, 0.026, 0.012], kh2, p)
+    # towel over his right shoulder (screen left): a flat strip, front to back
+    path = [(-0.225, 0.0), (-0.226, 0.09), (-0.21, 0.2), (-0.178, 0.32), (-0.13, 0.42), (-0.05, 0.478), (0.05, 0.47), (0.13, 0.41), (0.178, 0.3), (0.2, 0.16)]
+
+    def strip(n, w, off, m, a=0, b=None):
+        me, v, f = bpy.data.meshes.new(n), [], []
+        q = path[a:b]
+        for i, (y, z) in enumerate(q):
+            y0, z0 = q[max(0, i - 1)]
+            y1, z1 = q[min(len(q) - 1, i + 1)]
+            nn = Vector((0, -(z1 - z0), y1 - y0)).normalized() * off
+            for j in range(5):
+                x = -0.14 + w * (j / 4 - 0.5)
+                v.append((x, y * (1 - max(0, -x - 0.1) * 1.1) + nn.y, z + nn.z - max(0, -x - 0.12) * 0.5))
+        for i in range(len(q) - 1):
+            f += [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for j in range(4)]
+        me.from_pydata(v, [], f)
+        o = bpy.data.objects.new(n, me)
+        bpy.context.collection.objects.link(o)
+        so_ = o.modifiers.new("t", "SOLIDIFY")
+        so_.thickness, so_.offset = 0.018, 0
+        su = o.modifiers.new("s", "SUBSURF")
+        su.levels = su.render_levels = 1
+        return fin(o, n, m, p)
+
+    strip("Towel", 0.125, 0.018, teal)
+    for a in ((0, 2), (8, 10)):
+        strip("Towel band", 0.128, 0.022, stripe, *a) if a[0] else None
+    for z in (0.022, 0.05):
+        box("Towel band", (-0.14, -0.234 + z * 0.02, z), (0.129, 0.034, 0.014), stripe, p, (0, 0, R(-14)), 0.004)
+
+    # ---- arms: shoulder, elbow, hand
+    for s in (-1, 1):
+        side = "L" if s < 0 else "R"
+        a = empty(f"DRIVER_arm_{side}_pivot", (s * 0.2, 0, 0.375), p, (0, R(s * 52), 0))
+        ball("Shoulder", (0, 0, 0.01), (0.088, 0.088, 0.09), kh, a)
+        cyl("Sleeve", (0, 0, 0.09), 0.086, 0.16, kh, a, bev=0.012, r2=0.092)
+        tor("Sleeve cuff", (0, 0, 0.165), 0.083, 0.014, kh2, a)
+        cyl("Upper arm", (0, 0, 0.18), 0.05, 0.1, sk, a, bev=0, r2=0.047)
+        e = empty(f"Driver_elbow_{side}_pivot", (0, 0, 0.225), a)
+        ball("Elbow", (0, 0, 0), 0.0475, sk, e)
+        cyl("Forearm", (0, 0, 0.09), 0.047, 0.18, sk, e, bev=0, r2=0.038)
+        if s > 0:
+            cyl("Watch strap", (0, 0, 0.148), 0.045, 0.026, gold, e, bev=0.006)
+            cyl("Watch face", (0, -0.044, 0.148), 0.026, 0.016, gold, e, (R(90), 0, 0), 0.004)
+            cyl("Watch dial", (0, -0.053, 0.148), 0.019, 0.006, vest, e, (R(90), 0, 0), 0)
+        ball("Palm", (0, 0, 0.225), (0.064, 0.042, 0.066), sk, e)
+        for q, ln in ((-1, 0.078), (0, 0.092), (1, 0.08)):
+            x = q * 0.038
+            taper("Finger", [(x, 0, 0.255), (x * 1.25, -0.002, 0.255 + ln * 0.55), (x * 1.45, -0.012, 0.255 + ln), (x * 1.48, -0.013, 0.266 + ln)], [0.023, 0.023, 0.021, 0.008], sk, e)
+        taper("Thumb", [(-s * 0.04, -0.01, 0.2), (-s * 0.082, -0.018, 0.225), (-s * 0.098, -0.022, 0.262), (-s * 0.101, -0.023, 0.273)], [0.024, 0.024, 0.021, 0.008], sk, e)
+
+    # ---- head
+    h = empty("DRIVER_head_pivot", (0, -0.01, 0.56), p)
+    ball("Head", (0, 0, 0.215), (0.25, 0.235, 0.285), sk, h, seg=64)
+    ball("Jowls", (0, -0.03, 0.09), (0.215, 0.19, 0.15), sk, h, seg=64)
+    ball("Hair", (0, 0.062, 0.355), (0.266, 0.23, 0.212), bk, h, seg=64)
+    ball("Hair back", (0, 0.095, 0.21), (0.252, 0.175, 0.21), bk, h)
+    ball("Hair side", (0.125, -0.005, 0.425), (0.125, 0.165, 0.09), bk, h, (0, R(32), 0))
+    ball("Hair side", (-0.125, -0.005, 0.425), (0.125, 0.165, 0.09), bk, h, (0, R(-32), 0))
+    for i in range(6):  # combed over from a side parting
+        x = 0.14 - i * 0.052
+        taper("Hair lock", [(0.14, -0.06, 0.51), (x * 0.75 + 0.02, -0.115, 0.545 - abs(x) * 0.12), (x - 0.05, -0.125, 0.52 - abs(x - 0.02) * 0.34), (x - 0.095, -0.09, 0.495 - abs(x - 0.05) * 0.55)], [0.02, 0.04, 0.036, 0.01], bk, h)
+    taper("Cowlick", [(0.02, 0.06, 0.52), (0.03, 0.05, 0.585), (0.075, 0.04, 0.61)], [0.03, 0.02, 0.005], bk, h)
+    for s in (-1, 1):
+        k = 0 if s < 0 else 1
+        ball("Ear", (s * 0.248, 0.01, 0.175), (0.04, 0.055, 0.07), sk, h)
+        ball("Ear inner", (s * 0.268, -0.012, 0.175), (0.022, 0.034, 0.044), sk2, h)
+        ball("Sideburn", (s * 0.234, -0.035, 0.22), (0.02, 0.035, 0.065), bk, h)
+        c, r = Vector((s * 0.094, -0.178, 0.262)), 0.09
+        ball("Eye", c, r, wh, h)
+        ball("Eye bag", c + Vector((0, -0.03, -0.083)), (0.068, 0.04, 0.02), sk2, h)
+        ball(f"Driver_pupil{k}", c + Vector((0, -r * 0.95, 0)), (0.028, 0.03, 0.008), bk, h, (R(90), 0, 0))  # flat, so the lid passes over it. Aim with driver_look()
+        lid = empty(f"Driver_lid{k}_pivot", c, h)
+        hemi(f"Eyelid{k}", (0, 0, 0), r * 1.13, sk2, lid, (0, 0, 0), 0.02)
+        b = empty(f"Driver_brow{k}_pivot", (s * 0.1, -0.222, 0.378), h)
+        taper("Brow", [(-s * 0.07, -0.012, -0.004), (-s * 0.025, -0.022, 0.014), (s * 0.03, -0.012, 0.014), (s * 0.078, 0.022, -0.008)], [0.021, 0.027, 0.024, 0.008], bk, b)
+        # thick moustache with curled tips
+        taper("Moustache", [(0, -0.262, 0.108), (s * 0.05, -0.268, 0.112), (s * 0.1, -0.25, 0.082), (s * 0.145, -0.222, 0.075), (s * 0.172, -0.2, 0.108)], [0.034, 0.042, 0.034, 0.02, 0.006], bk, h)
+        ball("Nostril side", (s * 0.043, -0.262, 0.158), (0.031, 0.034, 0.028), sk, h)
+        ball("Cheek", (s * 0.152, -0.142, 0.13), (0.07, 0.065, 0.058), sk, h)
+    ball("Nose", (0, -0.272, 0.175), (0.052, 0.062, 0.05), sk, h)
+    # the mouth hangs from a hinge behind the moustache, so scaling or turning it opens and closes downwards
+    j = empty("Driver_mouth_pivot", (0, -0.12, 0.1), h)
+    ball("Mouth", (0, -0.082, -0.066), (0.09, 0.06, 0.082), mo, j)
+    ball("Tongue", (0, -0.118, -0.108), (0.055, 0.032, 0.03), tn, j)
+    ball("Teeth", (0, -0.128, -0.024), (0.064, 0.022, 0.02), tt, j)
+    tor("Lip", (0, -0.092, -0.07), 0.088, 0.013, sk2, j, (R(80), 0, 0), (1, 0.94, 1))
+    return root
+
+
 def under(root, before):
     """Parent every new parentless object to `root` (used for sets)."""
     r = empty(root, (0, 0, 0))

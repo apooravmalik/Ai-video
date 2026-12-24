@@ -6,8 +6,9 @@ Load any of these in a shot with `add("name")`. This page is written by `build_l
 
 | Preview | Name | What it is | Parts you can move or edit |
 |---|---|---|---|
-| <img src="previews/driver.jpg" width="140"> | **driver** | Auto driver, torso up. Moving head and arms. | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot` |
-| <img src="previews/driver_full.jpg" width="140"> | **driver_full** | Auto driver, whole body with trousers and sandals. Moving head, mouth, arms and legs. | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot`, `DRIVER_leg_L_pivot`, `DRIVER_leg_R_pivot`, `DRIVER_root`, `Driver_mouth_pivot` |
+| <img src="previews/driver.jpg" width="140"> | **driver** | Old auto driver, torso up. Kept for Episode 1. Use driver_v2. | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot` |
+| <img src="previews/driver_full.jpg" width="140"> | **driver_full** | Old auto driver, whole body. Use driver_v2. | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot`, `DRIVER_leg_L_pivot`, `DRIVER_leg_R_pivot`, `DRIVER_root`, `Driver_mouth_pivot` |
+| <img src="previews/driver_v2.jpg" width="140"> | **driver_v2** | The auto driver. Blinks, brows, elbows, knees, towel, watch. Four expressions with driver_expression(); sits in an auto with seat_driver(). | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot`, `DRIVER_leg_L_pivot`, `DRIVER_leg_R_pivot`, `DRIVER_root`, `Driver_brow0_pivot`, `Driver_brow1_pivot`, `Driver_elbow_L_pivot`, `Driver_elbow_R_pivot`, `Driver_knee_L_pivot`, `Driver_knee_R_pivot`, `Driver_lid0_pivot`, `Driver_lid1_pivot`, `Driver_mouth_pivot` |
 | <img src="previews/guttu.jpg" width="140"> | **guttu** | The host. Four expressions, moving beak, eyelids, wings, goggles and tiffin. | `Beak_low_pivot`, `Beak_top_pivot`, `DABBA_sponsor_slot`, `Foot`, `Goggles_pivot`, `Head_pivot`, `Kadhai_pivot`, `Wing_L_pivot`, `Wing_R_pivot` |
 | <img src="previews/pigeon.jpg" width="140"> | **pigeon** | Background bird at three detail levels. Wings flap by themselves. | whole model only |
 
@@ -15,7 +16,7 @@ Load any of these in a shot with `add("name")`. This page is written by `build_l
 
 | Preview | Name | What it is | Parts you can move or edit |
 |---|---|---|---|
-| <img src="previews/auto.jpg" width="140"> | **auto** | Auto-rickshaw with the driver inside. Wheels turn. | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot`, `DRIVER_root`, `Plate text`, `WHEEL_front_pivot`, `WHEEL_rear_pivot` |
+| <img src="previews/auto.jpg" width="140"> | **auto** | Auto-rickshaw. Wheels turn. Has the old driver inside: swap him with seat_driver(). | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot`, `DRIVER_root`, `Plate text`, `WHEEL_front_pivot`, `WHEEL_rear_pivot` |
 | <img src="previews/break_a.jpg" width="140"> | **break_a** | Breakable building, coral, 3 storeys. Closed until its upper parts slide or tip east (+x). | `BREAKA_top2_pivot`, `BREAKA_top_pivot` |
 | <img src="previews/break_b.jpg" width="140"> | **break_b** | Breakable building, teal, wide, 4 storeys. Closed until its upper parts slide or tip east (+x). | `BREAKB_top2_pivot`, `BREAKB_top_pivot` |
 | <img src="previews/break_c.jpg" width="140"> | **break_c** | Breakable building, mango, narrow, 5 storeys. Closed until its upper parts slide or tip east (+x). | `BREAKC_top2_pivot`, `BREAKC_top_pivot` |

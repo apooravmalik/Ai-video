@@ -24,6 +24,7 @@ def events(ep):
     E = []
     for k, l in ep.lines.items():
         t, c = ep.line_time(k), l.get("captions", [])
+        c = [(a / l.get("speed", 1), text) for a, text in c]  # caption times are written for the clip as recorded
         for (a, text), (b, _) in zip(c, c[1:]):
             if text:
                 E.append((t + a, t + b, words(text), l.get("height", 0.74), l.get("size", 116), 0))

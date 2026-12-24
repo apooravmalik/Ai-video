@@ -84,7 +84,8 @@ def still(o):
         key(o, f, tuple(o.location))
 
 
-def calm_driver(d, mouth=(0.8, 1, 0.3)):
+def calm_driver(d, mouth=(0.8, 1, 0.3), face="tired", look=(0.42, -0.42)):
+    driver_expression(d, face, arms=False, look=look)  # he looks at Guttu
     d["Driver_mouth_pivot"].scale = mouth
     for s, side in ((-1, "L"), (1, "R")):
         d[f"DRIVER_arm_{side}_pivot"].rotation_euler = (R(8), R(s * 162), 0)
@@ -170,7 +171,7 @@ def street(shift, keep=()):
 def roof_scene():
     add("delhi_street")
     rig, g = guttu_rig((1.9, -5.5, ROOF), tiffin=(0.72, -0.2, 0.0))
-    d = add("driver_full", loc=(0.8, -4.4, ROOF), rot=(0, 0, 14))
+    d = add("driver_v2", loc=(0.8, -4.4, ROOF), rot=(0, 0, 14))
     calm_driver(d)
     arm = d["DRIVER_arm_R_pivot"]
     hold = aim(arm, (0.12, -0.9, -0.35))
@@ -186,9 +187,12 @@ def S1_hook():
     bare_auto((1.3, -7.8, 0))
     for x, z in [(-9, 11), (8, 14)]:
         add("cloud", loc=(x, 30, z))
-    c, t = view((1.65, -6.0, 3.9), 13, 22, 50)
-    move(c, t, 1, (1.65, -6.0, 3.9), 13.0, 22)
-    move(c, t, 120, (1.65, -6.0, 4.05), 12.2, 22)
+    # open on the two faces, big enough for a phone, then pull back to show the street and the parked auto
+    c, t = view((1.5, -5.2, 6.35), 6.0, 20, 50)
+    move(c, t, 1, (1.5, -5.2, 6.35), 6.0, 20)
+    move(c, t, 52, (1.5, -5.2, 6.32), 6.2, 20)
+    move(c, t, 98, (1.6, -5.9, 4.3), 11.6, 22)
+    move(c, t, 120, (1.6, -5.9, 4.25), 11.8, 22)
 
 
 def S2_claim():
@@ -214,9 +218,9 @@ def S2_claim():
         key(cup, f, pos, (R(-tip), 0, 0))
     for f, a in [(1, 0), (34, 0), (48, -8), (66, -8), (80, 0)]:
         key(head, f, rot=(R(a), R(8), 0))
-    c, t = view((1.6, -5.35, 6.58), 5.2, 18, 70)
-    move(c, t, 1, (1.6, -5.35, 6.58), 5.3, 18)
-    move(c, t, 126, (1.62, -5.35, 6.58), 5.05, 18)
+    c, t = view((1.45, -5.35, 6.72), 5.9, 18, 70)
+    move(c, t, 1, (1.45, -5.35, 6.72), 6.0, 18)
+    move(c, t, 126, (1.47, -5.35, 6.72), 5.75, 18)
 
 
 def globe(spin_keys):
@@ -322,7 +326,11 @@ def flight(frames, scroll, p, guttu_x, driver_x, shout):
     for f, x in ((1, guttu_x[0]), (frames, guttu_x[1])):
         key(rig, f, (x, -3.5, 5.2))
     linear(rig)
-    d = add("driver_full", rot=(0, 62, 0))
+    d = add("driver_v2", rot=(0, 62, 0))
+    driver_expression(d, "panic" if shout else "shock", arms=False, look=(0.28, 0.05))
+    for side, bend in (("L", 38), ("R", 62)):
+        d[f"DRIVER_arm_{side}_pivot"].rotation_euler = (0, R(-52 if side == "L" else 52), 0)
+        d[f"Driver_knee_{side}_pivot"].rotation_euler = (R(bend), 0, 0)
     d["DRIVER_head_pivot"].rotation_euler = (0, R(-42), 0)
     d["Driver_mouth_pivot"].scale = (1, 1, 1) if shout else (0.95, 1, 0.75)
     for f, x, z in [(1, driver_x[0], 5.0), (frames // 2, sum(driver_x) / 2, 5.18), (frames, driver_x[1], 5.05)]:
@@ -345,10 +353,10 @@ def linear(o):
 
 
 def S6_flight():
-    flight(48, (-6.0, 6.0), (0.62, 0.9), (0.0, 0.3), (-1.6, -1.35), False)
-    c, t = view((-0.1, -3.5, 5.35), 10.5, 30, 45)
-    move(c, t, 1, (-0.1, -3.5, 5.35), 10.7, 30)
-    move(c, t, 48, (0.0, -3.5, 5.35), 10.2, 30)
+    flight(48, (-6.0, 6.0), (0.62, 0.9), (0.0, 0.3), (-1.8, -1.55), False)
+    c, t = view((-0.25, -3.5, 5.35), 10.5, 30, 45)
+    move(c, t, 1, (-0.25, -3.5, 5.35), 10.7, 30)
+    move(c, t, 48, (-0.15, -3.5, 5.35), 10.2, 30)
 
 
 def S7_coast():
@@ -375,10 +383,11 @@ def S7_coast():
 
 
 def S7B_shout():
-    flight(42, (6.0, 16.0), (0.9, 1.08), (0.0, 0.3), (-1.2, -0.95), True)
-    c, t = view((-0.1, -3.5, 5.5), 9.2, 30, 45)
-    move(c, t, 1, (-0.1, -3.5, 5.5), 9.4, 30)
-    move(c, t, 42, (0.05, -3.5, 5.5), 8.8, 30)
+    # the driver never catches up: there is clear air between them for the whole shot
+    flight(42, (6.0, 16.0), (0.9, 1.08), (0.1, 0.3), (-1.95, -1.75), True)
+    c, t = view((-0.5, -3.5, 5.5), 9.8, 30, 45)
+    move(c, t, 1, (-0.5, -3.5, 5.5), 9.9, 30)
+    move(c, t, 42, (-0.35, -3.5, 5.5), 9.5, 30)
 
 
 def S8_calm():
@@ -455,50 +464,55 @@ def flipped_auto():
 
 def hanging_driver():
     """Upside down from the flipped auto, on the camera side, with the chai glass on his head."""
-    d = add("driver_full", rot=(0, 180, 0))
-    calm_driver(d, (0.8, 1, 0.45))
+    d = add("driver_v2", rot=(0, 180, 0))
+    calm_driver(d, (0.8, 1, 0.45), look=(0.42, -0.38))
     for s, side in ((-1, "L"), (1, "R")):
         d[f"DRIVER_arm_{side}_pivot"].rotation_euler = (R(12), R(s * 38), 0)
         d[f"DRIVER_leg_{side}_pivot"].rotation_euler = (R(8 * s), R(s * -7), 0)
-    d.root.location = (AUTO_AT[0] - 0.15, AUTO_AT[1] - 0.82, 2.15)
-    cup = chai("Head cup", d["DRIVER_head_pivot"], (0, 0, 0.42))
+    d.root.location = (AUTO_AT[0] - 0.3, AUTO_AT[1] - 0.82, 2.32)
+    cup = chai("Head cup", d["DRIVER_head_pivot"], (0, 0.03, 0.6))
     cup.scale = (1.9,) * 3
     return d
 
 
 def S9_restart():
-    begin(175)
-    rubble_city(jerk=40)
+    """Slow drift down, then the jolt lands on the words "doosra jhatka". Nothing ever passes in front of Guttu."""
+    J = 130  # the jolt
+    L = J + 42  # Guttu lands
+    begin(215)
+    rubble_city(jerk=J)
     ax, ay = AUTO_AT
-    a = bare_auto((ax - 1.4, ay - 2.6, 0))
-    for f, x, z, turn in [(1, ax - 1.4, 0, 0), (40, ax - 1.4, 0, 0), (44, ax - 1.1, 0.5, 25), (52, ax - 0.3, 2.6, 110), (60, ax + 0.1, 1.9, 195), (64, ax, 2.15, 174), (68, ax, 1.87, 180)]:
-        key(a.root, f, (x, ay - 2.6 * max(0, min(1, (60 - f) / 16)), z), (0, R(turn), R(90)))
+    x0 = ax - 0.15
+    a = bare_auto((x0, ay - 2.6, 0))
+    for f, x, z, turn in [(1, x0, 0, 0), (J, x0, 0, 0), (J + 4, x0, 0.5, 25), (J + 12, x0, 2.2, 110), (J + 20, ax + 0.1, 1.9, 195), (J + 24, ax, 2.15, 174), (J + 28, ax, 1.87, 180)]:
+        key(a.root, f, (x, ay - 2.6 * max(0, min(1, (J + 20 - f) / 16)), z), (0, R(turn), R(90)))
     # he has fallen about 5 m and drifts onto the heap, still lying
     rig, g = guttu_rig((SEAT_X, -0.4, 1.0), tiffin=(0.9, -0.15, 0.0))
     airborne(g)
-    for f, x, z in [(1, -3.2, 6.0), (24, -2.4, 5.6), (50, -1.7, 4.1), (72, -1.0, 2.45), (86, -0.6, 1.45), (96, SEAT_X, 0.98), (101, SEAT_X, 0.94), (108, SEAT_X, 1.0)]:
+    for f, x, z in [(1, -2.1, 4.9), (J, -1.0, 3.0), (L - 10, -0.6, 1.5), (L, SEAT_X, 0.98), (L + 5, SEAT_X, 0.94), (L + 12, SEAT_X, 1.0)]:
         key(rig, f, (x, -0.4, z))
-    d = add("driver_full")
-    calm_driver(d, (0.9, 1, 0.6))
-    for f, loc, turn in [(1, (-5.5, -3.6, 6.6), 60), (40, (-3.3, -4.2, 4.3), 80), (70, (-1.7, -4.6, 4.0), 110), (100, (ax - 0.5, ay - 0.8, 3.5), 155), (118, (ax - 0.15, ay - 0.82, 1.95), 186), (126, (ax - 0.15, ay - 0.82, 2.25), 176), (134, (ax - 0.15, ay - 0.82, 2.15), 180)]:
+    # the driver comes down on the east side, over the auto
+    d = add("driver_v2")
+    calm_driver(d, (0.9, 1, 0.8), "panic", (0, 0))
+    ex, ey = ax - 0.3, ay - 0.82
+    for f, loc, turn in [(1, (-0.5, ey, 7.9), 60), (J, (0.25, ey, 5.0), 105), (L, (ex - 0.2, ey, 3.6), 165), (L + 16, (ex, ey, 2.14), 186), (L + 23, (ex, ey, 2.42), 176), (L + 30, (ex, ey, 2.32), 180)]:
         key(d.root, f, loc, (0, R(turn), 0))
     for s, side in ((-1, "L"), (1, "R")):
         arm = d[f"DRIVER_arm_{side}_pivot"]
-        for f, y in [(1, 70), (60, 120), (100, 60), (130, 38)]:
+        for f, y in [(1, 70), (J, 120), (L, 60), (L + 26, 38)]:
             key(arm, f, rot=(R(12), R(s * y), 0))
-    cup = chai("Head cup", loc=(-3, -4.5, 6))
+    cup = chai("Head cup", loc=(2, -4.5, 9))
     cup.scale = (1.9,) * 3
-    head_end = (ax - 0.15, ay - 0.84, 2.15 - 0.78 - 0.56 - 0.42)
-    for f, loc, turn in [(1, (-3.6, -4.4, 6.0), 0), (90, (ax - 0.9, ay - 0.84, 3.4), 320), (138, (head_end[0], head_end[1], head_end[2] + 0.9), 500), (148, head_end, 540)]:
+    head_end = (ex, ay - 0.8, 2.32 - 0.78 - 0.56 - 0.6)
+    for f, loc, turn in [(1, (1.7, ay - 0.9, 9.5), 0), (L, (1.9, ay - 0.9, 5.0), 320), (L + 24, (1.95, ay - 1.0, 1.2), 500), (L + 32, head_end, 540)]:
         key(cup, f, loc, (0, R(turn), 0))
-    dust((SEAT_X, -0.7, 1.05), 96)
-    dust((ax, ay - 0.3, 0.1), 60, 7)
+    dust((SEAT_X, -0.7, 1.05), L)
+    dust((ax, ay - 0.3, 0.1), J + 20, 7)
     c, t = view((-0.7, -1.2, 3.0), 13.5, 20, 50)
-    move(c, t, 1, (-0.8, -1.2, 3.1), 13.8, 20)
-    move(c, t, 40, (-0.4, -1.8, 2.2), 12.6, 20)
-    move(c, t, 66, (0.2, -1.8, 2.0), 11.6, 20)
-    move(c, t, 100, (0.0, -1.0, 1.4), 8.0, 22)
-    move(c, t, 175, (0.3, -1.0, 1.0), 7.7, 22)
+    move(c, t, 1, (-0.2, -1.2, 3.1), 13.0, 20)
+    move(c, t, J, (0.15, -1.6, 2.5), 11.8, 20)
+    move(c, t, L, (0.0, -1.0, 1.7), 9.0, 21)
+    move(c, t, 215, (0.3, -1.0, 1.0), 7.7, 22)
     card()
 
 
@@ -577,15 +591,16 @@ def S11_express():
 
 
 def S12_agla():
-    g, d = heap_scene(138)
+    g, d = heap_scene(186)
     head = g["Head_pivot"]
     away = (R(2), 0, R(58))
-    for f, rot in [(1, away), (45, away), (64, (R(4), 0, R(30))), (92, (R(6), 0, 0)), (138, (R(6), 0, 0))]:
+    for f, rot in [(1, away), (45, away), (62, (R(4), 0, R(30))), (84, (R(6), 0, 0)), (186, (R(6), 0, 0))]:
         key(head, f, rot=rot)
     c, t = view((0.3, -1.0, 1.0), 7.6, 22, 50)
     move(c, t, 1, (0.3, -1.0, 1.0), 7.8, 22)
     move(c, t, 45, (0.2, -1.0, 1.1), 7.2, 22)
-    move(c, t, 138, (SEAT_X, -0.6, 1.72), 3.7, 12)
+    move(c, t, 150, (SEAT_X, -0.6, 1.72), 3.7, 12)
+    move(c, t, 186, (SEAT_X, -0.6, 1.72), 3.6, 12)
 
 
 SHOTS = [S1_hook, S2_claim, S3_fact, S4_brake, S5_shear, S6_flight, S7_coast, S7B_shout, S8_calm, S9_restart, S10_plan,

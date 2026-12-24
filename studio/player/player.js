@@ -50,13 +50,14 @@ const ENV = {
   studio: makeEnv(C(.56,.64,.75), C(.6,.64,.72), C(.4,.38,.42))
 };
 
-function addLights(scene) {
+// half: half the width of the area with shadows. A very wide shot sets "shadow" in episode.json.
+function addLights(scene, half = 9) {
   const sun = new THREE.DirectionalLight(new THREE.Color(1, .93, .8), 3.6);
   const dir = new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(48*Math.PI/180, 6*Math.PI/180, -38*Math.PI/180, 'ZYX'));
   sun.position.copy(dir).multiplyScalar(30); sun.target.position.set(0, 0, 1);
   sun.position.add(sun.target.position);
   sun.castShadow = true; sun.shadow.mapSize.setScalar(matchMedia('(pointer:coarse)').matches ? 2048 : 4096);
-  Object.assign(sun.shadow.camera, {left:-9, right:9, top:9, bottom:-9, near:1, far:70});
+  Object.assign(sun.shadow.camera, {left:-half, right:half, top:half, bottom:-half, near:1, far:70});
   sun.shadow.camera.up.set(0, 0, 1);
   sun.shadow.radius = 5; sun.shadow.normalBias = .03; sun.shadow.bias = -.0003;
   scene.add(sun, sun.target);
@@ -78,7 +79,7 @@ async function build(s) {
   const scene = new THREE.Scene(), root = gltf.scene;
   scene.background = s.studio ? C(.56,.64,.75) : C(.262,.465,.75);
   scene.environment = s.studio ? ENV.studio : ENV.sky; scene.environmentIntensity = .95;
-  addLights(scene); scene.add(root);
+  addLights(scene, s.shadow); scene.add(root);
   const by = {}; root.traverse(o => { if (o.userData.name) by[o.userData.name] = o; });
   // GLTFLoader cleans names, so also index the cleaned form
   const find = n => root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(n)) || by[n];
@@ -109,8 +110,9 @@ async function build(s) {
   for (const n of ['Lid0','Lid1','Beak_low_pivot','Head_pivot','GUTTU_root','Wing_L_pivot','AUTO_root','DRIVER_head_pivot','DRIVER_arm_L_pivot','DRIVER_arm_R_pivot']) {
     const o = find(n); if (o) N[n] = {o, p:o.position.clone(), q:o.quaternion.clone(), s:o.scale.clone(), tr:!!meta.anim[n]?.t}; }
   // Any other character talks and blinks if its empties are named NAME_mouth_pivot, NAME_head_pivot, NAME_lid..._pivot
+  // ("G_..." is the shape inside an empty, not the empty: turning it as well would turn the part twice)
   const cast = [];
-  root.traverse(o => { const m = /^(.+?)_(mouth|head|lid\w*)_pivot/.exec(o.name); if (m && m[1] !== 'DRIVER') cast.push({o, who:m[1].toLowerCase(), part:m[2].slice(0, 3), q:o.quaternion.clone(), moved:Object.keys(meta.anim).some(k => meta.anim[k].t && find(k) === o)}); });
+  root.traverse(o => { const m = /^(?!G_)(.+?)_(mouth|head|lid\w*)_pivot/.exec(o.name); if (m && m[1] !== 'DRIVER') cast.push({o, who:m[1].toLowerCase(), part:m[2].slice(0, 3), q:o.quaternion.clone(), moved:Object.keys(meta.anim).some(k => meta.anim[k].t && find(k) === o)}); });
   const birds = Object.keys(meta.flap).filter(n => !/^Swarm/.test(n) && !meta.anim[n]).map(find).filter(Boolean).map(o => ({o, p:o.position.clone()}));
   return {scene, root, rig, meta, tracks, flaps, swarms, N, cast, birds, id:s.id, shot:s};
 }

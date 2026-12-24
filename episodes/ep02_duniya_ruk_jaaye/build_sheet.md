@@ -18,7 +18,7 @@ Approved by the maker through the plan review. Follow script.md and library/gutt
 |---|---|---|---|
 | Guttu + tiffin | reuse | guttu | lying and flying are poses |
 | Parked auto, flipped auto | reuse | auto | hide DRIVER_root while the driver is elsewhere |
-| Driver, whole body | build new | driver_full | same face and shirt as drv(), legs |
+| Driver, whole body | build new | driver_v2 | blinks, brows, elbows, knees |
 | Two-storey roof house, street, garbage heap | build new | delhi_street | |
 | Buildings that shear | build new | break_a, break_b, break_c | base and upper part separate |
 | Earth, India marker, giant brake | build new | earth_brake | |

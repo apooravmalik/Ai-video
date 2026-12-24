@@ -34,10 +34,12 @@ episodes/ep01_kabooter/ is the worked example. Open it only when you need one.
 - If there is no script yet, ask for it. Do not draft one.
 - If something is unclear, impossible, unsafe or looks factually wrong, ask in build_sheet.md under "Questions". Put ideas under "Suggestions" and leave them out until the maker says yes.
 - **Voice-over:** record it in Google AI Studio through Claude in Chrome. Follow `.claude/skills/record-voices/SKILL.md` exactly. Voices come from library/cast.md. If a word, voice, feeling or pronunciation is unclear, ask the maker before recording.
-- If a voice clip is longer than its shot, stretch the shot. Never cut or speed up the clip.
+- If a voice clip is longer than its shot, stretch the shot. Never cut a clip.
+- **Keep it fast.** Narrator lines play about 13% faster (`"speed": 1.13`). Guttu and the driver always play at normal speed. Keep silences short. Follow "Pace" in PLAYBOOK.md section 6.
 
 ## Working rules
 
+- The auto driver is always `driver_v2`, also inside an auto (`seat_driver()`). Never use `driver` or `driver_full` in a new episode. See "The driver" in PLAYBOOK.md section 4.
 - Never rebuild a model that is in library/. Load it with `add()`. New models go into the library first, then into the episode.
 - Order: read script.md, write build_sheet.md (get the maker's OK), new models, scenes, web, voices (record-voices), sound, check (look at build/contact_sheet.jpg), maker's OK, film, finish. The animator may run `check` before the voices exist.
 - Run Python as `.venv\Scripts\python.exe` (Mac/Linux: `.venv/bin/python`).

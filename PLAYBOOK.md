@@ -135,6 +135,8 @@ def S3_fact():
 | `key(obj, frame, loc, rot, sc)` | Set a pose at a frame. Wrap angles in `R()` |
 | `hide(obj, frame, True)` | Show or hide from a frame |
 | `expression(g, name)` | Guttu's face and wings. Call it before `key()` |
+| `driver_expression(d, name)` | The driver's face and arms: panic, shock, tired, happy. `arms=False` changes only the face |
+| `seat_driver(auto, name)` | Put the driver in an auto, hands on the bars |
 | `goggles_down(g, frame)`, `dabba_open(g, frame)` | Ready-made Guttu gags |
 | `pigeon(...)`, `flock_text(["KABOOT", "-ER"])` | One bird, or hundreds spelling words |
 | `count(counter, 1000, 10343, 6, 50)` | Spin the counter |
@@ -161,6 +163,25 @@ Frames are source frames, 30 per second.
 | Crowd, flock, many | `pigeon(detail="low")` or copies with different timing. Never all in step |
 | Realises, is shocked | 6 to 10 still frames, then change expression in one frame with a cut |
 | Silence, awkward pause | Freeze everything except the camera drift |
+
+### The driver
+
+The auto driver is always **`driver_v2`**. `driver` and `driver_full` are old versions, kept only so Episode 1 can be rebuilt.
+
+```python
+d = add("driver_v2", loc=(1, 0, 0))
+driver_expression(d, "tired")            # before any key()
+
+a = add("auto")
+seat_driver(a, "panic")                  # the auto file still has the old driver inside: this swaps him
+```
+
+- **Which face:** `tired` before and after Guttu's idea, `shock` when it starts, `panic` while it happens, `happy` only when he wrongly thinks it's over.
+- **Moving parts:** head, mouth, eyelids, brows, shoulders, elbows, hips and knees. Bend the elbows and knees when he falls or flies, or he looks stiff.
+- **Eyes:** `driver_look(d, x, z)`, or `look=(x, z)` in `driver_expression()`, turns both eyes the same way. Make him look at whoever he is with. Check a close-up: the lid must pass over the pupil, never under it.
+- **Blinks:** add `"close": {"driver": 2.9}` beside `blink` for panic and shock, 2.3 for happy, 1.4 for tired.
+- **An empty auto:** delete `DRIVER_root` and everything under it, as `bare_auto()` does in Episode 2.
+- **Framing:** he is about 1.8 units tall with a big head. Check that his head and hands stay in the picture and never touch or cover Guttu.
 
 ### Rules that keep the style
 
@@ -237,11 +258,27 @@ Here output frames 8 to 72 play source frames 8 to 38. The picture slows while G
 | Setting | Clock | Example |
 |---|---|---|
 | Line starts at `at` | Output frame in that shot | `"at": 34` |
+| `speed` | Narrator lines only | `"speed": 1.13` plays the clip 13% faster at the same pitch. Caption times stay as measured on the original clip |
 | Captions | Seconds into the clip; end with `null` | `[[0, "Pesh hai..."], [1.64, "*Kaboot-er!*"], [3.0, null]]` |
 | Sounds and sound words | Source frame, or seconds into a line | `["S4", 27]` or `["g7", 1.68]` |
 | `blink` | Output frame | `[30, 58]` |
 | `hits` (Guttu squash), `auto_hits`, `shake`, `flail` | Source frame | `[[28, 0.28]]` |
 | `punch_in` | Source frame | Fast push to a face; the phone slides away |
+
+### Pace
+
+The maker found the first cut of Episode 2 (52.7 seconds) too slow and approved a trimmed one (44.9 seconds). Start every episode at the approved pace:
+
+| What | Rule |
+|---|---|
+| Narrator | `"speed": 1.13`. Shorten the pictures in those shots to match |
+| Guttu and other characters | Never sped up. A slow Guttu beside a fast narrator is part of the joke |
+| Silence between lines | Usually under 1 second. Up to about 1.6 seconds when something big happens on screen |
+| Pause before the punchline | About 1.6 seconds, including Guttu's turn to the camera. Don't cut it shorter |
+| After the last line | Under 2 seconds, only for the closing sound |
+| Too slow? | Trim silence first, then speed up the narrator. Don't speed up the whole video |
+
+While a character talks, keep that part of `timing` at normal speed, or the mouth and movement look rushed. `sound` prints when every line starts and ends: use it to find long silences before `check`.
 
 - In captions `*stars*` make yellow and `+plus+` makes green. Show 1-3 words at a time.
 - `who` is the character's name in lower case: `guttu`, `driver`, or a new one. Use `narr` for a voice we don't see.
@@ -292,6 +329,7 @@ To redo one line: `/record-voices ep02_name 07`, and say what was wrong with it.
 | Slow blinks in stretched shots | Blinks use output frames |
 | Small details broken after compression | 16-bit positions |
 | Captions over faces or letters | Look at the contact sheet before exporting |
+| Episode 2 felt slow | Shorter silences and a 13% faster narrator, with Guttu at normal speed (section 6, Pace) |
 
 ---
 

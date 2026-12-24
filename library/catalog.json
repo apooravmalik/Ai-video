@@ -18,7 +18,7 @@
  },
  "driver": {
   "kind": "characters",
-  "about": "Auto driver, torso up. Moving head and arms.",
+  "about": "Old auto driver, torso up. Kept for Episode 1. Use driver_v2.",
   "root": "DRIVER_root",
   "move_these": [
    "DRIVER_arm_L_pivot",
@@ -37,7 +37,7 @@
  },
  "auto": {
   "kind": "props",
-  "about": "Auto-rickshaw with the driver inside. Wheels turn.",
+  "about": "Auto-rickshaw. Wheels turn. Has the old driver inside: swap him with seat_driver().",
   "root": "AUTO_root",
   "move_these": [
    "AUTO_root",
@@ -157,7 +157,7 @@
  },
  "driver_full": {
   "kind": "characters",
-  "about": "Auto driver, whole body with trousers and sandals. Moving head, mouth, arms and legs.",
+  "about": "Old auto driver, whole body. Use driver_v2.",
   "root": "DRIVERFULL_root",
   "move_these": [
    "DRIVERFULL_root",
@@ -272,6 +272,29 @@
    "BANNER_sheet_pivot",
    "BANNER_text_bottom",
    "BANNER_text_top"
+  ]
+ },
+ "driver_v2": {
+  "kind": "characters",
+  "about": "The auto driver. Blinks, brows, elbows, knees, towel, watch. Four expressions with driver_expression(); sits in an auto with seat_driver().",
+  "root": "DRIVERV2_root",
+  "move_these": [
+   "DRIVERV2_root",
+   "DRIVER_arm_L_pivot",
+   "DRIVER_arm_R_pivot",
+   "DRIVER_head_pivot",
+   "DRIVER_leg_L_pivot",
+   "DRIVER_leg_R_pivot",
+   "DRIVER_root",
+   "Driver_brow0_pivot",
+   "Driver_brow1_pivot",
+   "Driver_elbow_L_pivot",
+   "Driver_elbow_R_pivot",
+   "Driver_knee_L_pivot",
+   "Driver_knee_R_pivot",
+   "Driver_lid0_pivot",
+   "Driver_lid1_pivot",
+   "Driver_mouth_pivot"
   ]
  }
 }

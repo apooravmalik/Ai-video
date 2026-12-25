@@ -1,7 +1,9 @@
 node_modules/
+library/sfx/cache/
 __pycache__/
 *.blend1
 episodes/*/build/
 .DS_Store
 .venv/
+.env
 .claude/settings.local.json

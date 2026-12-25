@@ -5,6 +5,9 @@
     python make.py ep02_my_topic clips       list voice clip lengths and pauses
     python make.py ep02_my_topic scenes      build scenes/*.blend from the library      (add S3 for one shot)
     python make.py ep02_my_topic web         convert the scenes for the web player      (add S3 for one shot)
+    python make.py ep02_my_topic sfx         fetch 3 sound options for each cue in sfx_cues.json
+    python make.py ep02_my_topic sfx-pick    the page where the maker listens and saves picks
+    python make.py ep02_my_topic credits     write credits.txt from the picks
     python make.py ep02_my_topic sound       mix voices, effects and music
     python make.py ep02_my_topic check       quick contact sheet of the whole episode
     python make.py ep02_my_topic preview     play it live in your browser
@@ -126,6 +129,12 @@ def main():
             run(PY, "studio/export_web.py", ep.dir, *only)
             run("node", "studio/compress.mjs", ep.build / "web/m")
             player_files(ep)
+        elif s == "sfx":
+            run(PY, "studio/sfx.py", ep.dir)
+        elif s == "sfx-pick":
+            run(PY, "studio/sfx_page.py", ep.dir)
+        elif s == "credits":
+            run(PY, "studio/sfx.py", ep.dir, "--credits")
         elif s == "sound":
             run(PY, "studio/audio.py", ep.dir)
             player_files(ep)

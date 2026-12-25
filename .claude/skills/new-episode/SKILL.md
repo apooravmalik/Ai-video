@@ -14,7 +14,7 @@ You are the director. Hand the work to the agents one at a time. In each task na
 3. **Write build_sheet.md** using section 3 of the playbook: every character, prop and set with reuse, restyle, build new or simple shape; then every shot with its set, camera, movement and key frames. List questions and suggestions separately.
 4. **Show the maker** a short summary: what is reused, what is new, the questions. Stop for their OK.
 5. **Build missing models.** Tell the maker Opus is about to be used, then run `model-maker` once per missing model, one at a time. Show their preview pictures.
-6. **Fill in episode.json** with the maker's exact words (`lines`) and only the sounds, sound words and music they listed, on the build sheet's frames. Sound effects come from the script, the episode's sounds/ folder or library/sounds/.
+6. **Fill in episode.json** with the maker's exact words (`lines`) and only the sounds, sound words and music they listed, on the build sheet's frames. Sound effects go in sfx_cues.json and follow PLAYBOOK.md section 13 (`sfx`, then the maker picks on `sfx-pick`). The episode's sounds/ folder and library/sounds/ are for files the maker names.
 7. **Animate:** run `animator` once for the whole episode.
 8. **Record the voices** by following .claude/skills/record-voices/SKILL.md (you make the list, `voice-recorder` uses the browser). Skip the recording if the maker already put clips in voice/.
 9. **Fit the voices.** Have `runner` run `clips`. Set the caption times in episode.json from it, then have `runner` run `sound`. For lines marked TOO LONG, have `animator` stretch those shots. Then `runner` runs `sound` and `check`.

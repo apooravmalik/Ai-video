@@ -1,3 +1,6 @@
 {
-  "model": "sonnet"
+  "model": "sonnet",
+  "permissions": {
+    "deny": ["Agent(astra)", "Agent(sol)", "Agent(terra)", "Agent(luna)"]
+  }
 }

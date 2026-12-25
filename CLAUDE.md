@@ -21,7 +21,7 @@ episodes/ep01_kabooter/ is the worked example. Open it only when you need one.
 - It puts the maker's exact words, and only their sounds, in episode.json.
 - Run one agent at a time. Never one agent per shot.
 - Use Opus only through `model-maker`, and tell the maker before starting it.
-- For studio work use only these four agents, not general task-routing agents.
+- In this repo use only these four agents. This overrides any global task-routing rules: never use `astra`, `sol`, `terra` or `luna` here. Work none of the four covers, the main chat does itself.
 - Agents can't ask the maker. If one returns a question, ask the maker, then continue that agent or start it again with the answer.
 
 ## Who decides what

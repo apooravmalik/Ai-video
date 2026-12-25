@@ -36,9 +36,10 @@ def events(ep):
     return E
 
 
-def draw(parts, size, width):
+def draw(parts, size, width, side=60):
+    """One caption picture, shrunk until `side` pixels stay free on each edge."""
     font = ImageFont.truetype(FONT, size)
-    while sum(font.getlength(t) for t, _ in parts) > width - 120:
+    while sum(font.getlength(t) for t, _ in parts) > width - 2 * side:
         size -= 4
         font = ImageFont.truetype(FONT, size)
     st = round(size * 0.11)
@@ -55,7 +56,12 @@ def draw(parts, size, width):
 class Captions:
     def __init__(self, ep, size=(1080, 1920)):
         self.w, self.h = size
-        self.items = [(a, b, draw(p, s, self.w), y, r) for a, b, p, y, s, r in events(ep)]
+        # "reel_safe": keep words clear of Instagram's right-hand buttons, top bar and bottom text
+        safe = ep.d.get("reel_safe", False)
+        side = 160 if safe else 60
+        self.items = [
+            (a, b, draw(p, s, self.w, side), min(max(y, 0.16), 0.68) if safe else y, r) for a, b, p, y, s, r in events(ep)
+        ]
 
     def on(self, im, t):
         for a, b, pic, y, tilt in self.items:

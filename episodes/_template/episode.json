@@ -1,6 +1,7 @@
 {
   "title": "Untitled",
   "fps": 30,
+  "reel_safe": true,
   "shots": [
     {"id": "S1", "name": "1. Character", "timing": [[0, 0], [75, 75]], "acting": {"mood": "smug", "blink": [30, 60]}},
     {"id": "S2", "name": "2. Studio", "studio": true, "timing": [[0, 0], [75, 75]], "acting": {}}

@@ -215,10 +215,10 @@ def S3_pills():
         key(o, f + 16, (end[0], end[1], end[2] + 0.16), (R(360), R(10), 0))
         key(o, f + 19, end, (R(360), 0, 0))
 
-    c, t = tcam((0, -5.5, 3.7), (0, 0, 0.75), 50)
-    shot(c, t, 1, (-0.25, -5.7, 3.8), (-0.04, 0, 0.75))
-    shot(c, t, 30, (0, -5.6, 3.75), (0, 0, 0.75))
-    shot(c, t, 90, (0.12, -5.3, 3.55), (0.02, 0, 0.75))
+    c, t = tcam((0, -5.5, 3.7), (0, 0, 0.3), 50)
+    shot(c, t, 1, (-0.25, -5.7, 3.8), (-0.04, 0, 0.3))
+    shot(c, t, 30, (0, -5.6, 3.75), (0, 0, 0.3))
+    shot(c, t, 90, (0.12, -5.3, 3.55), (0.02, 0, 0.3))
 
 
 # ---------- S4 ----------
@@ -423,9 +423,9 @@ def S6_fries():
     for f, v in ((1, (0, 0, R(-6))), (14, (0, 0, R(-6))), (28, (R(-8), 0, R(22))), (100, (R(-6), 0, R(22))), (116, (0, 0, R(0)))):
         key(head, f, rot=v)
 
-    c, t = tcam((0.3, -13.4, 4.5), (0.15, 0, 1.95), 57)
-    shot(c, t, 1, (0.4, -13.8, 4.6), (0.05, 0, 1.95))
-    shot(c, t, 120, (-0.2, -12.9, 4.3), (0.0, 0, 1.9))
+    c, t = tcam((0.3, -13.4, 4.5), (0.15, 0, 1.2), 57)
+    shot(c, t, 1, (0.4, -13.8, 4.6), (0.05, 0, 1.2))
+    shot(c, t, 120, (-0.2, -12.9, 4.3), (0.0, 0, 1.15))
 
 
 # ---------- S7 ----------
@@ -473,9 +473,9 @@ def S7_one_fry():
         key(o, 30, tuple(mouth), (0, 0, 0))
         key(o, 40, (mouth.x + dx, mouth.y - 0.2, mouth.z + dz - 0.35), (R(90 + 40 * i), R(60), 0))
 
-    look = (-1.3, -0.6, 1.1)
-    c, t = tcam((-0.5, -10.8, 3.0), (-0.85, -0.3, 1.6), 50)
-    shot(c, t, 1, (-0.5, -10.8, 3.0), (-0.8, -0.3, 1.6))
+    look = (-1.3, -0.6, 0.7)
+    c, t = tcam((-0.5, -10.8, 3.0), (-0.85, -0.3, 1.0), 50)
+    shot(c, t, 1, (-0.5, -10.8, 3.0), (-0.8, -0.3, 1.0))
     shot(c, t, 90, (-1.15, -7.3, 2.0), look)
 
 
@@ -510,16 +510,16 @@ def S8_double_dose():
     for f, v in ((1, (0, 0, 0)), (28, (0, 0, 0)), (36, (R(7), 0, R(16))), (46, (R(-4), 0, R(8)))):
         key(head, f, rot=v)
 
-    pos, look = Vector((-0.25, -12.8, 4.2)), Vector((-0.12, 0, 1.75))
+    pos, look = Vector((-0.25, -12.8, 4.2)), Vector((-0.12, 0, 1.05))
     c, t = tcam(tuple(pos), tuple(look), 54)
     shot(c, t, 1, tuple(pos), tuple(look))
     end = pos.lerp(look, 0.03)
     shot(c, t, 60, tuple(end), tuple(look))
-    # cut to black at source frame 58 (blend frame 59), mid-squeeze
+    # cut to black mid-squeeze, held long enough to read
     way = (look - end).normalized()
     black = box("Black", tuple(end + way * 0.6), (3, 0.01, 3), mat("Black", (0, 0, 0), 1, metal=1), bev=0)
     black.rotation_euler = way.to_track_quat("Y", "Z").to_euler()
-    shown([black], 59)
+    shown([black], 53)
 
 
 SHOTS = [S1_rx, S2_clinic, S3_pills, S4_nakli, S5_fail, S6_fries, S7_one_fry, S8_double_dose]

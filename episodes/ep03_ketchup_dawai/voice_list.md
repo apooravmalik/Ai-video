@@ -1,4 +1,4 @@
-# Voice list (waiting for the maker's OK)
+# Voice list (recorded; the maker left the choices to Claude, so it still needs a listen)
 
 Narrator: Charon, "curious, quick, like sharing a crazy fact with a friend".
 Guttu: Algenib, "smug, lazy, overconfident fake expert, slightly nasal".

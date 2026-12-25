@@ -190,7 +190,7 @@ seat_driver(a, "panic")                  # the auto file still has the old drive
 - The camera always drifts a little. It moves fast only on a punchline.
 - Let every gag stay readable for at least half a second.
 - Put a movement 1 or 2 frames before its sound, never after.
-- Leave space for captions: around 74% down, or 12% from the top when something sits low. Instagram covers the bottom and right edge.
+- Leave space for captions. **Reel danger zones:** Instagram covers the top 14%, the bottom third and the right-hand button strip. Captions sit between 16% and 68% from the top (`"height"`, usually 0.66, or 0.17 when something sits low), and `"reel_safe": true` in episode.json keeps them 160 px from both sides. Faces and on-screen words stay out of those zones too.
 - **Guttu's specs are always down over his eyes** in every new episode: call `goggles_on(g)` in every shot where he appears. `goggles_down()` (the snap gag) is only for rebuilding Episode 1.
 - Look at the contact sheet yourself before showing it. Check cropped heads, captions over faces, objects floating or cutting into each other.
 

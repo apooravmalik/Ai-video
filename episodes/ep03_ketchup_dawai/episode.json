@@ -1,0 +1,202 @@
+{
+  "title": "Ketchup kabhi dawai thi",
+  "fps": 30,
+  "shots": [
+    {
+      "id": "S1",
+      "name": "1. Rx label",
+      "timing": [
+        [0, 0],
+        [90, 90]
+      ],
+      "acting": {},
+      "studio": true
+    },
+    {
+      "id": "S2",
+      "name": "2. Clinic",
+      "timing": [
+        [0, 0],
+        [120, 120]
+      ],
+      "acting": {
+        "blink": [22, 100],
+        "close": {
+          "doctor": 2.15,
+          "patient": 2.15
+        }
+      }
+    },
+    {
+      "id": "S3",
+      "name": "3. Pills",
+      "timing": [
+        [0, 0],
+        [90, 90]
+      ],
+      "acting": {},
+      "studio": true
+    },
+    {
+      "id": "S4",
+      "name": "4. Nakli",
+      "timing": [
+        [0, 0],
+        [120, 120]
+      ],
+      "acting": {
+        "blink": [12, 62],
+        "close": {
+          "doctor": 2.15,
+          "patient": 2.15
+        },
+        "shake": [
+          [105, 116, 0.06]
+        ]
+      }
+    },
+    {
+      "id": "S5",
+      "name": "5. Fail",
+      "timing": [
+        [0, 0],
+        [90, 90]
+      ],
+      "acting": {
+        "shake": [
+          [15, 24, 0.05]
+        ]
+      },
+      "studio": true
+    },
+    {
+      "id": "S6",
+      "name": "6. Fries",
+      "timing": [
+        [0, 0],
+        [120, 120]
+      ],
+      "acting": {
+        "mood": "smug",
+        "waving": 0.001,
+        "blink": [10, 108]
+      }
+    },
+    {
+      "id": "S7",
+      "name": "7. One fry",
+      "timing": [
+        [0, 0],
+        [90, 90]
+      ],
+      "acting": {
+        "mood": "smug",
+        "waving": 0.001,
+        "blink": [
+          64
+        ],
+        "hits": [
+          [30, 0.07]
+        ]
+      }
+    },
+    {
+      "id": "S8",
+      "name": "8. Double dose",
+      "timing": [
+        [0, 0],
+        [60, 60]
+      ],
+      "acting": {
+        "mood": "smug",
+        "waving": 0.001,
+        "blink": [
+          20
+        ]
+      }
+    }
+  ],
+  "lines": {
+    "n01": {
+      "file": "voice/01.wav",
+      "who": "narr",
+      "shot": "S1",
+      "at": 4,
+      "text": "Ketchup kabhi dawai thi. Sach mein.",
+      "height": 0.74,
+      "captions": [],
+      "speed": 1.13
+    },
+    "n02": {
+      "file": "voice/02.wav",
+      "who": "narr",
+      "shot": "S2",
+      "at": 4,
+      "text": "1834, America. Ek doctor ne bola: pet kharab hai? Ketchup lo.",
+      "height": 0.74,
+      "captions": [],
+      "speed": 1.13
+    },
+    "n03": {
+      "file": "voice/03.wav",
+      "who": "narr",
+      "shot": "S3",
+      "at": 4,
+      "text": "Phir iski goliyan bhi bikne lagi.",
+      "height": 0.74,
+      "captions": [],
+      "speed": 1.13
+    },
+    "n04": {
+      "file": "voice/04.wav",
+      "who": "narr",
+      "shot": "S4",
+      "at": 4,
+      "text": "Par kuch nakli goliyon mein tamatar nahi, julaab nikla!",
+      "height": 0.74,
+      "captions": [],
+      "speed": 1.13
+    },
+    "n05": {
+      "file": "voice/05.wav",
+      "who": "narr",
+      "shot": "S5",
+      "at": 4,
+      "text": "Aur ketchup? Usse pet kabhi theek hua hi nahi.",
+      "height": 0.74,
+      "captions": [],
+      "speed": 1.13
+    },
+    "n06": {
+      "file": "voice/06.wav",
+      "who": "narr",
+      "shot": "S6",
+      "at": 4,
+      "text": "Guttu, ye kya hai?",
+      "height": 0.74,
+      "captions": [],
+      "speed": 1.13
+    },
+    "g07": {
+      "file": "voice/07.wav",
+      "who": "guttu",
+      "shot": "S7",
+      "at": 48,
+      "text": "Doctor ne bola hai.",
+      "height": 0.74,
+      "captions": []
+    },
+    "g08": {
+      "file": "voice/08.wav",
+      "who": "guttu",
+      "shot": "S8",
+      "at": 4,
+      "text": "Double dose.",
+      "height": 0.74,
+      "captions": []
+    }
+  },
+  "sound_words": [],
+  "music": {},
+  "sounds": []
+}

@@ -296,5 +296,90 @@
    "Driver_lid1_pivot",
    "Driver_mouth_pivot"
   ]
+ },
+ "ketchup_bottle": {
+  "kind": "props",
+  "about": "Plain squeeze bottle, blank front panel. Squeeze: BOTTLE_body_pivot scale (1.12, 0.6, 1), keep z at 1. Ketchup starts at BOTTLE_tip.",
+  "root": "BOTTLE_root",
+  "move_these": [
+   "BOTTLE_body_pivot",
+   "BOTTLE_cap_pivot",
+   "BOTTLE_root",
+   "BOTTLE_tip"
+  ]
+ },
+ "doctor": {
+  "kind": "characters",
+  "about": "1830s doctor: frock coat, round glasses, side whiskers. Blinks, brows, elbows, wrists. Parent a spoon or pill to DOCTOR_hold (his right hand, screen left).",
+  "root": "DOCTOR_root",
+  "move_these": [
+   "DOCTOR_arm_L_pivot",
+   "DOCTOR_arm_R_pivot",
+   "DOCTOR_body_pivot",
+   "DOCTOR_head_pivot",
+   "DOCTOR_hold",
+   "DOCTOR_leg_L_pivot",
+   "DOCTOR_leg_R_pivot",
+   "DOCTOR_root",
+   "Doctor_brow0_pivot",
+   "Doctor_brow1_pivot",
+   "Doctor_elbow_L_pivot",
+   "Doctor_elbow_R_pivot",
+   "Doctor_hand_L_pivot",
+   "Doctor_hand_R_pivot",
+   "Doctor_lid0_pivot",
+   "Doctor_lid1_pivot",
+   "Doctor_mouth_pivot"
+  ]
+ },
+ "patient": {
+  "kind": "characters",
+  "about": "1830s townsman: messy ginger hair, round belly, suspenders. Blinks, brows, elbows, hands, knees, feet; bends at the waist with PATIENT_body_pivot.",
+  "root": "PATIENT_root",
+  "move_these": [
+   "PATIENT_arm_L_pivot",
+   "PATIENT_arm_R_pivot",
+   "PATIENT_body_pivot",
+   "PATIENT_head_pivot",
+   "PATIENT_leg_L_pivot",
+   "PATIENT_leg_R_pivot",
+   "PATIENT_root",
+   "Patient_brow0_pivot",
+   "Patient_brow1_pivot",
+   "Patient_elbow_L_pivot",
+   "Patient_elbow_R_pivot",
+   "Patient_foot_L_pivot",
+   "Patient_foot_R_pivot",
+   "Patient_hand_L_pivot",
+   "Patient_hand_R_pivot",
+   "Patient_knee_L_pivot",
+   "Patient_knee_R_pivot",
+   "Patient_lid0_pivot",
+   "Patient_lid1_pivot",
+   "Patient_mouth_pivot"
+  ]
+ },
+ "clinic": {
+  "kind": "sets",
+  "about": "1830s Ohio doctor's room for 9:16. Door on the right: CLINIC_door_pivot rotation z 0 is shut, -100 degrees is open (swings outwards). Doorway x 1.65 to 3.35, wall face y=5.5.",
+  "root": "CLINIC_root",
+  "move_these": [
+   "CLINIC_door_pivot",
+   "CLINIC_root"
+  ]
+ },
+ "fries_pile": {
+  "kind": "props",
+  "about": "Mountain of fries on a plate, taller than Guttu. Shake FRIES_heap_pivot. FRIES_ketchup_pivot scale 0 hides the sauce; pour it by growing wide first, then down: (0.8, 0.8, 0.25), (1, 1, 0.6), (1, 1, 1). Four loose fries.",
+  "root": "FRIES_root",
+  "move_these": [
+   "FRIES_heap_pivot",
+   "FRIES_ketchup_pivot",
+   "FRIES_loose0_pivot",
+   "FRIES_loose1_pivot",
+   "FRIES_loose2_pivot",
+   "FRIES_loose3_pivot",
+   "FRIES_root"
+  ]
  }
 }

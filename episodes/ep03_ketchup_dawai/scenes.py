@@ -481,7 +481,7 @@ def S7_one_fry():
 
 # ---------- S8 ----------
 def S8_double_dose():
-    begin(60)
+    begin(100)
     fr, g = terrace_scene()
     empty_bottle()
     heap = fr["FRIES_heap_pivot"]
@@ -494,32 +494,32 @@ def S8_double_dose():
     b = add("ketchup_bottle", scale=BS)
     stand = Vector((-0.3, -1.35, 0))
     pour, rot_pour = bottle_pose(at, NOZZLE_DIR)
-    for f, loc, rot in ((1, tuple(stand), (0, 0, 0)), (30, tuple(stand), (0, 0, 0)), (37, tuple(stand.lerp(Vector(pour), 0.55) + Vector((0, 0, 0.35))), (0, R(8), 0)),
-                        (43, pour, rot_pour)):
+    for f, loc, rot in ((1, tuple(stand), (0, 0, 0)), (45, tuple(stand), (0, 0, 0)), (52, tuple(stand.lerp(Vector(pour), 0.55) + Vector((0, 0, 0.35))), (0, R(8), 0)),
+                        (58, pour, rot_pour)):
         key(b.root, f, loc, rot)
     body = b["BOTTLE_body_pivot"]
-    for f, s in ((1, (1, 1, 1)), (43, (1, 1, 1)), (46, (1.12, 0.6, 1))):
+    for f, s in ((1, (1, 1, 1)), (58, (1, 1, 1)), (61, (1.12, 0.6, 1))):
         key(body, f, sc=s)
     w = g["Wing_L_pivot"]
     low, high = wing_to(g, (0.7, -0.55, -0.45)), wing_to(g, GRIP_DIR)
-    for f, v in ((1, wing_to(g, (0.8, -0.1, 0.2))), (22, wing_to(g, (0.8, -0.1, 0.2))), (30, low), (43, high)):
+    for f, v in ((1, wing_to(g, (0.8, -0.1, 0.2))), (37, wing_to(g, (0.8, -0.1, 0.2))), (45, low), (58, high)):
         key(w, f, rot=v)
-    squirt(at, 45, 1.2)
+    squirt(at, 60, 1.2)
 
     head = g["Head_pivot"]
-    for f, v in ((1, (0, 0, 0)), (28, (0, 0, 0)), (36, (R(7), 0, R(16))), (46, (R(-4), 0, R(8)))):
+    for f, v in ((1, (0, 0, 0)), (43, (0, 0, 0)), (51, (R(7), 0, R(16))), (61, (R(-4), 0, R(8)))):
         key(head, f, rot=v)
 
     pos, look = Vector((-0.25, -12.8, 4.2)), Vector((-0.12, 0, 1.05))
     c, t = tcam(tuple(pos), tuple(look), 54)
     shot(c, t, 1, tuple(pos), tuple(look))
     end = pos.lerp(look, 0.03)
-    shot(c, t, 60, tuple(end), tuple(look))
+    shot(c, t, 100, tuple(end), tuple(look))
     # cut to black mid-squeeze, held long enough to read
     way = (look - end).normalized()
     black = box("Black", tuple(end + way * 0.6), (3, 0.01, 3), mat("Black", (0, 0, 0), 1, metal=1), bev=0)
     black.rotation_euler = way.to_track_quat("Y", "Z").to_euler()
-    shown([black], 53)
+    shown([black], 91)
 
 
 SHOTS = [S1_rx, S2_clinic, S3_pills, S4_nakli, S5_fail, S6_fries, S7_one_fry, S8_double_dose]

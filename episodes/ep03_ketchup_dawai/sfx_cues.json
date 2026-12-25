@@ -11,5 +11,5 @@
   {"id": "squeeze", "time": 18, "at": ["S6", 30], "query": "squeeze bottle", "max_s": 2.5, "note": "runs too long", "also": ["ketchup squirt"]},
   {"id": "crunch", "time": 22, "at": ["S7", 30], "query": "crunch", "max_s": 0.6, "note": "silence before and after", "quiet": [0.5, 1.0]},
   {"id": "growl_guttu", "time": 24, "at": ["S8", 0], "query": "stomach growl", "max_s": 1.4, "note": "louder and deeper, Guttu", "gain": 1.4, "repeat": [0], "pitch": [0.8], "extra": [{"id": "fs696405", "title": "Long intense stomach growl 10", "creator": "SamanthaCastleberry", "license": "cc0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://freesound.org/people/SamanthaCastleberry/sounds/696405", "url": "https://cdn.freesound.org/previews/696/696405_15109036-hq.mp3"}]},
-  {"id": "squeeze_again", "time": 25.5, "at": ["S8", 45], "query": "squeeze bottle", "max_s": 2.5, "note": "same as 18s, cut to black mid-squeeze", "same_as": "squeeze", "cut_at": ["S8", 52]}
+  {"id": "squeeze_again", "time": 25.5, "at": ["S8", 60], "query": "squeeze bottle", "max_s": 2.5, "note": "same as 18s, cut to black mid-squeeze", "same_as": "squeeze", "cut_at": ["S8", 90]}
 ]}

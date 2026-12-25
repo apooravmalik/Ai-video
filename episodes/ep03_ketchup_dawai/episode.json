@@ -52,8 +52,8 @@
           0
         ],
         [
-          72,
-          72
+          66,
+          66
         ]
       ],
       "acting": {},
@@ -68,11 +68,11 @@
           0
         ],
         [
-          92,
+          74,
           105
         ],
         [
-          108,
+          90,
           120
         ]
       ],
@@ -180,8 +180,8 @@
           0
         ],
         [
-          60,
-          60
+          100,
+          100
         ]
       ],
       "acting": {
@@ -291,7 +291,7 @@
       "file": "voice/04.wav",
       "who": "narr",
       "shot": "S4",
-      "at": 22,
+      "at": 4,
       "text": "Par kuch nakli goliyon mein tamatar nahi, julaab nikla!",
       "height": 0.18,
       "captions": [
@@ -402,7 +402,7 @@
       "file": "voice/08.wav",
       "who": "guttu",
       "shot": "S8",
-      "at": 4,
+      "at": 14,
       "text": "Double dose.",
       "height": 0.18,
       "captions": [

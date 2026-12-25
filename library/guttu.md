@@ -74,6 +74,7 @@ Don't force all three into one episode. Each lands best once.
 
 ## Animation direction
 
+- **Specs always down over his eyes** in new episodes (`goggles_on()`).
 - **Move as little as possible.** The world is chaotic and Guttu is still.
 - **Disaster shot:** Everything flies, burns or falls around him. He adjusts his goggles or opens the tiffin.
 - **Food beats everything.** If bajra appears, his head turns before his body does, and the experiment is over.

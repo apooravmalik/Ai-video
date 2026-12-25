@@ -5,6 +5,8 @@ description: Record an episode's dialogue in Google AI Studio through Claude in 
 
 Episode, and optionally which clips: $ARGUMENTS
 
+**Record only on the maker's own computer**, never in a cloud or remote workspace.
+
 The maker owns the words, the voices and the feelings. You operate AI Studio for them. **If anything is unclear, stop and ask. Never guess a word, a voice or a feeling.**
 
 | Sections | Who |

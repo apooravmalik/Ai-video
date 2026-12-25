@@ -49,6 +49,56 @@ def clips(ep):
         print(f"{f.name:28s} {len(y) / SR:5.2f}s   speech at {speech(y)}")
 
 
+def cue_sounds(ep, n):
+    """Effects from sfx_cues.json and the maker's picks. Returns them and a 0-1 mask that hushes everything but voices."""
+    bus, hush = np.zeros(n), np.ones(n)
+    if not (ep.dir / "sfx_cues.json").exists():
+        return bus, hush
+    cues = {c["id"]: c for c in json.loads((ep.dir / "sfx_cues.json").read_text(encoding="utf8"))["cues"]}
+    picks_file = ep.dir / "sfx_picks.json"
+    picks = json.loads(picks_file.read_text()) if picks_file.exists() else {}
+    index = SOUNDS.parent / "sfx/index.json"
+    files = {e["id"]: index.parent / e["file"] for e in json.loads(index.read_text(encoding="utf8"))} if index.exists() else {}
+
+    def quieten(a, b):
+        hush[max(0, int(a * SR)) : max(0, int(b * SR))] = 0
+
+    spans = []
+    for c in cues.values():
+        t = ep.time(c["at"])
+        if "cut_others" in c:  # seconds of everything else to drop, from this cue on
+            quieten(t, t + c["cut_others"])
+        if "quiet" in c:  # [seconds before, seconds after]
+            quieten(t - c["quiet"][0], t + c["quiet"][1])
+        pick = picks.get(c.get("same_as", c["id"]))
+        if not pick:
+            print(f"  no sound picked for cue {c['id']}")
+            continue
+        y = load(files[pick])
+        y = y[np.argmax(np.abs(y) > 0.05 * np.abs(y).max()) :]  # no silence at the start
+        if c.get("speed", 1) != 1:
+            y = faster(y, c["speed"])
+        y = y[: int(c["max_s"] * SR)]
+        # even loudness: the loudest 50 ms of every effect lands on the same level, well under the voices
+        w = min(len(y), SR // 20)
+        y = y * (0.09 * c.get("gain", 1) / max(np.sqrt(np.convolve(y**2, np.ones(w) / w, "valid").max()), 1e-6))
+        k = min(len(y), int(c.get("fade", 0.15) * SR))
+        y[len(y) - k :] *= np.linspace(1, 0, k)
+        for delay, pitch in zip(c.get("repeat", [0]), c.get("pitch", [1] * len(c.get("repeat", [0])))):
+            z = np.interp(np.arange(0, len(y) - 1, pitch), np.arange(len(y)), y)
+            i = max(0, int((t + delay) * SR))
+            end = min(n, i + len(z))
+            if "cut_at" in c:  # stop dead, mid-sound
+                end = min(end, int(ep.time(c["cut_at"]) * SR))
+            if end > i:
+                spans.append((c, i, z[: end - i]))
+    for c, i, z in spans:
+        # a cue that cuts or surrounds itself with silence is the one thing still heard
+        keep = 1 if "cut_others" in c or "quiet" in c else hush[i : i + len(z)]
+        bus[i : i + len(z)] += z * keep
+    return bus, hush
+
+
 def mix(ep):
     n = int(SR * ep.seconds)
     rng = np.random.default_rng(1)
@@ -131,6 +181,9 @@ def mix(ep):
     e = np.clip(np.sqrt(np.convolve(voice**2, np.ones(4800) / 4800, "same")) / 0.06, 0, 1)
     music *= 1 - 0.55 * e
     fx = np.tanh(fx * 0.9) * 0.30 * (1 - 0.6 * e)
+    cue, hush = cue_sounds(ep, n)
+    fx, music = fx * hush, music * hush
+    fx = fx + np.tanh(cue * 2) / 2 * (1 - 0.5 * e)
     body, wide = voice * 1.15 + fx + music, np.roll(fx, int(0.012 * SR)) * 0.18
     o = np.stack([np.tanh(body + wide), np.tanh(body - wide)], 1)
     o *= 0.89 / max(np.abs(o).max(), 1e-6)

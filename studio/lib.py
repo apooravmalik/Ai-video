@@ -117,6 +117,13 @@ def goggles_down(g, frame):
     hide(strap, frame, False)
 
 
+def goggles_on(g):
+    """Specs already down over Guttu's eyes for the whole shot: the rule for every new episode."""
+    p = g["Goggles_pivot"]
+    p.location, p.rotation_euler, p.scale = (0, 0.05, 0.18), (R(28), 0, 0), (1.36,) * 3
+    hide(g["Goggle_strap_down"], 1, False)
+
+
 def dabba_open(g, frame):
     """Blow the lid off the tiffin at `frame`."""
     for o in [g["Lid"], g["Knob"]]:

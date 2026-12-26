@@ -131,9 +131,16 @@ def S1_hook():
 def driver_with_chai(loc, turn, s, face="tired", look=(-0.4, -0.1)):
     d = add("driver_v2", loc=loc, rot=(0, 0, turn), scale=s)
     driver_expression(d, face, look=look)
-    cup = chai((-0.15, -0.44, 0.16), 1.0, d["DRIVER_root"])
     driver_hands(d, (-0.23, -0.36, 0.14), None)
     d["DRIVER_arm_R_pivot"].rotation_euler = (R(8), R(164), 0)
+    # the glass sits in his palm and travels with it
+    bpy.context.view_layer.update()
+    elbow, body = d["Driver_elbow_L_pivot"], d["DRIVER_root"]
+    palm = elbow.matrix_world @ Vector((0, 0, 0.245))
+    out = (body.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+    cup = chai((0, 0, 0), 1.0, elbow)
+    world = Matrix.Translation(palm + out * 0.065 * s + Vector((0, 0, 0.03 * s))) @ Matrix.Diagonal((s, s, s, 1))
+    cup.matrix_basis = elbow.matrix_world.inverted() @ world
     return d, cup
 
 
@@ -412,7 +419,10 @@ def S8B_form():
     for f in range(28, 92, 5):
         k = 0.06 * (-1) ** f
         driver_hands(d, (-0.42, -0.26, 0.46 + k), (0.44, -0.22, 0.52 - k), f)
+    bpy.context.scene.frame_set(14)
+    bpy.context.view_layer.update()
     w = cup.matrix_world.copy()
+    bpy.context.scene.frame_set(1)
     cup.parent = None
     cup.matrix_world = w
     l, s = cup.location.copy(), cup.scale.x

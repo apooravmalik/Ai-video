@@ -4,6 +4,8 @@
 
 **Status:** models built (`billi`, `rasgulla_bowl`, `cash_pile`), all shots animated. episode.json has the final frames. Shot 3 is split into S3 (gene) and S3B (lick), so there are six voice clips: see voice_list.md. Lick, gulp, cash register, bass hit, thud and shutter are stand-ins made by make_music.py until the maker picks real ones. Voices recorded and fitted, 1080p exported. Left: the maker's listen, and real sound picks if wanted.
 
+Pose change (the maker's words): "Gutuu is lying down in thr first and last scene, change its poses". S2: he stands and raises a finger on "Main...". S7: he sits back on a cash stack and sips the chai. He still lies down in S4 and S5.
+
 Tools gained: `"tracks"` in music (several pieces), `"flash"` in acting (camera flashes), `"pop": false` on sound words (growing text), `"hard_stop"`.
 
 9:16, about 18.5 seconds. Two pieces of music. One sound word (CHING).

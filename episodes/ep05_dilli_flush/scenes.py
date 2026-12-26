@@ -67,7 +67,7 @@ def person(kind, parent, loc, turn, face="happy", look=(-0.45, -0.15), s=1.3):
     if woman:
         hm, sm = made["Hair"], made["Khaki"]
         for q in (-1, 1):
-            d.parts.append(taper("Long hair", [(q * 0.12, 0.02, 0.50), (q * 0.25, 0.02, 0.34), (q * 0.285, 0.06, 0.12), (q * 0.27, 0.08, -0.10), (q * 0.20, 0.10, -0.20)], [0.08, 0.10, 0.10, 0.085, 0.03], hm, h))
+            d.parts.append(taper("Long hair", [(q * 0.02, 0.06, 0.50), (q * 0.20, 0.03, 0.42), (q * 0.285, 0.06, 0.12), (q * 0.27, 0.08, -0.10), (q * 0.20, 0.10, -0.20)], [0.06, 0.085, 0.10, 0.085, 0.03], hm, h))
             d.parts.append(ball("Earring", (q * 0.285, -0.03, 0.095), 0.028, mat("Gold", (0.95, 0.65, 0.15), 0.25, 1), h, seg=12))
         d.parts.append(ball("Hair fall", (0, 0.16, 0.05), (0.24, 0.12, 0.30), hm, h, seg=24))
         d.parts.append(ball("Bindi", (0, -0.226, 0.315), (0.022, 0.012, 0.022), mat("Bindi", (0.85, 0.02, 0.05), 0.4), h, seg=12))
@@ -309,6 +309,7 @@ def S3_flush():
             put(me, (c * RW, 0, -0.55), g)
         for f, z, k in ((1, 0, 0.001), (PRESS + 2, 0, 0.001), (PRESS + 6, 0.10, 1.15), (PRESS + 10, 0.02, 0.8), (PRESS + 15, 0.08, 1.05), (PRESS + 20, 0.0, 0.75), (PRESS + 28, -0.2, 0.001)):
             key(g, f, (0, 0, r * RH + 0.55 + z), sc=(1, 1, k))
+        shown(g, PRESS + 2, PRESS + 27)
     y = -1.4
     for n, f0, f1 in (("3", 74, 88), ("2", 89, 103), ("1", 104, PRESS)):
         o = label(n, (0, y, 2.5 * RH + 0.1), 3.0, (0.92, 0.06, 0.10), name="N" + n)

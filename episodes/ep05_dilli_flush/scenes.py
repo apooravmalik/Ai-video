@@ -10,7 +10,9 @@ sys.path.insert(0, str(HERE.parents[1] / "studio"))
 from lib import *
 import models as M
 
-WATER = lambda: mat("Water blue", (0.03, 0.42, 0.92), 0.12, coat=0.8)
+taper = M.taper
+
+WATER = lambda: mat("Water flat", (0.02, 0.36, 0.95), 0.5, coat=0.15)
 FOAM = lambda: mat("Foam", (0.90, 0.97, 1), 0.7)
 
 
@@ -22,84 +24,233 @@ def terrace():
             bpy.data.objects.remove(o)
 
 
-# ---------- the wall of hands ----------
-def hand_mesh(name, skin, sleeve, feather=False):
-    """One hand with a pointing finger. The fingertip is at the origin and points +y; the arm comes up from below."""
-    o = empty("tmp", (0, 0, 0))
-    ps = [tube("f", [(0, 0, 0), (0, -0.12, 0.005), (0, -0.26, -0.02), (0, -0.36, -0.06)], 0.062, skin)]
-    if feather:
-        ps = [ball("f", (0, -0.17, 0), (0.09, 0.20, 0.06), skin, seg=16)]
-        for i, x in enumerate((-0.13, 0.12, 0.2)):
-            ps.append(ball("k", (x, -0.36 - 0.02 * i, -0.02 - 0.05 * i), (0.075, 0.17, 0.055), skin, seg=14))
-    else:
-        for i, x in enumerate((-0.11, 0.105, 0.20)):
-            ps.append(ball("k", (x, -0.36, -0.08 - 0.03 * abs(i - 1)), (0.062, 0.085, 0.085), skin, seg=14))
-        ps.append(ball("t", (-0.17, -0.40, -0.16), (0.055, 0.075, 0.10), skin, seg=12))
-    ps.append(ball("p", (0.03, -0.47, -0.14), (0.20, 0.13, 0.18), skin, seg=18))
-    a, b = Vector((0.03, -0.50, -0.22)), Vector((0.10, -0.85, -0.92))
-    q = (a - b).to_track_quat("Z", "Y").to_euler()
-    ps.append(cyl("w", a.lerp(b, 0.22), 0.105, 0.34, skin, rot=q, bev=0))
-    ps.append(cyl("s", a.lerp(b, 0.68), 0.19, 0.52, sleeve, rot=q, bev=0, r2=0.15))
-    if feather:
-        ps.append(tor("cuff", a.lerp(b, 0.34), 0.135, 0.03, sleeve, rot=q))
-    drop(o)
-    h = M.fuse(name, ps, empty(name + "_e", (0, 0, 0)))
-    return h.data
+def tag(text, loc, size, colour, f):
+    """A small, crisp sign that pops in."""
+    o = txt("Tag " + text, text, loc, size, mat("Tag " + text, colour, 0.4, coat=0.3), None, ex=0.035, bev=0.006)
+    key(o, 1, sc=0.001)
+    pop_in(o, f)
+    return o
 
 
-def flush_wall(nx, nz):
-    """nx by nz flush plates with a hand at each. Returns the hand groups and the button group. Spacing 1.25 x 1.55, middle at the origin."""
-    skins = [mat(f"Hand{i}", c, 0.5) for i, c in enumerate(((0.50, 0.25, 0.13), (0.68, 0.38, 0.22), (0.80, 0.50, 0.33), (0.36, 0.17, 0.09)))]
-    cloth = [mat(f"Sleeve{i}", c, 0.8) for i, c in enumerate(((0.90, 0.16, 0.16), (0.98, 0.72, 0.12), (0.10, 0.45, 0.85), (0.20, 0.62, 0.35), (0.62, 0.30, 0.78), (0.95, 0.95, 0.92), (0.98, 0.45, 0.62)))]
-    kinds = [hand_mesh(f"HANDMESH{i}", skins[i % 4], cloth[i % 7]) for i in range(14)]
-    wing = hand_mesh("WINGMESH", mat("Wing grey", (0.36, 0.46, 0.62), 0.6), mat("Wing bar", (0.035, 0.045, 0.08), 0.6), True)
-    for o in [o for o in bpy.data.objects if o.name.startswith(("HANDMESH", "WINGMESH"))]:
+# ---------- the neighbours ----------
+LOOKS = {  # skin, shirt, trousers, hair, woman?
+    "didi": ((0.60, 0.33, 0.20), (0.95, 0.42, 0.05), (0.75, 0.05, 0.25), (0.015, 0.012, 0.012), True),
+    "bhai": ((0.42, 0.21, 0.11), (0.10, 0.40, 0.85), (0.10, 0.12, 0.25), (0.02, 0.015, 0.012), False),
+    "aunty": ((0.72, 0.43, 0.28), (0.10, 0.55, 0.32), (0.92, 0.75, 0.20), (0.05, 0.03, 0.025), True),
+    "chacha": ((0.55, 0.29, 0.16), (0.93, 0.92, 0.88), (0.35, 0.36, 0.40), (0.62, 0.62, 0.64), False),
+    "behen": ((0.45, 0.23, 0.13), (0.62, 0.20, 0.75), (0.95, 0.85, 0.75), (0.015, 0.012, 0.012), True),
+    "chhotu": ((0.66, 0.38, 0.24), (0.90, 0.12, 0.14), (0.15, 0.25, 0.55), (0.03, 0.02, 0.015), False),
+}
+
+
+def person(kind, parent, loc, turn, face="happy", look=(-0.45, -0.15), s=1.3):
+    """A neighbour, made from the driver's rig with other clothes, hair and colours."""
+    skin, shirt, legs, hair, woman = LOOKS[kind]
+    d = add("driver_v2", loc=loc, rot=(0, 0, turn), scale=s, parent=parent)
+    driver_expression(d, face, look=look)
+    dark = lambda c, k=0.72: tuple(v * k for v in c)
+    tint = {"Skin": skin, "Skin shade": dark(skin), "Khaki": shirt, "Khaki seam": dark(shirt), "Khaki trousers": legs, "Hair": hair}
+    made = {}
+    for o in d.parts:
+        if o.type not in ("MESH", "CURVE"):
+            continue
+        for i, m in enumerate(o.data.materials):
+            n = base(m.name) if m else ""
+            if n in tint:
+                made.setdefault(n, mat(f"{kind} {n}", tint[n], 0.6))
+                o.data.materials[i] = made[n]
+    gone = ("Towel", "Pen", "Pocket", "Watch") + (("Moustache", "Sideburn", "Placket", "Button") if woman or kind == "chhotu" else ())
+    for o in [o for o in d.parts if base(o.name).startswith(gone) and o.type != "EMPTY"]:
+        d.parts.remove(o)
         bpy.data.objects.remove(o)
-    tile = M.picmat("Wall tile", M.tile_picture((248, 196, 92), (255, 236, 190)), 0.45)
-    w = box("Tile wall", (0, 0.35, 0), (nx * 1.25 + 14, 0.2, nz * 1.55 + 14), tile, bev=0)
-    for p in w.data.polygons:
+    h, b = d["DRIVER_head_pivot"], d["DRIVER_root"]
+    if woman:
+        hm, sm = made["Hair"], made["Khaki"]
+        for q in (-1, 1):
+            d.parts.append(taper("Long hair", [(q * 0.12, 0.02, 0.50), (q * 0.25, 0.02, 0.34), (q * 0.285, 0.06, 0.12), (q * 0.27, 0.08, -0.10), (q * 0.20, 0.10, -0.20)], [0.08, 0.10, 0.10, 0.085, 0.03], hm, h))
+            d.parts.append(ball("Earring", (q * 0.285, -0.03, 0.095), 0.028, mat("Gold", (0.95, 0.65, 0.15), 0.25, 1), h, seg=12))
+        d.parts.append(ball("Hair fall", (0, 0.16, 0.05), (0.24, 0.12, 0.30), hm, h, seg=24))
+        d.parts.append(ball("Bindi", (0, -0.226, 0.315), (0.022, 0.012, 0.022), mat("Bindi", (0.85, 0.02, 0.05), 0.4), h, seg=12))
+        d.parts.append(cyl("Kurta", (0, 0, -0.27), 0.30, 0.36, sm, b, bev=0.02, r2=0.245))
+    if woman or kind == "chhotu":  # a plain closed smile instead of the moustache mouth
+        for o in [o for o in d.parts if base(o.name) in ("Mouth", "Tongue", "Teeth", "Lip", "Nostril side")]:
+            d.parts.remove(o)
+            bpy.data.objects.remove(o)
+        lips = mat("Lips", (0.72, 0.08, 0.14), 0.4) if woman else mat("Lips boy", dark(skin, 0.45), 0.5)
+        d.parts.append(taper("Smile", [(-0.085, -0.195, 0.085), (-0.045, -0.222, 0.060), (0, -0.230, 0.052), (0.045, -0.222, 0.060), (0.085, -0.195, 0.085)], [0.008, 0.017, 0.020, 0.017, 0.008], lips, h))
+    return d
+
+
+# ---------- the building, cut open: a bathroom behind every wall ----------
+RW, RH, TS = 2.7, 3.0, 0.88  # room width and height, toilet size
+TX, PX, PY = -0.50, 0.20, 0.36  # toilet x; person x, y
+PALM_UP, PALM_DOWN = 0.30, 0.13  # height of the palm above the flush button
+
+
+def palm_at(up):
+    return Vector((TX + 0.13, 0.70 * TS - 0.03, 1.60 * TS + 0.05 + up))
+
+
+def big_button(t):
+    """A flush button you can see from across the street: red, on a chrome ring."""
+    p = t["TOILET_button_pivot"]
+    for o in list(p.children):
+        if o in t.parts:
+            t.parts.remove(o)
+        bpy.data.objects.remove(o)
+    t.parts.append(cyl("Button ring", (0, 0, 0.02), 0.20, 0.06, mat("Chrome", (0.80, 0.82, 0.85), 0.2, 1), p, bev=0.012))
+    t.parts.append(cyl("Button red", (0, 0, 0.075), 0.145, 0.09, mat("Button red", (0.95, 0.03, 0.05), 0.35, coat=0.5), p, bev=0.02))
+
+
+def press_hand(d, up, frame=None):
+    """Put the person's hand over the flush button, `up` above it."""
+    bpy.context.view_layer.update()
+    b = d["DRIVER_root"]
+    room = b.matrix_world.inverted() @ d.home
+    reach(d["DRIVER_arm_L_pivot"], d["Driver_elbow_L_pivot"], 0.225, room @ palm_at(up), frame, (-0.35, -0.5, 1), 1)
+
+
+def neighbour(kind, home, face="happy", s=1.3):
+    """A person beside the toilet of the room whose floor middle is at `home`."""
+    d = person(kind, None, Vector(home) + Vector((PX, PY, 0)), -20, face, s=s)
+    d.home = Matrix.Translation(Vector(home))
+    d["DRIVER_arm_R_pivot"].rotation_euler = (R(8), R(164), 0)
+    return d
+
+
+def freeze(name, objs, ratio):
+    """Join posed parts into one light mesh for the crowd."""
+    objs = [o for o in objs if o.type in ("MESH", "CURVE")]
+    dg = bpy.context.evaluated_depsgraph_get()
+    bm = bmesh.new()
+    mats = []
+    for o in objs:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        me.transform(o.matrix_world)
+        ids = []
+        for m in me.materials:
+            if m not in mats:
+                mats.append(m)
+            ids.append(mats.index(m))
+        for p in me.polygons:
+            p.material_index = ids[p.material_index] if ids else 0
+        bm.from_mesh(me)
+        bpy.data.meshes.remove(me)
+    out = bpy.data.meshes.new(name)
+    bm.to_mesh(out)
+    bm.free()
+    for m in mats:
+        out.materials.append(m)
+    tmp = bpy.data.objects.new(name, out)
+    bpy.context.collection.objects.link(tmp)
+    k = tmp.modifiers.new("d", "DECIMATE")
+    k.ratio = ratio
+    bpy.context.view_layer.update()
+    low = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    for p in low.polygons:
+        p.use_smooth = True
+    return low
+
+
+def room_mesh(c, i):
+    tile = M.picmat(f"Room tile {i}", M.tile_picture(c, tuple(min(255, int(v * 0.5 + 135)) for v in c), 96, 3), 0.6)
+    white, floor = mat("Room white", (0.93, 0.92, 0.88), 0.8), mat(f"Room floor", (0.80, 0.74, 0.62), 0.7)
+    def flat(o):
+        for p in o.data.polygons:
+            p.use_smooth = False
+        return M.box_uv(o, 0.45)
+    ps = [flat(box("w", (0, 1.15, RH / 2), (RW, 0.1, RH), tile, bev=0)), flat(box("l", (-RW / 2 + 0.03, 0.2, RH / 2), (0.06, 1.9, RH), tile, bev=0)), flat(box("rr", (RW / 2 - 0.03, 0.2, RH / 2), (0.06, 1.9, RH), tile, bev=0)),
+          flat(box("f", (0, 0.2, -0.06), (RW, 1.9, 0.20), floor, bev=0)), flat(box("e", (0, -0.80, -0.06), (RW + 0.02, 0.10, 0.26), white, bev=0)), flat(box("p", (-RW / 2, -0.80, RH / 2), (0.16, 0.10, RH), white, bev=0)), flat(box("p2", (RW / 2, -0.80, RH / 2), (0.16, 0.10, RH), white, bev=0))]
+    me = freeze(f"Room{i}", ps, 1.0)
+    for o in ps:
+        bpy.data.objects.remove(o)
+    for p in me.polygons:
         p.use_smooth = False
-    M.box_uv(w, 0.625)
-    plate, chrome = mat("Plate white", (0.95, 0.96, 0.98), 0.25, coat=0.6), mat("Chrome", (0.80, 0.82, 0.85), 0.15, 1)
-    pm = box("Plate", (0, 0.21, 0), (0.86, 0.10, 0.62), plate, bev=0.05)
-    bm = cyl("Button", (0, 0.14, 0), 0.21, 0.08, chrome, rot=(R(90), 0, 0), bev=0.015)
-    groups = [empty(f"HANDS{i}", (0, 0, 0)) for i in range(5)]
-    btn = empty("BUTTONS", (0, 0, 0))
-    random.seed(7)
-    paper = mat("Paper", (0.92, 0.90, 0.84), 0.9)
-    for i in range(nx):
-        for k in range(nz):
-            x, z = (i - (nx - 1) / 2) * 1.25, (k - (nz - 1) / 2) * 1.55
-            for src, par in ((pm, None), (bm, btn)):
-                o = src.copy()
-                o.location = src.location + Vector((x, 0, z))
-                o.parent = par
-                bpy.context.collection.objects.link(o)
-            mid = (i - nx // 2, k - nz // 2)
-            me = wing if mid == (0, 0) else kinds[random.randrange(14)]
-            h = bpy.data.objects.new("Hand", me)
-            bpy.context.collection.objects.link(h)
-            h.location, h.parent = (x + random.uniform(-0.03, 0.03), -0.13, z + random.uniform(-0.03, 0.03)), groups[4 if mid == (0, 0) else random.randrange(4)]
-            h.rotation_euler = (0, R(random.uniform(-12, 12)), 0)
-    bpy.data.objects.remove(pm)
-    bpy.data.objects.remove(bm)
-    return groups, btn
+    return me
 
 
-def tremble(groups, f0, f1, amp=0.022):
-    for i, g in enumerate(groups):
-        for f in range(f0, f1, 3):
-            k = (f // 3 + i) % 4
-            key(g, f, (amp * (0, 1, 0, -1)[k], -0.10 + amp * (1, 0, -1, 0)[k], amp * (1, -1, 1, -1)[k]))
+def put(me, loc, par=None):
+    o = bpy.data.objects.new(me.name, me)
+    bpy.context.collection.objects.link(o)
+    o.location, o.parent = loc, par
+    return o
+
+
+def building(rows, cells, hero=(0, 3), hero_kind="didi"):
+    """Bathrooms at every (column) in `cells`, `rows` floors. Returns crowd groups: bodies, arms, and the hero's full rig."""
+    cols = ((120, 205, 200), (250, 190, 90), (245, 150, 160), (150, 190, 245), (170, 215, 140), (205, 170, 235))
+    rooms = [room_mesh(c, i) for i, c in enumerate(cols)]
+    t = add("toilet", loc=(TX, 0, 0), scale=TS)
+    bpy.context.view_layer.update()
+    drop_part(t, "TOILET_lid_pivot")
+    big_button(t)
+    loo = freeze("Loo", t.parts, 0.16)
+    drop(t.root)
+    crowd = []
+    for kind in LOOKS:
+        d = neighbour(kind, (0, 0, 0), s=1.3 if kind != "chhotu" else 1.18)
+        press_hand(d, PALM_UP)
+        bpy.context.view_layer.update()
+        arm = [d["DRIVER_arm_L_pivot"], *d["DRIVER_arm_L_pivot"].children_recursive]
+        crowd.append((freeze(kind, [o for o in [d.root, *d.root.children_recursive] if o not in arm], 0.10), freeze(kind + " arm", arm, 0.22)))
+        drop(d.root)
+    bodies = [empty(f"BODIES{i}", (0, 0, 0)) for i in range(4)]
+    arms = [empty(f"ARMS{i}", (0, 0, 0)) for i in range(4)]
+    random.seed(11)
+    for r in range(rows):
+        for c, x in cells:
+            at = Vector((x, 0, r * RH))
+            put(rooms[(c * 2 + r * 3) % 6], at)
+            if (c, r) == hero:
+                continue
+            put(loo, at)
+            k = (c + 2 * r + 60) % 6
+            g = random.randrange(4)
+            put(crowd[k][0], at, bodies[g])
+            put(crowd[k][1], at, arms[g])
+    home = Vector((dict(cells)[hero[0]], 0, hero[1] * RH))
+    t = add("toilet", loc=home + Vector((TX, 0, 0)), scale=TS)
+    drop_part(t, "TOILET_lid_pivot")
+    big_button(t)
+    h = neighbour(hero_kind, home)
+    return bodies, arms, h, t
+
+
+def tremble(bodies, arms, f0, f1):
+    """Everyone waits: small excited bounces, hands hovering."""
+    for i in range(4):
+        for f in range(f0, f1, 4):
+            k = (f // 4 + i) % 4
+            key(bodies[i], f, (0, 0, 0.018 * (0, 1, 0, 1)[k]))
+            key(arms[i], f, (0.012 * (0, 1, 0, -1)[k], 0, 0.035 * (0, 1, 0, 1)[k]))
 
 
 # ---------- S1 ----------
+CELLS = [(c, c * RW + (0.9 if c > 2 else -0.9 if c < -2 else 0)) for c in range(-5, 6)]
+
+
 def S1_hook():
-    begin(105)
-    g, b = flush_wall(15, 23)
-    tremble(g, 1, 106)
-    key(b, 1, (0, 0, 0))
-    view((1, (0.05, -4.6, 0.7), (0, 0, -0.12)), (18, (0.05, -4.9, 0.7), (0, 0, -0.12)), (105, (0, -27.5, 2.0), (0, 0, -0.1)), lens=42)
+    """One person about to flush. Then the camera pulls back: the whole building is about to flush."""
+    END = 105
+    begin(END)
+    ROWS = 8
+    bodies, arms, h, t = building(ROWS, CELLS)
+    tremble(bodies, arms, 1, END + 4)
+    for f in range(1, 60, 4):
+        press_hand(h, PALM_UP - 0.06 + 0.05 * math.sin(f * 0.9), f)
+    for f, x, z in ((1, 0, 0), (20, 6, -6), (34, 0, 8), (60, 4, -4)):
+        key(h["DRIVER_head_pivot"], f, rot=(R(x), 0, R(z)))
+    # roofs, with Guttu already on his throne
+    cap, tank = mat("Cap", (0.95, 0.93, 0.88), 0.8), mat("Tank", (0.03, 0.03, 0.04), 0.5)
+    for x, w in ((0, 5), (4 * RW + 0.9, 3), (-4 * RW - 0.9, 3)):
+        box("Roof slab", (x, 0.2, ROWS * RH + 0.05), (w * RW + 0.3, 2.3, 0.3), cap, bev=0.03)
+        cyl("Roof tank", (x + w * RW * 0.32, 0.6, ROWS * RH + 0.75), 0.55, 1.1, tank, bev=0.08)
+    add("toilet", loc=(-0.6, 0, ROWS * RH + 0.2), scale=1.1)
+    make_guttu((-0.6, -0.1, ROWS * RH + 1.06), 0.64, "sit", tiffin=False)
+    M.city(-1, 14, 16, 5)
+    r = 3 * RH
+    view((1, (0.15, -4.3, r + 1.75), (-0.12, 0, r + 1.32)), (26, (0.15, -4.6, r + 1.75), (-0.12, 0, r + 1.32)), (90, (0, -34, 15.5), (0, 0, 13.6)), (END, (0, -35, 15.5), (0, 0, 13.6)), lens=42)
 
 
 # ---------- S2 ----------
@@ -124,19 +275,49 @@ PRESS = 118
 
 
 def S3_flush():
-    begin(165)
-    g, b = flush_wall(9, 13)
-    tremble(g, 1, PRESS - 10, 0.03)
-    for i, q in enumerate(g):
-        key(q, PRESS - 8, (0, -0.34, 0)); key(q, PRESS - 3, (0, -0.42, 0.02)); key(q, PRESS, (0, 0.10, 0)); key(q, PRESS + 26, (0, 0.10, 0)); key(q, PRESS + 34 + i, (0, 0.02, 0)); key(q, 165, (0, 0.02, 0))
-    key(b, 1, (0, 0, 0)); key(b, PRESS - 1, (0, 0, 0)); key(b, PRESS + 1, (0, 0.05, 0)); key(b, PRESS + 30, (0, 0.05, 0)); key(b, PRESS + 34, (0, 0, 0))
+    """Three, two, one: every hand comes down on its flush button at once."""
+    END = 165
+    begin(END)
+    bodies, arms, h, t = building(6, [(c, c * RW) for c in range(-3, 4)], (0, 2), "didi")
+    tremble(bodies, arms, 1, PRESS - 12)
+    for i in range(4):
+        a, b = arms[i], bodies[i]
+        for f, z in ((PRESS - 10, 0.02), (PRESS - 4, 0.12), (PRESS, PALM_DOWN - PALM_UP), (PRESS + 24, PALM_DOWN - PALM_UP), (PRESS + 34 + 2 * i, 0.03), (END, 0.03)):
+            key(a, f, (0, 0, z))
+        for f, z in ((PRESS - 10, 0), (PRESS - 4, 0.05), (PRESS, -0.02), (PRESS + 6, 0), (END, 0)):
+            key(b, f, (0, 0, z))
+    for f in range(1, PRESS - 10, 5):
+        press_hand(h, PALM_UP - 0.05 + 0.04 * math.sin(f), f)
+    for f, u in ((PRESS - 4, PALM_UP + 0.08), (PRESS - 2, PALM_UP - 0.05), (PRESS, PALM_DOWN), (PRESS + 24, PALM_DOWN), (PRESS + 36, PALM_UP), (END, PALM_UP)):
+        press_hand(h, u, f)
+    # the flush itself: a splash jumps out of every bowl
+    w, fo = WATER(), FOAM()
+    e = empty("tmp", (0, 0, 0))
+    rnd = random.Random(3)
+    ps = []
+    for i in range(12):
+        a, r = i * math.tau / 12, rnd.uniform(0.15, 0.42)
+        ps.append(ball("s", (TX + math.cos(a) * r, -0.05 + math.sin(a) * r * 0.8, 0.62 + rnd.uniform(0.0, 0.34)), rnd.uniform(0.07, 0.14), w if i % 3 else fo, seg=12))
+    ps.append(ball("m", (TX, -0.05, 0.62), (0.34, 0.40, 0.16), w, seg=20))
+    me = freeze("Splash", ps, 1.0)
+    for o in ps:
+        bpy.data.objects.remove(o)
+    drop(e)
+    for r in range(6):
+        g = empty(f"SPLASH{r}", (0, 0, r * RH + 0.55))
+        for c in range(-3, 4):
+            put(me, (c * RW, 0, -0.55), g)
+        for f, z, k in ((1, 0, 0.001), (PRESS + 2, 0, 0.001), (PRESS + 6, 0.10, 1.15), (PRESS + 10, 0.02, 0.8), (PRESS + 15, 0.08, 1.05), (PRESS + 20, 0.0, 0.75), (PRESS + 28, -0.2, 0.001)):
+            key(g, f, (0, 0, r * RH + 0.55 + z), sc=(1, 1, k))
+    y = -1.4
     for n, f0, f1 in (("3", 74, 88), ("2", 89, 103), ("1", 104, PRESS)):
-        o = label(n, (0, -3.0, 0.75), 3.4, (0.92, 0.06, 0.10), name="N" + n)
-        o.data.extrude = 0.22
-        for f, s in ((f0, 0.001), (f0 + 3, 1.25), (f0 + 6, 1.0), (f1 - 1, 0.94)):
-            key(o, f, sc=s)
+        o = label(n, (0, y, 2.5 * RH + 0.1), 3.0, (0.92, 0.06, 0.10), name="N" + n)
+        o.data.extrude = 0.2
+        for f, q in ((f0, 0.001), (f0 + 3, 1.25), (f0 + 6, 1.0), (f1 - 1, 0.94)):
+            key(o, f, sc=q)
         shown(o, f0, f1)
-    view((1, (0, -14.5, 1.0), (0, 0, 0)), (PRESS - 4, (0, -11.6, 0.8), (0, 0, 0)), (PRESS, (0, -10.4, 0.7), (0, 0, 0)), (PRESS + 6, (0, -11.0, 0.7), (0, 0, 0)), (165, (0, -10.8, 0.7), (0, 0, 0)), lens=42)
+    z = 2 * RH + 1.4
+    view((1, (0, -12.6, z + 0.5), (0, 0, z)), (PRESS - 6, (0, -11.0, z + 0.4), (0, 0, z)), (PRESS, (0, -8.6, z + 0.3), (0, 0, z)), (PRESS + 5, (0, -9.0, z + 0.3), (0, 0, z)), (END, (0, -9.2, z + 0.3), (0, 0, z)), lens=42)
 
 
 # ---------- S4 ----------
@@ -150,27 +331,34 @@ def S4_buckets():
     begin(150, studio=True)
     studio_colour(add("studio"), (0.02, 0.26, 0.55), (0.40, 0.80, 1))
     red, w = mat("Bucket red one", (0.88, 0.10, 0.10), 0.35, coat=0.4), WATER()
-    first = empty("FIRST", (0, -0.6, 0))
+    flushers = empty("FLUSHERS", (0, 0, 0))
+    home = Vector((-0.35, 0.2, 0))
+    t = add("toilet", loc=home + Vector((TX, 0, 0)), scale=TS)
+    drop_part(t, "TOILET_lid_pivot")
+    big_button(t)
+    d = neighbour("didi", home)
+    for f, u in ((1, PALM_UP), (3, PALM_UP + 0.05), (7, PALM_DOWN), (30, PALM_DOWN), (40, PALM_UP), (66, PALM_UP)):
+        press_hand(d, u, f)
+    for f, x, z in ((1, 6, -8), (12, 6, -8), (24, 0, 22), (66, 0, 22)):
+        key(d["DRIVER_head_pivot"], f, rot=(R(x), 0, R(z)))
+    for o in (t.root, d.root):
+        o.parent = flushers
+    # a clear pipe takes that one flush to a bucket
+    first = empty("FIRST", (0.98, -0.75, 0))
+    pipe = mat("Pipe steel", (0.60, 0.64, 0.70), 0.35, 0.5)
+    tube("Out pipe", [(TX - 0.35, -0.02, 0.25), (TX - 0.30, -0.75, 0.22), (0.0, -0.95, 0.20), (0.42, -0.85, 0.35), (0.50, -0.78, 1.05), (0.62, -0.76, 1.28), (0.86, -0.75, 1.28), (0.96, -0.75, 1.10)], 0.085, pipe, flushers)
     cyl("Bucket one", (0, 0, 0.36), 0.30, 0.72, red, first, bev=0.01, r2=0.42)
     tor("Bucket rim", (0, 0, 0.72), 0.42, 0.035, red, first)
-    tube("Bucket handle", [(-0.42, 0, 0.72), (-0.40, 0.22, 1.0), (0, 0.32, 1.12), (0.40, 0.22, 1.0), (0.42, 0, 0.72)], 0.022, mat("Handle", (0.8, 0.82, 0.85), 0.3, 1), first)
     top = cyl("Fill", (0, 0, 0.70), 0.39, 0.05, w, first, bev=0)
-    for f, z, s in ((1, 0.30, 0.8), (6, 0.30, 0.8), (30, 0.72, 1.0)):
-        key(top, f, (0, 0, z), sc=(s, s, 1))
-    jet = empty("JET", (0, -0.6, 4.4))
-    cyl("Stream", (0, 0, -1.9), 0.13, 3.8, w, jet, bev=0.05, r2=0.17)
-    for f, z, s in ((1, 7.2, 1), (5, 4.4, 1), (27, 4.4, 1), (32, 2.6, 0.001)):
-        key(jet, f, (0, -0.6, z), sc=(s, s, 1))
-    for i in range(10):  # splashes on the rim
-        a = i * 2.4
-        o = ball(f"Splash{i}", (0, 0, 0), 0.05, w, seg=10)
-        t0 = 6 + i * 2
-        shown(o, t0, t0 + 11)
-        for u in (0, 3, 6, 11):
-            t = u / 11
-            key(o, t0 + u, (math.cos(a) * (0.35 + 0.5 * t), -0.6 + math.sin(a) * (0.3 + 0.4 * t), 0.8 + 1.9 * t - 2.6 * t * t))
-    n6 = label("6 LITRE", (0, -0.4, 1.75), 0.62)
-    pop_in(n6, 30)
+    for f, z, s_ in ((1, 0.20, 0.72), (12, 0.20, 0.72), (34, 0.72, 1.0)):
+        key(top, f, (0, 0, z), sc=(s_, s_, 1))
+    jet = cyl("Stream", (0.98, -0.75, 0.75), 0.06, 0.75, w, bev=0.02)
+    shown(jet, 10, 34)
+    for f in range(10, 34, 3):
+        key(jet, f, sc=(1 + 0.18 * (f % 2), 1, 1))
+    key(flushers, 1, (0, 0, 0), sc=1); key(flushers, 70, (0, 0, 0), sc=1); key(flushers, 76, (-0.2, 0, 0), sc=0.001)
+    key(first, 1, (0.98, -0.75, 0)); key(first, 70, (0.98, -0.75, 0)); key(first, 80, (0, -0.6, 0))
+    n6 = tag("1 FLUSH = 6 LITRE", (0, -0.4, 2.95), 0.36, (1, 0.72, 0.05), 30)
     key(n6, 72, sc=1); key(n6, 77, sc=0.001)
     # one bucket becomes a mountain
     me = bucket_mesh()
@@ -191,7 +379,7 @@ def S4_buckets():
     lit = label("LITRE", (0, -1.2, 7.65), 1.0, (0.25, 0.75, 1))
     pop_in(big, 112); pop_in(lit, 117)
     key(big, 1, sc=0.001); key(lit, 1, sc=0.001)
-    view((1, (0.3, -6.6, 1.9), (0, -0.4, 0.98)), (66, (0.1, -5.9, 1.8), (0, -0.4, 1.02)), (106, (-0.4, -18.6, 6.0), (0, 0, 5.75)), (150, (0.3, -18.0, 5.9), (0, 0, 5.8)), lens=46)
+    view((1, (0.3, -8.0, 2.4), (0, 0, 1.75)), (66, (0.1, -7.4, 2.3), (0, 0, 1.75)), (106, (-0.4, -18.6, 6.0), (0, 0, 5.75)), (150, (0.3, -18.0, 5.9), (0, 0, 5.8)), lens=46)
 
 
 # ---------- S5 ----------
@@ -243,7 +431,7 @@ def S5_pools():
     for o, f in ((n1, end + 5), (n2, end + 9)):
         key(o, 1, sc=0.001); pop_in(o, f)
     mid = land[8]
-    view((1, (-0.6, -12.5, 3.4), (0, 0, 1.6)), (mid, (-0.5, -12.5, 5.2), (0, 0, 3.0)), (end, (0, -12.2, top + 2.2), (0, 0, top - 0.35)), (110, (0.3, -11.4, top + 2.0), (0, 0, top - 0.15)), lens=46)
+    view((1, (-0.4, -8.2, 6.6), (0, 0, 0.9)), (land[2], (-0.4, -8.8, 7.0), (0, 0, 1.1)), (mid, (-0.3, -9.8, 9.2), (0, 0, 2.7)), (end, (0, -9.6, top + 5.6), (0, 0, top - 0.55)), (110, (0.2, -8.8, top + 5.0), (0, 0, top - 0.25)), lens=46)
 
 
 # ---------- S6 ----------
@@ -255,6 +443,7 @@ def droplet(name, s, mood, par=None):
     b = empty(name + "_b", (0, 0, 0), r)
     b.scale = (s,) * 3
     ball("Drop", (0, 0, 0), (0.5, 0.42, 0.5), w, b, seg=24)
+    M.turned("Drop tip", [(0.22, 0.44, 0.37, 0), (0.42, 0.33, 0.28, 0), (0.62, 0.17, 0.15, 0), (0.80, 0.05, 0.05, 0), (0.86, 0.01, 0.01, 0)], w, b, 20)
     for q in (-1, 1):
         ball("De", (q * 0.17, -0.36, 0.12), 0.13, wh, b, seg=16)
         ball("Dp", (q * 0.15, -0.475, 0.12), (0.06, 0.03, 0.06), bk, b, seg=12)
@@ -339,6 +528,12 @@ def S6_pipes():
             key(o, f0, (SX - 7.2, 0.5, ZB + 1.3)); key(o, f0 + 9, (SX - 7.2, 0.5, ZB))
             key(o, f0 + 10, (SX - 7.2, 1.4, ZB))
             key(o, f0 + 29, (SX - 7.2, 1.4, ZB + 1.3))
+    # water climbs behind them
+    lv = box("Shaft water", (0, 0, 1.6), (2.2, 0.06, 3.2), mat("Water deep", (0.02, 0.22, 0.70), 0.6), empty("LEVEL", (SX, 1.06, -0.80)), bev=0).parent
+    for f, z in ((1, 0.22), (74, 0.24), (110, 0.45), (150, 0.78), (185, 1.12), (END, 1.2)):
+        key(lv, f, sc=(1, 1, z))
+    tag("BADI PIPE", (-0.7, -0.3, ZB + 2.05), 0.50, (1, 1, 1), 8)
+    tag("PATLI PIPE", (SX - 2.15, -0.3, ZT + 1.02), 0.36, (1, 0.85, 0.2), 98)
     # the crowd: 26 drops all pushing for one small gate, and the pile climbing
     pile = [(-0.62, 0), (0.05, 0.02), (0.70, 0.0), (-0.36, 0.50), (0.36, 0.52), (-0.72, 0.92), (0.0, 1.0), (0.72, 0.96), (-0.36, 1.45), (0.38, 1.47), (-0.70, 1.9), (0.02, 1.95), (0.72, 1.9), (-0.36, 2.4), (0.36, 2.42), (-0.7, 2.86), (0.02, 2.9), (0.7, 2.86), (-0.34, 3.3), (0.36, 3.32)]
     for i, (dx, dz) in enumerate(pile):
@@ -440,18 +635,38 @@ def S7_gas():
 
 # ---------- S8 ----------
 def column(name, par, r0, h, seg=9, seed=1):
-    """A toy fountain: lumpy blue column with a foam crown. Base at z = 0, top at z = h."""
+    """A fountain: a tapered jet with white streaks, and a crown that spills over in arcs. Base at z = 0, top at z = h."""
     rnd = random.Random(seed)
-    w, fo = WATER(), FOAM()
+    w, fo, li = WATER(), FOAM(), mat("Water light", (0.20, 0.62, 1), 0.5)
     c = empty(name, (0, 0, 0), par)
-    rings = [(h * i / seg, r0 * (1 + 0.16 * (-1) ** i), r0 * (1 + 0.16 * (-1) ** i), 0) for i in range(seg + 1)]
-    M.turned("Column", rings, w, c, 28)
+    M.turned("Jet", [(0, r0 * 1.0, r0 * 1.0, 0), (h * 0.12, r0 * 0.72, r0 * 0.72, 0), (h * 0.5, r0 * 0.55, r0 * 0.55, 0), (h * 0.85, r0 * 0.62, r0 * 0.62, 0), (h, r0 * 0.95, r0 * 0.95, 0)], w, c, 28)
+    for i in range(9):  # streaks run up the jet
+        a, z0, L = rnd.uniform(math.pi, math.tau), rnd.uniform(0.05, 0.6) * h, rnd.uniform(0.15, 0.35) * h
+        k = r0 * 0.66
+        taper("Streak", [(math.cos(a) * k, math.sin(a) * k, z0), (math.cos(a) * k * 0.98, math.sin(a) * k * 0.98, z0 + L / 2), (math.cos(a) * k, math.sin(a) * k, z0 + L)], [0.01, 0.055 * r0 / 0.5, 0.01], fo if i % 2 else li, c)
     crown = empty(name + "_crown", (0, 0, h), par)
-    for i in range(13):
-        a = i * math.tau / 13
-        ball("Crown", (math.cos(a) * r0 * 1.35, math.sin(a) * r0 * 1.35, rnd.uniform(-0.25, 0.15) * r0), r0 * rnd.uniform(0.42, 0.62), fo if i % 3 else w, crown, seg=16)
-    ball("Crown mid", (0, 0, 0), (r0 * 1.3, r0 * 1.3, r0 * 0.6), w, crown, seg=24)
+    n = 11
+    for i in range(n):  # water spilling over the top
+        a = i * math.tau / n + 0.2
+        out, down = r0 * rnd.uniform(2.0, 2.9), r0 * rnd.uniform(1.0, 2.4)
+        pts = [(0, 0, -0.1 * r0), (0.40 * out, 0.0, 0.55 * r0), (0.75 * out, 0, 0.35 * r0), (out, 0, -down * 0.4), (out * 1.08, 0, -down)]
+        taper("Spill", [(x * math.cos(a), x * math.sin(a), z) for x, _, z in pts], [r0 * 0.42, r0 * 0.34, r0 * 0.27, r0 * 0.17, r0 * 0.02], w if i % 3 else li, crown)
+        ball("Spill drop", (out * 1.1 * math.cos(a), out * 1.1 * math.sin(a), -down - r0 * rnd.uniform(0.2, 0.7)), r0 * 0.13, w, crown, seg=12)
+    for i in range(10):
+        a = i * math.tau / 10
+        ball("Crown foam", (math.cos(a) * r0 * 0.75, math.sin(a) * r0 * 0.75, r0 * 0.38), r0 * rnd.uniform(0.26, 0.38), fo, crown, seg=14)
     return c, crown
+
+
+def puddle(x, y, r0, f0):
+    """White water spreading round the foot of a fountain."""
+    p = empty("PUDDLE", (x, y, 0))
+    cyl("Puddle", (0, 0, 0.02), r0 * 2.6, 0.03, WATER(), p, bev=0)
+    for i in range(12):
+        a = i * math.tau / 12
+        ball("Puddle foam", (math.cos(a) * r0 * 2.4, math.sin(a) * r0 * 2.4, 0.04), (r0 * 0.5, r0 * 0.5, r0 * 0.22), FOAM(), p, seg=12)
+    for f, k in ((1, 0.001), (f0, 0.001), (f0 + 14, 1), (f0 + 60, 1.25)):
+        key(p, f, sc=(k, k, 1))
 
 
 def spray(n, src, f0, power, seed=1, size=0.10, end=95):
@@ -475,10 +690,10 @@ def S8_boom():
     for f, p, r in ((1, (0, 1.5, 2.95), (0, 0, 0)), (4, (0, 1.5, 2.95), (0, 0, 0)), (12, (1.3, 1.4, 6.4), (30, 80, 20)), (24, (3.2, 1.0, 9.6), (90, 220, 60)), (42, (6.5, 0, 9.0), (160, 420, 90)), (END, (12, -2, 0), (300, 700, 90))):
         key(top, f, p, [R(a) for a in r])
     base = empty("BIG", (0, 1.5, 0))
-    c, crown = column("BIGCOL", base, 0.78, 8.0, 15, 4)
-    path = [(1, 1.0), (4, 1.0), (9, 4.6), (16, 7.3), (24, 8.1), (34, 7.7), (46, 8.2), (60, 7.8), (76, 8.2), (END, 7.9)]
+    c, crown = column("BIGCOL", base, 0.72, 5.6, 15, 4)
+    path = [(1, 0.1), (4, 0.1), (9, 3.4), (16, 5.3), (24, 5.9), (34, 5.5), (46, 5.9), (60, 5.5), (76, 5.8), (END, 5.6)]
     for f, z in path:
-        key(c, f, sc=(1, 1, z / 8.0)); key(crown, f, (0, 0, z))
+        key(c, f, sc=(1, 1, z / 5.6)); key(crown, f, (0, 0, z))
     ride = empty("RIDE", (0, 1.5, 1.0))
     t = add("toilet", loc=(0, 0, 0), parent=ride)
     drop_part(t, "TOILET_lid_pivot")
@@ -504,21 +719,15 @@ def S8_boom():
         for f, p, r in ((1, (x, y, z), 0), (f0, (x, y, z), 0), (f0 + 7, (x + 0.2 * q, y, 3.4), 200), (f0 + 14, (x + 0.6 * q, y, 4.3), 420), (f0 + 26, (x + 1.5 * q, y - 0.4, 2.2), 760), (f0 + 34, (x + 2.2 * q, y - 0.8, 0.05), 900)):
             key(l, f, p, (R(r), R(r * 0.3), 0))
         b = empty(f"SMALL{i}", (x, y, 0))
-        c2, cr2 = column(f"SCOL{i}", b, 0.30, 2.6, 7, 20 + i)
+        puddle(x, y, 0.30, f0)
+        c2, cr2 = column(f"SCOL{i}", b, 0.26, 2.6, 7, 20 + i)
         for f, h in ((1, 0.001), (f0, 0.001), (f0 + 6, 2.9), (f0 + 12, 2.2), (f0 + 22, 2.6), (f0 + 34, 2.3), (f0 + 48, 2.6)):
             key(c2, f, sc=(1, 1, max(0.001, h / 2.6))); key(cr2, f, (0, 0, h - 0.02), sc=1 if h > 0.1 else 0.001)
-    # Guttu comes past on a loose seat, on his own small wave, in no hurry
-    seat = empty("SEATRIDE", (0, 0, 0))
-    tor("Loose seat", (0, 0, 0), 0.50, 0.09, mat("Ceramic seat", (0.80, 0.90, 0.98), 0.2, coat=0.8), seat, sc=(1.02, 1.28, 0.7))
-    w, fo = WATER(), FOAM()
-    ball("Ride wave", (0, 0, -0.55), (0.95, 0.9, 0.55), w, seat)
-    for i in range(9):
-        ball("Ride foam", (math.cos(i * 0.7) * 0.85, math.sin(i * 0.7) * 0.8 - 0.05, -0.25), 0.2, fo, seat, seg=14)
-    rig, g = make_guttu((0, 0, 0.02), 0.46, "sit", tiffin=False)
-    rig.parent = seat
-    for f, p, a in ((1, (-4.6, -6.6, 1.2), 0), (30, (-4.6, -6.6, 1.2), 0), (48, (-1.15, -6.8, 2.7), -9), (66, (-0.95, -6.8, 3.05), 5), (END, (-0.7, -6.8, 3.2), -3)):
-        key(seat, f, p, (0, R(a), 0))
-    view((1, (0, -15.5, 1.9), (0, 0.8, 2.5)), (4, (0, -15.5, 1.9), (0, 0.8, 2.5)), (17, (0, -15.6, 2.2), (0, 0.8, 5.4)), (END, (0, -14.6, 2.2), (0, 0.8, 5.5)), lens=40)
+    # Guttu watches from the next roof. Not a drop on him
+    rig, g = make_guttu((2.05, 1.0, 4.52), 0.62, tiffin=False)
+    for f, x, z in ((1, 0, 0), (14, 0, 0), (26, -10, -26), (60, -10, -26), (74, 0, 0), (END, 0, 0)):
+        key(g["Head_pivot"], f, rot=(R(x), 0, R(z)))
+    view((1, (0, -14.0, 1.9), (0.1, 0.8, 2.6)), (4, (0, -14.0, 1.9), (0.1, 0.8, 2.6)), (17, (0.1, -15.0, 2.4), (0.15, 0.8, 4.4)), (END, (0.2, -13.6, 2.4), (0.15, 0.8, 4.6)), lens=40)
 
 
 # ---------- S9 ----------
@@ -580,33 +789,31 @@ def S9_surf():
         for f in range(1, END + 6, 6):
             u = ((f / 58) + i / 12) % 1
             key(r, f, (5.4 - 9.2 * u, y, -2.35 + 0.55 * math.sin(i * 2.3) + 0.10 * math.sin(f * 0.2 + i)), sc=(0.40 * math.sin(math.pi * u) + 0.001, 0.05, 0.055))
-    # Guttu lies back on the seat
-    seat = empty("SEATRIDE", (0, 0, 0))
-    tor("Loose seat", (0, 0, 0), 0.92, 0.15, mat("Ceramic seat", (0.80, 0.90, 0.98), 0.2, coat=0.8), seat, sc=(1.35, 1.0, 0.7))
-    for i in range(8):
-        ball("Seat foam", (1.15 + 0.18 * (i % 3), -0.5 + i * 0.16, -0.12 + 0.05 * (i % 2)), 0.20, fo, seat, seg=14)
-    rig, g = make_guttu((0.25, 0, 0.05), 0.80, "lie", tiffin=False)
+    # Guttu surfs on the whole toilet, sitting, in no hurry
+    seat = empty("SURF", (0, 0, 0))
+    t = add("toilet", loc=(0, 0, 0), rot=(0, 0, -34), scale=1.08, parent=seat)
+    rig, g = make_guttu((0, 0, 0), 0.76, "sit", tiffin=False)
     rig.parent = seat
-    for f, z, a in ((1, -0.72, 5), (24, -0.45, -4), (50, -0.70, 4), (76, -0.50, -4), (102, -0.68, 3), (126, -0.52, -2), (END, -0.62, 1)):
-        key(seat, f, (-0.45, -0.75, z), (0, R(a), 0))
+    rig.location, rig.rotation_euler = (0.0, -0.05, 0.86), (0, 0, R(-20))
+    for i in range(11):  # spray thrown up on the side he turns away from
+        ball("Surf foam", (0.10 + 0.10 * i, -0.45 + 0.25 * math.sin(i * 2.1), 0.05 + 0.055 * i), 0.24 - 0.012 * i, fo, seat, seg=14)
+        ball("Surf foam low", (-0.45 + 0.09 * i, -0.42, 0.02), 0.17, fo, seat, seg=12)
+    for f, z, a in ((1, -0.92, 9), (24, -0.70, 2), (50, -0.92, 8), (76, -0.72, 1), (102, -0.90, 6), (126, -0.76, 3), (END, -0.82, 5)):
+        key(seat, f, (-0.40, -0.75, z), (0, R(a), 0))
     head = g["Head_pivot"]
-    for f, y, z in ((1, 36, 24), (24, 36, 24), (36, 36, 0), (104, 36, 0), (114, 40, -10), (END, 40, -10)):
-        key(head, f, rot=(0, R(y), R(z)))
-    # the flush button that floats up beside him, for the loop
-    pl = empty("PLATE", (0, 0, 0))
-    box("Plate", (0, 0.06, 0), (0.95, 0.12, 0.70), mat("Plate white", (0.95, 0.96, 0.98), 0.25, coat=0.6), pl, bev=0.05)
-    bt = empty("PLATEBTN", (0, -0.03, 0), pl)
-    cyl("Button", (0, 0, 0), 0.24, 0.09, mat("Chrome", (0.80, 0.82, 0.85), 0.15, 1), bt, (R(90), 0, 0), bev=0.015)
-    for f, p in ((1, (1.35, -1.9, -4.2)), (84, (1.35, -1.9, -4.2)), (104, (1.30, -1.8, 0.62)), (112, (1.28, -1.8, 0.42)), (132, (1.28, -1.8, 0.48)), (END, (1.28, -1.8, 0.46))):
-        key(pl, f, p)
-    key(bt, 1, (0, -0.03, 0)); key(bt, 139, (0, -0.03, 0)); key(bt, 141, (0, 0.03, 0))
+    for f, x, z in ((1, 0, -14), (24, 0, -14), (36, 0, 18), (108, 0, 18), (118, 0, 34), (END, 0, 34)):
+        key(head, f, rot=(R(x), 0, R(z)))
+    # one wing drops back onto the flush, for the loop
     wing = g["Wing_L_pivot"]
     r = tuple(wing.rotation_euler)
-    for f, a in ((1, 0), (112, 0), (128, 84), (136, 78), (141, 96), (END, 96)):
-        key(wing, f, rot=(r[0] + R(8) * (a / 100), r[1] + R(a), r[2]))
+    for f, k in ((1, 0), (108, 0), (124, 0.86), (134, 0.80), (140, 1.0), (END, 1.0)):
+        key(wing, f, rot=(r[0] + (R(-88) - r[0]) * k, r[1] + (R(16) - r[1]) * k, r[2]))
+    b = t["TOILET_button_pivot"]
+    l = tuple(b.location)
+    key(b, 1, l); key(b, 138, l); key(b, 141, (l[0], l[1], l[2] - 0.03))
     # uncle goes past behind, still on his toilet
     ride = empty("RIDE", (0, 0, 0))
-    ride.scale = (0.70,) * 3
+    ride.scale = (0.78,) * 3
     t = add("toilet", parent=ride)
     drop_part(t, "TOILET_lid_pivot")
     u = add("gupta_uncle", parent=ride)
@@ -618,7 +825,7 @@ def S9_surf():
         k = (f - 1) / 100
         key(ride, f, (-3.2 + 6.0 * k, 3.6, 4.9 + 1.0 * math.sin(math.pi * min(1, k)) - 1.0 * k), (R(8), R(300 * k), R(38)))
     steady(ride)
-    view((1, (-0.3, -11.4, 2.3), (-0.15, 0, 1.75)), (90, (-0.1, -10.2, 2.0), (-0.05, 0, 1.45)), (142, (0.0, -9.2, 1.6), (0.1, 0, 1.0)), (END, (0.0, -9.1, 1.6), (0.1, 0, 1.0)), lens=42)
+    view((1, (-0.3, -11.6, 2.4), (-0.15, 0, 1.85)), (90, (-0.2, -10.4, 2.2), (-0.10, 0, 1.6)), (142, (-0.1, -8.6, 2.1), (-0.15, 0, 1.3)), (END, (-0.1, -8.5, 2.1), (-0.15, 0, 1.3)), lens=42)
 
 
 SHOTS = [f for n, f in list(globals().items()) if n[0] == "S" and n[1:2].isdigit()]

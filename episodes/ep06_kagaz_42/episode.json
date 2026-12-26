@@ -769,6 +769,18 @@
      104
     ],
     "gain": 0.9
+   },
+   {
+    "sound": "music_loop",
+    "from": [
+     "S8",
+     2
+    ],
+    "to": [
+     "S9C",
+     44
+    ],
+    "gain": 0.75
    }
   ]
  },
@@ -990,6 +1002,142 @@
     74
    ],
    "gain": 0.35
+  },
+  {
+   "sound": "coo",
+   "at": [
+    "S2",
+    2
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "puff",
+   "at": [
+    "S2",
+    51
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "puff",
+   "at": [
+    "S2",
+    84
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S4",
+    64
+   ],
+   "gain": 0.5
+  },
+  {
+   "sound": "boing",
+   "at": [
+    "S5",
+    6
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S5",
+    40
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "rumble",
+   "at": [
+    "S6",
+    2
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S6",
+    24
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S7",
+    26
+   ],
+   "gain": 0.45
+  },
+  {
+   "sound": "coo",
+   "at": [
+    "S8",
+    44
+   ],
+   "gain": 0.3
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S8B",
+    116
+   ],
+   "gain": 0.45
+  },
+  {
+   "sound": "wind",
+   "at": [
+    "S9",
+    1
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "wind",
+   "at": [
+    "S9B",
+    1
+   ],
+   "gain": 0.25
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S9C",
+    2
+   ],
+   "gain": 0.5
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S10",
+    44
+   ],
+   "gain": 0.3
+  },
+  {
+   "sound": "coo",
+   "at": [
+    "S10",
+    48
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "sad",
+   "at": [
+    "S10C",
+    60
+   ],
+   "gain": 0.5
   }
  ]
 }

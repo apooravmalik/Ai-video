@@ -2995,7 +2995,7 @@ def gali():
     txt("Name", "GUPTA NIWAS", (0, -0.12, 2.34), 0.33, mat("Plate ink", (0.70, 0.05, 0.06), 0.5), r, ex=0.012, bev=0)
     top = empty("GALI_roof_pivot", (0, 1.5, 2.95), r)
     box("U roof", (0, 0, 0.05), (3.3, 3.3, 0.16), cap, top, bev=0.03)
-    for i, (x, y) in enumerate(((-1.05, -1.6), (1.15, -2.3), (-1.25, -3.6), (1.0, -4.6), (-0.4, -5.6))):
+    for i, (x, y) in enumerate(((-2.25, -1.2), (2.30, -1.6), (-2.05, -3.4), (2.10, -4.0), (-1.75, -5.8))):
         cyl("Hole", (x, y, 0.006), 0.40, 0.02, mat("Hole", (0.01, 0.01, 0.015), 1), r, bev=0)
         tor("Hole ring", (x, y, 0.01), 0.45, 0.05, iron, r)
         p = empty(f"GALI_lid{i}_pivot", (x, y, 0.05), r)

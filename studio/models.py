@@ -1803,3 +1803,762 @@ def express_banner():
         cyl("Banner roll edge", (s * 1.95, 0, 0), 0.137, 0.1, W, q, flat, bev=0.01)
         ball("Banner roll knob", (s * 2.05, 0, 0), 0.1, K, q, seg=24)
     return root
+
+
+def ketchup_bottle():
+    """Plain toy squeeze bottle, base at z = 0, blank front panel facing -y.
+
+    Squeeze: BOTTLE_body_pivot scale about (1.12, 0.6, 1). Keep z at 1 so the neck stays inside the cap.
+    BOTTLE_tip is an empty at the nozzle opening (z = 1.6): ketchup starts there.
+    Anything stuck on the panel (its centre is about y = -0.29, z = 0.56) goes under BOTTLE_body_pivot.
+    """
+    red = mat("Bottle red", (0.78, 0.015, 0.012), 0.22, coat=0.8)
+    cream = mat("Bottle panel", (1, 0.93, 0.78), 0.4, coat=0.3)
+    white = mat("Bottle cap", (0.97, 0.95, 0.9), 0.28, coat=0.6)
+    dark = mat("Bottle opening", (0.25, 0.005, 0.005), 0.5)
+    W, D, N, seg = 0.4, 0.27, 3.2, 48
+
+    root = empty("BOTTLE_root", (0, 0, 0))
+    p = empty("BOTTLE_body_pivot", (0, 0, 0), root)
+    # z, half width, half depth, squareness (2 = round, higher = boxier)
+    rings = [
+        (0.0, 0.30, 0.18, N),
+        (0.012, 0.35, 0.225, N),
+        (0.06, 0.39, 0.262, N),
+        (0.14, W, D, N),
+        (0.4, W, D, N),
+        (0.7, W, D, N),
+        (0.92, W, D, N),
+        (1.01, 0.375, 0.255, 2.9),
+        (1.08, 0.3, 0.225, 2.4),
+        (1.125, 0.21, 0.185, 2),
+        (1.16, 0.16, 0.16, 2),
+        (1.24, 0.15, 0.15, 2),
+    ]
+    body = turned("Bottle body", [(z, w, d, 0) for z, w, d, _ in rings], red, p, seg)
+    for i, v in enumerate(body.data.vertices):
+        a, n = (i % seg) * math.tau / seg, rings[i // seg][3]
+        k = (abs(math.cos(a)) ** n + abs(math.sin(a)) ** n) ** (-1 / n)
+        v.co.x *= k
+        v.co.y *= k
+
+    # the panel follows the body's curve, so it never floats or sinks
+    v, f, R_, S = [(0, -D - 0.014, 0.56)], [], 8, 64
+    for r in range(1, R_ + 1):
+        for s in range(S):
+            a = s * math.tau / S
+            k = (abs(math.cos(a)) ** 5 + abs(math.sin(a)) ** 5) ** (-1 / 5) * r / R_
+            x, z = 0.285 * k * math.cos(a), 0.56 + 0.34 * k * math.sin(a)
+            v.append((x, -D * (1 - (abs(x) / W) ** N) ** (1 / N) - 0.014, z))
+    f += [(0, 1 + s, 1 + (s + 1) % S) for s in range(S)]
+    for r in range(R_ - 1):
+        q = 1 + r * S
+        f += [(q + s, q + S + s, q + S + (s + 1) % S, q + (s + 1) % S) for s in range(S)]
+    me = bpy.data.meshes.new("Bottle panel")
+    me.from_pydata(v, [], f)
+    o = bpy.data.objects.new("Bottle panel", me)
+    bpy.context.collection.objects.link(o)
+    fin(o, "Bottle panel", cream, p)
+    t = o.modifiers.new("t", "SOLIDIFY")
+    t.thickness = 0.03
+    t.offset = -1
+
+    q = empty("BOTTLE_cap_pivot", (0, 0, 1.13), root)
+    cyl("Bottle cap", (0, 0, 0.1), 0.225, 0.2, white, q, bev=0.035)
+    for i in range(20):
+        a = i * math.tau / 20
+        ball("Bottle cap rib", (0.222 * math.cos(a), 0.222 * math.sin(a), 0.095), (0.016, 0.016, 0.065), white, q, seg=12)
+    turned(
+        "Bottle nozzle",
+        [(0.18, 0.15, 0.15, 0), (0.205, 0.14, 0.14, 0), (0.25, 0.1, 0.1, 0), (0.35, 0.066, 0.066, 0), (0.45, 0.048, 0.048, 0), (0.465, 0.042, 0.042, 0), (0.468, 0.03, 0.03, 0)],
+        white,
+        q,
+    )
+    cyl("Bottle opening", (0, 0, 0.467), 0.026, 0.006, dark, q, bev=0)
+    empty("BOTTLE_tip", (0, 0, 0.47), q)
+    return root
+
+
+def doctor():
+    """An 1830s country doctor. About 3 tall, faces -y, feet at z = 0.
+
+    L and R are screen left and right, like driver_v2. His own right hand is on screen left, raised in a pinch.
+    DOCTOR_hold sits between finger and thumb and is upright in the rest pose: parent a spoon or pill to it.
+    Doctor_mouth_pivot: scale z 0.5 is the resting smile, 1 is open. Lids rest at -0.6; "close": {"doctor": 2.15} is a full blink.
+    """
+    sk, sk2 = mat("Doc skin", (0.86, 0.5, 0.35), 0.5), mat("Doc skin shade", (0.72, 0.36, 0.25), 0.55)
+    hair = mat("Doc hair", (0.2, 0.15, 0.115), 0.7)
+    coat, velvet = mat("Doc coat", (0.02, 0.16, 0.12), 0.7), mat("Doc lapel", (0.01, 0.085, 0.065), 0.85)
+    must, fawn = mat("Doc waistcoat", (0.85, 0.5, 0.12), 0.6), mat("Doc trousers", (0.5, 0.42, 0.33), 0.85)
+    wh, linen = mat("Doc eye", (0.96, 0.96, 0.94), 0.15), mat("Doc linen", (0.95, 0.93, 0.86), 0.75)
+    bk, gold = mat("Doc black", (0.015, 0.012, 0.012), 0.25), mat("Doc gold", (0.95, 0.62, 0.18), 0.22, 1)
+    mo, tn = mat("Doc mouth", (0.25, 0.01, 0.02), 0.5), mat("Doc tongue", (0.9, 0.25, 0.25), 0.4)
+
+    root = empty("DOCTOR_root", (0, 0, 0))
+
+    # ---- legs and shoes
+    for s in (-1, 1):
+        g = empty(f"DOCTOR_leg_{'L' if s < 0 else 'R'}_pivot", (s * 0.17, 0, 0.95), root)
+        ball("Hip joint", (0, 0, -0.02), (0.18, 0.2, 0.16), fawn, g)
+        cyl("Trouser leg", (0, 0, -0.4), 0.145, 0.76, fawn, g, bev=0.03, r2=0.175)
+        ball("Shoe", (0, -0.09, -0.85), (0.15, 0.25, 0.115), bk, g)
+        c = cyl("Shoe sole", (0, -0.08, -0.925), 0.145, 0.05, bk, g, bev=0.015)
+        c.scale = (1, 1.68, 1)
+
+    # ---- body: waistcoat inside an open frock coat
+    p = empty("DOCTOR_body_pivot", (0, 0, 0.95), root)
+    # z above the ground, half width, half depth, y shift, half opening at the front in degrees
+    rings = [
+        (0.5, 0.5, 0.42, 0.03, 34), (0.54, 0.505, 0.425, 0.03, 33), (0.75, 0.465, 0.385, 0.02, 28), (0.98, 0.405, 0.335, 0.01, 22), (1.12, 0.37, 0.305, 0, 19),
+        (1.25, 0.38, 0.31, 0, 22), (1.45, 0.405, 0.315, 0, 29), (1.65, 0.4, 0.295, 0, 34), (1.8, 0.345, 0.245, 0, 38), (1.9, 0.25, 0.19, 0, 45), (1.97, 0.18, 0.15, 0, 50),
+    ]  # fmt: skip
+
+    def at(z):
+        for a, b in zip(rings, rings[1:]):
+            if z <= b[0]:
+                k = (z - a[0]) / (b[0] - a[0])
+                return [u + (v - u) * k for u, v in zip(a, b)]
+        return rings[-1]
+
+    def on(z, deg, out=0.0):
+        """A point on the coat: degrees round from the middle of the chest, + is screen right."""
+        _, rx, ry, y, _ = at(z)
+        return (math.sin(R(deg)) * (rx + out), -math.cos(R(deg)) * (ry + out) + y, z - 0.95)
+
+    def cloth(n, rows, m, out, th, seg):
+        """rows: (z, from degrees, to degrees)."""
+        me = bpy.data.meshes.new(n)
+        v = [on(z, a + (b - a) * i / seg, out) for z, a, b in rows for i in range(seg + 1)]
+        w = seg + 1
+        me.from_pydata(v, [], [(i * w + j, i * w + j + 1, i * w + w + j + 1, i * w + w + j) for i in range(len(rows) - 1) for j in range(seg)])
+        o = bpy.data.objects.new(n, me)
+        bpy.context.collection.objects.link(o)
+        t = o.modifiers.new("t", "SOLIDIFY")
+        t.thickness, t.offset = th, 0
+        u = o.modifiers.new("s", "SUBSURF")
+        u.levels = u.render_levels = 1
+        return fin(o, n, m, p)
+
+    turned("Hips", [(-0.06, 0.24, 0.2, 0), (-0.03, 0.31, 0.25, 0), (0.06, 0.33, 0.27, 0), (0.12, 0.33, 0.27, 0)], fawn, p)
+    turned("Waistcoat", [(0.0, 0.34, 0.28, 0), (0.02, 0.36, 0.3, 0)] + [(z - 0.95, rx - 0.028, ry - 0.022, y) for z, rx, ry, y, _ in rings[4:-1]] + [(1.0, 0.12, 0.1, 0)], must, p)
+    cloth("Frock coat", [(z, g, 360 - g) for z, _, _, _, g in rings], coat, 0, 0.035, 56)
+    for s in (-1, 1):
+        for n, wide in (
+            ("Lapel", [(1.2, 1), (1.3, 9), (1.45, 17), (1.6, 27), (1.655, 33), (1.665, 20)]),
+            ("Coat collar", [(1.68, 14), (1.69, 27), (1.76, 30), (1.85, 34), (1.93, 40), (1.985, 44)]),
+        ):
+            cloth(n, [(z, s * (at(z)[4] - 2), s * (at(z)[4] + w)) for z, w in wide], velvet, 0.03, 0.03, 6)
+        for z, d in ((1.13, 30), (1.3, 38)):
+            ball("Coat button", on(z, s * d, 0.022), (0.03, 0.022, 0.03), gold, p, (0, 0, R(s * d)), 20)
+    taper("Collar roll", [on(1.93, d, 0.02) for d in (75, 110, 145, 180, 215, 250, 285)], [0.03, 0.045, 0.055, 0.06, 0.055, 0.045, 0.03], velvet, p)
+    for z in (1.08, 1.21, 1.34, 1.47):
+        ball("Waistcoat button", on(z, 0, -0.012), (0.022, 0.014, 0.022), gold, p, seg=20)
+    taper("Watch chain", [on(1.21, 0, 0.0), on(1.15, 5, 0.002), on(1.12, 10, 0.002), on(1.15, 15, 0.002), on(1.18, 20, 0.0)], [0.009] * 5, gold, p)
+
+    # ---- shirt collar and cravat
+    cyl("Neck", (0, 0, 1.02), 0.13, 0.22, sk, p, bev=0)
+    ball("Shirt front", (0, -0.13, 0.83), (0.12, 0.11, 0.14), linen, p)
+    for i in range(3):
+        tor("Cravat wrap", (0, -0.015, 0.965 + i * 0.04), 0.15, 0.035, linen, p, (R(5 - i * 4), 0, 0), (1.05, 1, 1))
+    for s in (-1, 1):
+        ball("Cravat bow", (s * 0.095, -0.245, 0.905), (0.09, 0.045, 0.06), linen, p, (0, R(s * -12), R(s * 14)))
+        taper("Cravat tail", [(s * 0.01, -0.25, 0.9), (s * 0.03, -0.285, 0.82), (s * 0.055, -0.3, 0.74), (s * 0.065, -0.3, 0.68)], [0.025, 0.04, 0.045, 0.03], linen, p)
+    ball("Cravat knot", (0, -0.275, 0.905), (0.042, 0.04, 0.046), linen, p)
+
+    # ---- arms: shoulder, elbow, wrist. Each limb runs along its own +z, palm towards -y
+    def facing(along, back):
+        z = Vector(along).normalized()
+        x = Vector(back).cross(z).normalized()
+        return Matrix((x, z.cross(x), z)).transposed()
+
+    pose = {
+        "L": (facing((-0.52, -0.12, -0.85), (0, 1, 0)), facing((-0.26, -0.38, 0.9), (0, 1, 0)), facing((-0.12, -0.25, 0.95), (0.25, 1, 0))),
+        "R": (facing((0.4, 0.05, -0.92), (0, 1, 0)), facing((0.1, -0.32, -0.94), (0, 1, 0)), facing((0.02, -0.25, -0.97), (1, 0.35, 0))),
+    }
+    for s in (-1, 1):
+        side, t = ("L", 1) if s < 0 else ("R", -1)  # t: which way the thumb points
+        A, F, H = pose[side]
+        a = empty(f"DOCTOR_arm_{side}_pivot", (s * 0.345, 0, 0.77), p, A.to_euler())
+        ball("Shoulder", (0, 0, 0.02), (0.15, 0.15, 0.155), coat, a)
+        cyl("Upper sleeve", (0, 0, 0.2), 0.135, 0.38, coat, a, bev=0, r2=0.108)
+        e = empty(f"Doctor_elbow_{side}_pivot", (0, 0, 0.39), a, (A.transposed() @ F).to_euler())
+        ball("Elbow", (0, 0, 0), 0.109, coat, e)
+        cyl("Lower sleeve", (0, 0, 0.14), 0.106, 0.28, coat, e, bev=0, r2=0.098)
+        cyl("Coat cuff", (0, 0, 0.255), 0.112, 0.1, velvet, e, bev=0.015, r2=0.118)
+        cyl("Shirt cuff", (0, 0, 0.315), 0.092, 0.05, linen, e, bev=0.012)
+        w = empty(f"Doctor_hand_{side}_pivot", (0, 0, 0.33), e, (F.transposed() @ H).to_euler())
+        cyl("Wrist", (0, 0, 0.03), 0.06, 0.1, sk, w, bev=0)
+        ball("Palm", (0, 0, 0.12), (0.108, 0.07, 0.108), sk, w)
+        if side == "L":  # pinching
+            taper("Thumb", [(t * 0.06, -0.01, 0.07), (t * 0.15, -0.05, 0.11), (t * 0.15, -0.13, 0.17), (t * 0.08, -0.16, 0.198)], [0.04, 0.042, 0.04, 0.028], sk, w)
+            taper("Finger", [(t * 0.06, 0, 0.17), (t * 0.075, -0.015, 0.31), (t * 0.08, -0.11, 0.33), (t * 0.078, -0.165, 0.232)], [0.038, 0.038, 0.038, 0.028], sk, w)
+            for x, ln in ((-0.012, 0.31), (-0.078, 0.28)):
+                taper("Finger", [(t * x, 0, 0.17), (t * x * 1.1, -0.01, ln), (t * x * 1.1, -0.11, ln), (t * x, -0.125, 0.18), (t * x, -0.09, 0.15)], [0.038, 0.038, 0.037, 0.034, 0.02], sk, w)
+            empty("DOCTOR_hold", (t * 0.08, -0.172, 0.215), w, H.transposed().to_euler())
+        else:
+            for x, ln in ((0.066, 0.13), (0, 0.15), (-0.066, 0.125)):
+                taper("Finger", [(t * x, 0, 0.17), (t * x * 1.1, -0.01, 0.17 + ln * 0.6), (t * x * 1.1, -0.045, 0.17 + ln), (t * x * 1.05, -0.06, 0.185 + ln)], [0.038, 0.038, 0.034, 0.014], sk, w)
+            taper("Thumb", [(t * 0.06, -0.01, 0.07), (t * 0.13, -0.03, 0.11), (t * 0.15, -0.045, 0.18), (t * 0.148, -0.05, 0.2)], [0.04, 0.04, 0.034, 0.014], sk, w)
+
+    # ---- head
+    h = empty("DOCTOR_head_pivot", (0, -0.02, 1.08), p)
+    ball("Head", (0, 0, 0.44), (0.42, 0.395, 0.47), sk, h, seg=64)
+    ball("Jaw", (0, -0.045, 0.22), (0.34, 0.325, 0.25), sk, h, seg=64)
+    ball("Hair back", (0, 0.13, 0.5), (0.435, 0.335, 0.43), hair, h, seg=64)
+    ball("Hair top", (0, 0.07, 0.72), (0.4, 0.34, 0.24), hair, h, seg=64)
+    # swept up and over from a parting on screen right
+    for i in range(6):
+        x = 0.17 - i * 0.09
+        taper("Hair lock", [(0.2, 0.0, 0.88), (x + 0.03, -0.18, 0.93 - abs(x) * 0.1), (x - 0.06, -0.29, 0.86 - abs(x) * 0.3), (x - 0.13, -0.24, 0.77 - abs(x - 0.05) * 0.4)], [0.05, 0.085, 0.07, 0.015], hair, h)
+    for s in (-1, 1):
+        k = 0 if s < 0 else 1
+        ball("Ear", (s * 0.415, 0.0, 0.4), (0.06, 0.085, 0.11), sk, h)
+        ball("Ear inner", (s * 0.44, -0.03, 0.4), (0.035, 0.05, 0.07), sk2, h)
+        # hair brushed forward at the temples
+        for q in range(3):
+            taper("Temple tuft", [(s * 0.33, 0.12, 0.76 - q * 0.06), (s * 0.385, 0.0, 0.74 - q * 0.07), (s * 0.375, -0.12, 0.69 - q * 0.075), (s * 0.35, -0.2, 0.64 - q * 0.07)], [0.06, 0.075, 0.055, 0.01], hair, h)
+        # side whiskers: down in front of the ear, widest on the cheek
+        taper("Whisker", [(s * 0.36, -0.1, 0.62), (s * 0.405, -0.11, 0.44), (s * 0.385, -0.15, 0.28), (s * 0.32, -0.225, 0.18), (s * 0.25, -0.285, 0.165)], [0.02, 0.055, 0.08, 0.075, 0.015], hair, h)
+        taper("Whisker", [(s * 0.37, -0.06, 0.5), (s * 0.415, -0.08, 0.27), (s * 0.37, -0.13, 0.13), (s * 0.31, -0.19, 0.09)], [0.015, 0.07, 0.07, 0.012], hair, h)
+        c, r = Vector((s * 0.15, -0.315, 0.48)), 0.12
+        ball("Eye", c, r, wh, h)
+        ball(f"Doctor_pupil{k}", c + Vector((-s * 0.008, -r * 0.96, 0)), (0.046, 0.046, 0.008), bk, h, (R(90), 0, 0))
+        lid = empty(f"Doctor_lid{k}_pivot", c, h, (-0.6, 0, 0))
+        hemi(f"Eyelid{k}", (0, 0, 0), r * 1.1, sk2, lid, (0, 0, 0), 0.02)
+        b = empty(f"Doctor_brow{k}_pivot", (s * 0.16, -0.375, 0.685), h)
+        taper("Brow", [(-s * 0.1, -0.015, -0.01), (-s * 0.035, -0.02, 0.022), (s * 0.05, 0.0, 0.02), (s * 0.12, 0.045, -0.02)], [0.028, 0.04, 0.034, 0.01], hair, b)
+        # small round glasses
+        tor("Glasses rim", (s * 0.15, -0.43, 0.475), 0.138, 0.013, gold, h, (R(90), 0, 0))
+        taper("Glasses arm", [(s * 0.287, -0.43, 0.49), (s * 0.35, -0.38, 0.49), (s * 0.42, -0.2, 0.485), (s * 0.435, -0.03, 0.47)], [0.012] * 4, gold, h)
+        ball("Cheek", (s * 0.215, -0.25, 0.27), (0.125, 0.082, 0.1), sk, h)
+        ball("Nostril side", (s * 0.055, -0.415, 0.325), (0.042, 0.045, 0.036), sk, h)
+    ball("Nose", (0, -0.435, 0.35), (0.07, 0.085, 0.068), sk, h)
+    taper("Smile line", [(-0.185, -0.285, 0.262), (-0.15, -0.325, 0.232), (-0.08, -0.36, 0.224), (0.08, -0.36, 0.224), (0.15, -0.325, 0.232), (0.185, -0.285, 0.262)], [0.008, 0.013, 0.015, 0.015, 0.013, 0.008], sk2, h)
+    # a D-shaped smile, flat side up, hanging from a hinge inside the head
+    j = empty("Doctor_mouth_pivot", (0, -0.15, 0.225), h)
+    hemi("Mouth", (0, -0.13, 0), (0.145, 0.12, 0.13), mo, j, (0, R(180), 0), 0)
+    ball("Tongue", (0, -0.185, -0.085), (0.07, 0.05, 0.035), tn, j)
+    ball("Teeth", (0, -0.165, -0.012), (0.098, 0.082, 0.022), linen, j)
+    j.scale = (1, 1, 0.5)
+    return root
+
+
+def patient():
+    """An 1830s townsman with a round belly. About 2.8 tall, faces -y, feet at z = 0.
+
+    L and R are screen left and right, like the doctor. Every limb hangs along its own -z, so x swings it: minus is forwards.
+    Bend knees with plus x (0 to 2), elbows with minus x (0 to -2). PATIENT_body_pivot: plus x bends him forwards from the waist.
+    Lids rest at -0.6, wide open is -1.5. Patient_mouth_pivot: scale z 0.4 is the resting grimace, 1 is open.
+    "close": {"patient": 2.15} is a full blink.
+    Holding his belly (radians): body x 0.45, head x -0.2, lids -0.2;
+      arm_L (0.53, 1.13, 1.47), elbow_L x -1.44, hand_L (-0.6, -0.25, 0); arm_R (0.39, -0.93, -1.47), elbow_R x -1.14, hand_R (-0.6, 0.25, 0).
+    Mid-sprint: body x 0.25; one leg x -1.1, knee 1.3; other leg x 0.6, knee 1.2; arms x 0.8 and -0.9 (y 0.35 L, -0.35 R), elbows -1.5.
+    """
+    sk, sk2 = mat("Pat skin", (0.9, 0.52, 0.37), 0.5), mat("Pat skin shade", (0.76, 0.35, 0.25), 0.55)
+    hair = mat("Pat hair", (0.62, 0.17, 0.03), 0.7)
+    shirt, seam = mat("Pat shirt", (0.88, 0.8, 0.64), 0.8), mat("Pat shirt seam", (0.7, 0.58, 0.4), 0.8)
+    tr, tr2 = mat("Pat trousers", (0.07, 0.1, 0.24), 0.85), mat("Pat trousers seam", (0.04, 0.06, 0.15), 0.85)
+    strap, boot = mat("Pat suspenders", (0.6, 0.06, 0.035), 0.6), mat("Pat boot", (0.17, 0.065, 0.03), 0.4)
+    wh, bk = mat("Pat eye", (0.96, 0.96, 0.94), 0.15), mat("Pat black", (0.015, 0.012, 0.012), 0.25)
+    gold = mat("Pat button", (0.9, 0.6, 0.2), 0.3, 1)
+    mo, tn, tt = mat("Pat mouth", (0.25, 0.01, 0.02), 0.5), mat("Pat tongue", (0.9, 0.25, 0.25), 0.4), mat("Pat teeth", (0.95, 0.93, 0.86), 0.4)
+
+    root = empty("PATIENT_root", (0, 0, 0))
+
+    # ---- legs: hip, knee, ankle
+    ball("Seat", (0, 0.01, 0.86), (0.36, 0.3, 0.2), tr, root)
+    for s in (-1, 1):
+        side = "L" if s < 0 else "R"
+        g = empty(f"PATIENT_leg_{side}_pivot", (s * 0.18, 0, 0.82), root)
+        ball("Hip joint", (0, 0, 0), (0.178, 0.2, 0.17), tr, g)
+        cyl("Thigh", (0, 0, -0.18), 0.142, 0.36, tr, g, bev=0, r2=0.174)
+        k = empty(f"Patient_knee_{side}_pivot", (0, 0, -0.36), g)
+        ball("Knee", (0, 0, 0), 0.143, tr, k)
+        cyl("Shin", (0, 0, -0.11), 0.138, 0.22, tr, k, bev=0, r2=0.142)
+        tor("Trouser cuff", (0, 0, -0.215), 0.128, 0.03, tr2, k)
+        cyl("Boot leg", (0, 0, -0.27), 0.1, 0.14, boot, k, bev=0.01)
+        f = empty(f"Patient_foot_{side}_pivot", (0, 0, -0.32), k)
+        ball("Ankle", (0, 0, 0), 0.105, boot, f)
+        ball("Boot", (0, -0.08, -0.05), (0.135, 0.225, 0.1), boot, f)
+        c = cyl("Boot sole", (0, -0.075, -0.115), 0.132, 0.05, bk, f, bev=0.015)
+        c.scale = (1, 1.66, 1)
+
+    # ---- body: baggy shirt tucked into high trousers
+    W = 0.92
+    p = empty("PATIENT_body_pivot", (0, 0, W), root)
+    # z above the ground, half width, half depth, y shift
+    rings = [
+        (0.95, 0.385, 0.325, -0.005), (1.03, 0.425, 0.375, -0.03), (1.15, 0.45, 0.42, -0.055), (1.28, 0.435, 0.4, -0.05), (1.43, 0.4, 0.335, -0.02),
+        (1.58, 0.365, 0.27, 0), (1.69, 0.3, 0.215, 0), (1.77, 0.2, 0.16, 0), (1.82, 0.13, 0.12, 0),
+    ]  # fmt: skip
+
+    def at(z):
+        for a, b in zip(rings, rings[1:]):
+            if z <= b[0]:
+                k = max(0, (z - a[0]) / (b[0] - a[0]))
+                return [u + (v - u) * k for u, v in zip(a, b)]
+        return rings[-1]
+
+    def on(z, x, out=0.0, back=False):
+        """A point on the front (or back) of the shirt."""
+        _, rx, ry, y = at(z - out * 0.6)
+        d = math.sqrt(max(0, 1 - (x / (rx + out)) ** 2)) * (ry + out)
+        return (x, y + (d if back else -d), z - W)
+
+    turned("Shirt", [(z - W, rx, ry, y) for z, rx, ry, y in rings], shirt, p, 48)
+    turned("Trouser top", [(-0.13, 0.25, 0.2, 0.01), (-0.08, 0.34, 0.285, 0.005), (0.0, 0.385, 0.33, 0), (0.08, 0.425, 0.375, -0.022), (0.15, 0.452, 0.41, -0.04), (0.16, 0.44, 0.4, -0.04)], tr, p, 48)
+    turned("Waistband", [(0.1, 0.44, 0.392, -0.032), (0.105, 0.455, 0.408, -0.032), (0.17, 0.472, 0.432, -0.046), (0.175, 0.455, 0.415, -0.046)], tr2, p, 48)
+    taper("Placket", [on(z, 0, 0.003) for z in (1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.68)], [0.022] * 7, seam, p)
+    for z in (1.2, 1.33, 1.46):
+        ball("Shirt button", on(z, 0, 0.022), (0.022, 0.014, 0.022), wh, p, seg=20)
+
+    # suspenders: up the front, over the shoulder, down the back
+    for s in (-1, 1):
+        n, cols, v = 14, 5, []
+        for j in range(cols):
+            x, out = 0.205 + 0.075 * (j / (cols - 1) - 0.5), 0.016
+            top = next(z / 1000 for z in range(1100, 1900) if at(z / 1000 - out * 0.6)[1] + out <= x)
+            z = [top - (top - 1.06) * (1 - i / n) ** 2 for i in range(n + 1)]
+            v.append([on(q, s * x, out) for q in z] + [on(q, s * x, out, True) for q in reversed(z[:-1])])
+        rows = len(v[0])
+        me = bpy.data.meshes.new("Suspender")
+        me.from_pydata([v[j][i] for i in range(rows) for j in range(cols)], [], [(i * cols + j, i * cols + j + 1, i * cols + cols + j + 1, i * cols + cols + j) for i in range(rows - 1) for j in range(cols - 1)])
+        o = bpy.data.objects.new("Suspender", me)
+        bpy.context.collection.objects.link(o)
+        t = o.modifiers.new("t", "SOLIDIFY")
+        t.thickness, t.offset = 0.024, 0
+        u = o.modifiers.new("s", "SUBSURF")
+        u.levels = u.render_levels = 1
+        fin(o, "Suspender", strap, p)
+        for dx in (-0.03, 0.03):
+            ball("Suspender button", on(1.06, s * (0.205 + dx), 0.045), (0.02, 0.014, 0.02), gold, p, seg=20)
+
+    # open collar
+    cyl("Neck", (0, 0, 0.9), 0.125, 0.2, sk, p, bev=0)
+    ball("Bare chest", (0, -0.1, 0.81), (0.085, 0.09, 0.09), sk, p)
+    for s in (-1, 1):
+        taper("Collar", [(-s * 0.03, 0.15, 0.92), (s * 0.12, 0.11, 0.92), (s * 0.165, 0.0, 0.9), (s * 0.135, -0.12, 0.85), (s * 0.085, -0.215, 0.755)], [0.045, 0.048, 0.05, 0.05, 0.018], shirt, p)
+
+    # ---- arms: shoulder, elbow, hand. Palms face the body, thumbs forwards
+    for s in (-1, 1):
+        side = "L" if s < 0 else "R"
+        a = empty(f"PATIENT_arm_{side}_pivot", (s * 0.35, 0, 0.67), p, (0, R(-s * 24), 0))
+        ball("Shoulder", (0, 0, 0), (0.135, 0.14, 0.14), shirt, a)
+        cyl("Sleeve", (0, 0, -0.16), 0.13, 0.32, shirt, a, bev=0.01, r2=0.128)
+        tor("Rolled sleeve", (0, 0, -0.3), 0.108, 0.036, seam, a)
+        e = empty(f"Patient_elbow_{side}_pivot", (0, 0, -0.37), a, (R(-18), 0, 0))
+        ball("Elbow", (0, 0, 0), 0.083, sk, e)
+        cyl("Upper arm", (0, 0, -0.33), 0.082, 0.1, sk, a, bev=0)
+        cyl("Forearm", (0, 0, -0.16), 0.066, 0.32, sk, e, bev=0, r2=0.082)
+        w = empty(f"Patient_hand_{side}_pivot", (0, 0, -0.33), e)
+
+        def at_hand(u, v, l):
+            """u: towards the thumb, v: towards the palm, l: along the hand."""
+            return (-s * v, -u, -l)
+
+        ball("Wrist", (0, 0, 0), 0.067, sk, w)
+        ball("Palm", at_hand(0, 0, 0.09), (0.068, 0.108, 0.108), sk, w)
+        for x, ln in ((0.066, 0.13), (0, 0.15), (-0.066, 0.125)):
+            taper("Finger", [at_hand(*q) for q in ((x, 0, 0.13), (x * 1.1, 0.01, 0.13 + ln * 0.6), (x * 1.1, 0.045, 0.13 + ln), (x * 1.05, 0.06, 0.145 + ln))], [0.039, 0.039, 0.035, 0.014], sk, w)
+        taper("Thumb", [at_hand(*q) for q in ((0.06, 0.01, 0.04), (0.13, 0.03, 0.08), (0.15, 0.045, 0.15), (0.148, 0.05, 0.17))], [0.04, 0.04, 0.034, 0.014], sk, w)
+
+    # ---- head: round, with a mop of hair standing up
+    h = empty("PATIENT_head_pivot", (0, -0.02, 0.92), p)
+    ball("Head", (0, 0, 0.4), (0.425, 0.39, 0.42), sk, h, seg=64)
+    ball("Jaw", (0, -0.04, 0.23), (0.385, 0.34, 0.24), sk, h, seg=64)
+    ball("Hair back", (0, 0.13, 0.46), (0.44, 0.33, 0.39), hair, h, seg=64)
+    ball("Hair top", (0, 0.07, 0.65), (0.39, 0.33, 0.2), hair, h, seg=64)
+    # spikes: (sideways, forwards) lean of each lock, and its length
+    for x, y, ln in (
+        (-0.34, -0.12, 0.2), (-0.2, -0.24, 0.24), (-0.05, -0.27, 0.2), (0.12, -0.26, 0.26), (0.28, -0.19, 0.2), (0.37, -0.02, 0.24),
+        (-0.38, 0.05, 0.24), (-0.22, -0.03, 0.27), (0.02, -0.06, 0.31), (0.22, 0.0, 0.25), (-0.1, 0.17, 0.25), (0.14, 0.2, 0.25),
+        (-0.3, 0.24, 0.22), (0.32, 0.22, 0.22), (0.0, 0.33, 0.2),
+    ):  # fmt: skip
+        z = 0.63 + 0.2 * math.sqrt(max(0, 1 - (x / 0.42) ** 2 - ((y - 0.05) / 0.36) ** 2))
+        d = Vector((x * 1.5, y * 0.9, 0.42)).normalized()
+        b = Vector((x, y, z)) - d * 0.09
+        bend = Vector((0.07 if x > -0.1 else -0.07, -0.05, -0.02))
+        taper("Hair lock", [b, b + d * (0.09 + ln * 0.35), b + d * (0.09 + ln * 0.75) + bend * 0.5, b + d * (0.09 + ln) + bend * 1.2], [0.1, 0.095, 0.055, 0.006], hair, h)
+    # fringe falling on the forehead
+    for x, x1, z1 in ((-0.27, -0.34, 0.6), (-0.13, -0.21, 0.65), (0.03, -0.05, 0.655), (0.17, 0.12, 0.665), (0.28, 0.32, 0.6)):
+        y1 = -0.4 * math.sqrt(max(0, 1 - (x1 / 0.44) ** 2 - ((z1 - 0.4) / 0.44) ** 2)) - 0.02
+        taper("Fringe", [(x * 0.8, -0.1, 0.82), (x, -0.25, 0.8), ((x + x1) / 2, y1 - 0.02, (0.76 + z1) / 2), (x1, y1, z1)], [0.05, 0.085, 0.06, 0.008], hair, h)
+    for s in (-1, 1):
+        k = 0 if s < 0 else 1
+        ball("Ear", (s * 0.44, 0.0, 0.36), (0.075, 0.09, 0.12), sk, h, (0, R(s * 12), 0))
+        ball("Ear inner", (s * 0.468, -0.035, 0.36), (0.042, 0.055, 0.076), sk2, h, (0, R(s * 12), 0))
+        taper("Sideburn", [(s * 0.39, -0.02, 0.62), (s * 0.415, -0.06, 0.48), (s * 0.408, -0.09, 0.36), (s * 0.395, -0.1, 0.3)], [0.05, 0.05, 0.035, 0.006], hair, h)
+        c, r = Vector((s * 0.15, -0.3, 0.43)), 0.13
+        ball("Eye", c, r, wh, h)
+        ball(f"Patient_pupil{k}", c + Vector((-s * 0.008, -r * 0.965, 0)), (0.042, 0.042, 0.008), bk, h, (R(90), 0, 0))
+        lid = empty(f"Patient_lid{k}_pivot", c, h, (-0.6, 0, 0))
+        hemi(f"Eyelid{k}", (0, 0, 0), r * 1.1, sk2, lid, (0, 0, 0), 0.02)
+        # worried: inner ends up
+        b = empty(f"Patient_brow{k}_pivot", (s * 0.165, -0.385, 0.625), h, (0, R(s * 16), 0))
+        taper("Brow", [(-s * 0.09, -0.012, -0.006), (-s * 0.03, -0.02, 0.012), (s * 0.04, 0.0, 0.01), (s * 0.105, 0.045, -0.012)], [0.026, 0.036, 0.031, 0.01], hair, b)
+        ball("Cheek", (s * 0.235, -0.235, 0.24), (0.135, 0.11, 0.11), sk, h)
+        for x, z in ((0.235, 0.285), (0.285, 0.265), (0.25, 0.235)):
+            ball("Freckle", (s * x, -0.335 + (x - 0.235) * 0.45, z), (0.012, 0.012, 0.012), sk2, h, seg=12)
+    ball("Nose", (0, -0.42, 0.33), (0.1, 0.1, 0.085), sk, h)
+    # an oval mouth hanging from a hinge inside the head
+    j = empty("Patient_mouth_pivot", (0, -0.14, 0.215), h)
+    ball("Mouth", (0, -0.175, -0.07), (0.125, 0.08, 0.095), mo, j)
+    ball("Tongue", (0, -0.225, -0.115), (0.07, 0.035, 0.035), tn, j)
+    ball("Teeth", (0, -0.222, -0.012), (0.085, 0.03, 0.024), tt, j)
+    tor("Lip", (0, -0.205, -0.07), 0.112, 0.015, sk2, j, (R(84), 0, 0), (1.05, 0.86, 1))
+    j.scale = (1, 1, 0.4)
+    return root
+
+
+def clinic():
+    """An 1830s Ohio doctor's room. The camera looks along +y; people stand near y = 0, floor at z = 0.
+
+    The back wall's face is y = 5.5. The door (x 1.65 to 3.35, z 0 to 3.6) is a real opening with a garden behind it.
+    CLINIC_door_pivot is the hinge on the right: rotation z 0 is shut, about -100 degrees is wide open. It swings outwards,
+    away from the camera, so it never hits anyone in the room.
+    There is no ceiling and there are no side walls, so the sun reaches the people. In 9:16 their absence is out of frame.
+    """
+    random.seed(12)
+    walls = [mat(f"Clinic wall {i}", c, 0.8) for i, c in enumerate([(0.5, 0.345, 0.225), (0.48, 0.325, 0.21), (0.52, 0.36, 0.24)])]
+    floors = [mat(f"Clinic floor {i}", c, 0.6) for i, c in enumerate([(0.3, 0.155, 0.075), (0.27, 0.135, 0.065), (0.33, 0.175, 0.085)])]
+    beam, wood = mat("Clinic beam", (0.2, 0.095, 0.045), 0.7), mat("Clinic furniture", (0.33, 0.14, 0.055), 0.45, coat=0.3)
+    blue, blue2 = mat("Clinic door", (0.12, 0.26, 0.34), 0.5, coat=0.2), mat("Clinic door rail", (0.085, 0.2, 0.27), 0.5, coat=0.2)
+    iron, brass = mat("Clinic iron", (0.03, 0.03, 0.035), 0.4, 0.6), mat("Clinic brass", (0.9, 0.58, 0.18), 0.25, 1)
+    glow = mat("Clinic lamp glass", (1, 0.72, 0.36), 0.2, coat=0.6, emit=0.7)
+    cork, cream = mat("Clinic cork", (0.58, 0.36, 0.18), 0.85), mat("Clinic china", (0.9, 0.85, 0.74), 0.3, coat=0.5)
+    glass = [
+        mat(f"Clinic glass {i}", c, 0.1, coat=1)
+        for i, c in enumerate([(0.07, 0.25, 0.42), (0.12, 0.34, 0.2), (0.5, 0.2, 0.035), (0.6, 0.76, 0.74)])
+    ]
+    root = empty("CLINIC_root", (0, 0, 0))
+
+    # ---- floor: boards running away from the camera
+    parts = []
+    for i in range(-13, 14):
+        y = -12 - random.uniform(0, 3)
+        while y < 5.5:
+            e = min(y + random.uniform(4, 6), 5.8)
+            if 5.8 - e < 1.2:
+                e = 5.8
+            parts.append(box("Floorboard", (i * 0.6, (y + e) / 2, -0.06), (0.595, e - y - 0.006, 0.12), random.choice(floors), bev=0.012))
+            y = e
+    fuse("Clinic floor", parts, root)
+
+    # ---- back wall: boards 0.4 high, so the holes for door and window fall on the joins
+    holes = [(1.65, 3.35, 0, 3.6), (-0.8, 0.8, 3.6, 5.2)]
+    parts = []
+    for k in range(26):
+        z, x = k * 0.4, -8
+        cuts = [(a, b) for a, b, lo, hi in holes if lo - 0.01 < z < hi - 0.01]
+        for a, b in cuts + [(8, 8)]:
+            parts.append(box("Wall board", ((x + a) / 2, 3.65, z + 0.2), (a - x, 0.3, 0.4), walls[(k * 2 + k // 3) % 3], bev=0.014))
+            x = b
+    fuse("Clinic wall", parts, root)
+
+    # ---- timbers, door frame and window frame
+    parts = [
+        box("Beam", (0, 3.38, 6.3), (16, 0.5, 0.42), beam, bev=0.05),
+        box("Skirting A", (-3.29, 3.46, 0.16), (9.42, 0.12, 0.32), beam, bev=0.025),
+        box("Skirting B", (5.78, 3.46, 0.16), (4.44, 0.12, 0.32), beam, bev=0.025),
+    ]
+    for x in (-4.5, 4.5):
+        parts.append(box("Post", (x, 3.42, 5), (0.36, 0.36, 10), beam, bev=0.05))
+    for x in (1.54, 3.46):
+        parts.append(box("Door post", (x, 3.46, 1.8), (0.22, 0.2, 3.6), beam, bev=0.03))
+    parts.append(box("Door head", (2.5, 3.45, 3.73), (2.3, 0.24, 0.26), beam, bev=0.04))
+    for x in (-0.87, 0.87):
+        parts.append(box("Window side", (x, 3.46, 4.4), (0.18, 0.18, 1.6), beam, bev=0.03))
+    parts += [
+        box("Window head", (0, 3.45, 5.28), (2.06, 0.22, 0.2), beam, bev=0.035),
+        box("Window sill", (0, 3.38, 3.54), (2.2, 0.42, 0.14), beam, bev=0.035),
+        box("Window bar", (0, 3.62, 4.4), (0.08, 0.08, 1.6), beam, bev=0.015),
+        box("Window bar", (0, 3.62, 4.4), (1.6, 0.08, 0.08), beam, bev=0.015),
+    ]
+    fuse("Clinic timbers", parts, root)
+
+    # ---- door, hinged on the right at the outer face of the wall
+    d = empty("CLINIC_door_pivot", (3.35, 3.8, 0), root)
+    parts = []
+    for i in range(4):
+        parts.append(box("Door plank", (1.86 + i * 0.4267, 3.75, 1.8), (0.42, 0.09, 3.58), blue, bev=0.018))
+    parts.append(box("Door back", (2.5, 3.77, 1.8), (1.69, 0.05, 3.585), blue2, bev=0))
+    for z in (0.55, 1.8, 3.05):
+        parts.append(box("Door rail", (2.5, 3.68, z), (1.56, 0.07, 0.3), blue2, bev=0.02))
+    for z in (0.55, 3.05):
+        parts.append(box("Hinge strap", (2.92, 3.64, z), (0.78, 0.025, 0.1), iron, bev=0.01))
+        parts.append(ball("Hinge end", (2.52, 3.64, z), (0.085, 0.018, 0.085), iron, seg=20))
+        for x in (2.7, 2.95, 3.2):
+            parts.append(ball("Nail", (x, 3.625, z), (0.025, 0.018, 0.025), iron, seg=12))
+    parts.append(cyl("Knob plate", (1.88, 3.635, 1.8), 0.1, 0.03, brass, rot=(R(90), 0, 0), bev=0.01))
+    parts.append(cyl("Knob stem", (1.88, 3.59, 1.8), 0.035, 0.1, brass, rot=(R(90), 0, 0), bev=0))
+    parts.append(ball("Knob", (1.88, 3.53, 1.8), (0.085, 0.07, 0.085), brass, seg=24))
+    fuse("Clinic door", parts, d)
+
+    # ---- shelves with plain bottles and jars
+    parts = []
+    for z in (3.6, 4.6):
+        parts.append(box("Shelf", (-2.5, 3.28, z - 0.05), (2.1, 0.5, 0.1), wood, bev=0.025))
+    for x in (-3.5, -1.5):
+        parts.append(box("Shelf side", (x, 3.28, 4.42), (0.1, 0.48, 2.0), wood, bev=0.025))
+    fuse("Clinic shelf", parts, root)
+
+    def vessel(kind, x, z, s, m):
+        """Bottles are (height, radius) turned on a lathe, with a cork or a china lid."""
+        if kind == "round":
+            r, top = [(0, 0.15), (0.03, 0.18), (0.2, 0.2), (0.34, 0.16), (0.41, 0.07), (0.53, 0.062), (0.55, 0.085), (0.58, 0.085)], 0.6
+        elif kind == "tall":
+            r, top = [(0, 0.1), (0.02, 0.125), (0.4, 0.125), (0.47, 0.105), (0.53, 0.055), (0.65, 0.05), (0.67, 0.07), (0.7, 0.07)], 0.72
+        else:
+            r, top = [(0, 0.15), (0.02, 0.175), (0.4, 0.175), (0.44, 0.15), (0.47, 0.15)], 0.49
+        o = turned("Vessel", [(h, w, w, 0) for h, w in r], m, None, 24)
+        o.location, o.scale = (x, 3.27, z), (s, s, s)
+        if kind == "jar":
+            lid = [cyl("Jar lid", (x, 3.27, z + top * s), 0.185 * s, 0.07 * s, cream, bev=0.02), ball("Jar lid knob", (x, 3.27, z + (top + 0.07) * s), 0.05 * s, cream, seg=16)]
+        else:
+            lid = [cyl("Cork", (x, 3.27, z + top * s), 0.045 * s, 0.1 * s, cork, bev=0.012, r2=0.055 * s)]
+        return [o] + lid
+
+    parts = []
+    for z, row in (
+        (3.6, [("jar", 0, 1.1), ("tall", 1, 0.95), ("round", 2, 1.0), ("jar", 3, 0.95), ("tall", 0, 1.05)]),
+        (4.6, [("round", 1, 1.0), ("jar", 2, 1.0), ("tall", 3, 0.92), ("tall", 2, 0.8), ("round", 0, 0.95)]),
+    ):
+        for i, (kind, g, s) in enumerate(row):
+            parts += vessel(kind, -3.27 + i * 0.385, z, s, glass[g])
+    fuse("Clinic bottles", parts, root)
+
+    # ---- small table on the left, with the oil lamp, a mortar and a closed book
+    tx, ty = -2.72, 2.55
+    parts = [box("Table top", (tx, ty, 1.3), (1.5, 0.95, 0.11), wood, bev=0.04), box("Table apron", (tx, ty, 1.15), (1.28, 0.75, 0.2), wood, bev=0.02)]
+    for a in (-1, 1):
+        for b in (-1, 1):
+            parts.append(cyl("Table leg", (tx + a * 0.58, ty + b * 0.32, 0.6), 0.05, 1.2, wood, bev=0.01, r2=0.075))
+    fuse("Clinic table", parts, root)
+    t = 1.355
+    lx = tx - 0.38
+    base = turned("Lamp base", [(0, 0.2, 0.2, 0), (0.03, 0.21, 0.21, 0), (0.07, 0.1, 0.1, 0), (0.17, 0.055, 0.055, 0), (0.24, 0.13, 0.13, 0), (0.33, 0.17, 0.17, 0), (0.42, 0.12, 0.12, 0), (0.47, 0.1, 0.1, 0)], brass, None, 28)
+    chim = turned("Lamp glass", [(0.46, 0.09, 0.09, 0), (0.55, 0.15, 0.15, 0), (0.66, 0.165, 0.165, 0), (0.78, 0.1, 0.1, 0), (0.98, 0.075, 0.075, 0), (1.0, 0.075, 0.075, 0)], glow, None, 28)
+    base.location = chim.location = (lx, ty, t)
+    parts = [base, chim, tor("Lamp ring", (lx, ty, t + 0.47), 0.105, 0.02, brass), cyl("Wick wheel", (lx + 0.14, ty, t + 0.42), 0.04, 0.02, brass, rot=(0, R(90), 0), bev=0.005)]
+    fuse("Clinic lamp", parts, root)
+    mx = tx + 0.42
+    bowl = turned("Mortar", [(0, 0.12, 0.12, 0), (0.04, 0.12, 0.12, 0), (0.08, 0.085, 0.085, 0), (0.16, 0.15, 0.15, 0), (0.3, 0.185, 0.185, 0), (0.33, 0.185, 0.185, 0), (0.32, 0.15, 0.15, 0), (0.22, 0.1, 0.1, 0)], cream, None, 28)
+    bowl.location = (mx, ty, t)
+    parts = [bowl, cyl("Pestle", (mx + 0.07, ty, t + 0.36), 0.045, 0.4, cream, rot=(0, R(28), 0), bev=0.015, r2=0.03), ball("Pestle end", (mx + 0.165, ty, t + 0.54), 0.05, cream, seg=16)]
+    parts += [box("Book cover", (tx + 0.02, ty - 0.22, t + 0.05), (0.4, 0.3, 0.1), blue2, rot=(0, 0, R(12)), bev=0.015)]
+    parts += [box("Book pages", (tx + 0.026, ty - 0.228, t + 0.05), (0.39, 0.302, 0.065), cream, rot=(0, 0, R(12)), bev=0.005)]
+    fuse("Clinic table things", parts, root)
+
+    # ---- outside, seen through the door and window. The wall shades it, so it glows a little
+    grass, hill = mat("Clinic grass", (0.25, 0.45, 0.12), 0.9, emit=0.35), mat("Clinic hill", (0.36, 0.56, 0.25), 0.9, emit=0.4)
+    leaf, sky = mat("Clinic leaves", (0.12, 0.34, 0.1), 0.9, emit=0.3), mat("Clinic sky", (0.55, 0.8, 0.95), 1, emit=0.8)
+    path, fence = mat("Clinic path", (0.68, 0.5, 0.3), 0.9, emit=0.3), mat("Clinic fence", (0.85, 0.8, 0.7), 0.8, emit=0.3)
+    parts = [
+        box("Grass", (0, 11.4, -0.07), (24, 15.2, 0.1), grass, bev=0),
+        box("Path", (2.7, 6.4, -0.06), (1.9, 5.2, 0.11), path, bev=0),
+        box("Sky", (0, 19, 6), (40, 0.1, 16), sky, bev=0),
+    ]
+    for x, y, r, h in ((-5, 17, 7, 3.6), (4, 17.5, 6, 2.9), (11, 17, 5, 3.8)):
+        parts.append(ball("Hill", (x, y, 0), (r, 1.2, h), hill, seg=32))
+    for i in range(16):
+        parts.append(box("Picket", (-0.5 + i * 0.5, 9.2, 0.5), (0.2, 0.07, 1.0), fence, bev=0.02))
+    for z in (0.35, 0.75):
+        parts.append(box("Fence rail", (3.25, 9.26, z), (8, 0.06, 0.1), fence, bev=0.01))
+    parts.append(cyl("Tree trunk", (5.0, 12, 0.9), 0.22, 1.8, beam, bev=0))
+    for x, z, r in ((5.0, 3.0, 1.15), (4.2, 2.5, 0.8), (5.8, 2.5, 0.85)):
+        parts.append(ball("Tree top", (x, 12, z), r, leaf, seg=24))
+    fuse("Clinic outside", parts, root)
+
+    # everything above is laid out with the wall at y = 3.5; push it back so the shared rim light (y = 4) is inside the room
+    for o in root.children:
+        if o.name != "Clinic floor":
+            o.location.y += 2
+    return root
+
+
+def fry_mesh(name, length, w, bend, m):
+    """One chunky fry along z, centred on its origin. The soft edges are baked in, so many objects can share it."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * w, v.co.y * w, v.co.z * length))
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=w * 0.2, segments=2, profile=0.5, affect="EDGES")
+    long = [e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > length * 0.5]
+    bmesh.ops.subdivide_edges(bm, edges=long, cuts=4)
+    for v in bm.verts:
+        v.co.x += bend * (1 - (2 * v.co.z / length) ** 2)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(m)
+    return me
+
+
+def fries_pile():
+    """A mountain of chunky fries on a plain plate, base at z = 0, about 3.8 tall and 3.6 wide.
+
+    Shake the heap: FRIES_heap_pivot (small x / y rotation, or scale z for a squash); the plate stays still.
+    FRIES_loose0_pivot to FRIES_loose3_pivot: fries sticking out near the top, pivot at the middle of each fry.
+    FRIES_ketchup_pivot sits at the tip of the heap: scale 0 hides the sauce, growing to 1 runs it down the sides.
+    Grow it wide first, then down, so it stays outside the fries: (0, 0, 0), (0.8, 0.8, 0.25), (1, 1, 0.6), (1, 1, 1).
+    """
+    from mathutils.bvhtree import BVHTree
+    from mathutils.geometry import intersect_point_line
+
+    rnd = random.Random(11)
+    golds = [
+        mat("Fry gold", (1.0, 0.56, 0.06), 0.34, coat=0.45),
+        mat("Fry light", (1.0, 0.68, 0.16), 0.34, coat=0.45),
+        mat("Fry deep", (0.9, 0.40, 0.03), 0.36, coat=0.45),
+    ]
+    shade = mat("Fry shadow", (0.50, 0.19, 0.015), 0.7)
+    sauce = mat("Fries ketchup", (0.78, 0.015, 0.012), 0.16, coat=0.9)
+    cream = mat("Fries plate", (1, 0.93, 0.8), 0.28, coat=0.6)
+
+    root = empty("FRIES_root", (0, 0, 0))
+    turned(
+        "Fries plate",
+        [(0, 1.25, 1.25, 0), (0.02, 1.35, 1.35, 0), (0.07, 1.5, 1.5, 0), (0.19, 2.02, 2.02, 0), (0.225, 2.07, 2.07, 0), (0.245, 2.03, 2.03, 0), (0.2, 1.9, 1.9, 0), (0.12, 1.55, 1.55, 0), (0.1, 1.4, 1.4, 0)],
+        cream,
+        root,
+        64,
+    )
+    FLOOR = 0.12
+    heap = empty("FRIES_heap_pivot", (0, 0, FLOOR), root)
+
+    # the hidden core: a cone with a round tip. s runs along the surface from the tip down.
+    TOP, ROUND, SLOPE = 3.25, 0.36, R(20)
+    arc = ROUND * (math.pi / 2 - SLOPE)
+
+    def surface(a, s):
+        t = math.pi / 2 - min(s, arc) / ROUND
+        d = max(0, s - arc)
+        r = ROUND * math.cos(t) + d * math.sin(SLOPE)
+        z = TOP - ROUND + ROUND * math.sin(t) - d * math.cos(SLOPE)
+        c, q = math.cos(a), math.sin(a)
+        return (
+            Vector((r * c, r * q, z)),
+            Vector((math.cos(t) * c, math.cos(t) * q, math.sin(t))),
+            Vector((math.sin(t) * c, math.sin(t) * q, -math.cos(t))),
+        )
+
+    END = arc + (TOP - ROUND + ROUND * math.sin(SLOPE) - FLOOR) / math.cos(SLOPE)
+    core = [surface(0, END * i / 16)[0] for i in range(16, 0, -1)]
+    turned("Fries core", [(p.z - FLOOR, p.x, p.x, 0) for p in core], shade, heap, 32)
+
+    W = 0.25
+    kinds = [(L, fry_mesh(f"Fry {i}", L, W, b, golds[i % 3])) for i, (L, b) in enumerate([(1.15, 0.03), (0.95, 0.0), (1.35, 0.06), (0.8, 0.02), (1.2, 0.0), (1.05, 0.05)])]
+
+    def gap(p0, p1, q0, q1):
+        """Shortest distance between two fries' middle lines, sampled."""
+        best = 9
+        for i in range(7):
+            p = p0.lerp(p1, i / 6)
+            c, t = intersect_point_line(p, q0, q1)
+            c = q0 if t < 0 else q1 if t > 1 else c
+            best = min(best, (p - c).length)
+        return best
+
+    def put(me, c, d, spin, par, name):
+        o = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(o)
+        o.parent = par
+        q = d.to_track_quat("Z", "Y") @ Euler((0, 0, spin)).to_quaternion()
+        o.rotation_mode = "XYZ"
+        o.rotation_euler = q.to_euler()
+        o.location = c
+        return o
+
+    # each fry starts at the core and is pushed outwards until it rests on the ones already there
+    laid = []
+    for i in range(5000):
+        if len(laid) >= 210:
+            break
+        s = END * math.sqrt(rnd.uniform(0.004, 1))
+        P, n, down = surface(rnd.uniform(0, math.tau), s)
+        side = n.cross(down)
+        L, me = rnd.choice(kinds)
+        w = rnd.gauss(0, 0.75) if s < 1.3 else rnd.uniform(-1.5, 1.5)
+        d = (down * math.cos(w) + side * math.sin(w) + n * rnd.uniform(-0.22, 0.12)).normalized()
+        half = d * (L / 2 - W / 2)
+        for k in range(12):
+            c = P + n * (0.06 + 0.035 * k)
+            low = min((c + half).z, (c - half).z) - FLOOR - W * 0.55
+            if low < 0:
+                c = c - Vector((0, 0, low))
+            if all(gap(c - half, c + half, a, b) > W * 0.86 for a, b, *_ in laid):
+                ends = (c + half, c - half)
+                if max(e.z for e in ends) < 3.6 and max(e.xy.length for e in ends) < 1.7:
+                    laid.append((c - half, c + half, c, d, me))
+                break
+    for i, (a, b, c, d, me) in enumerate(laid):
+        put(me, c - Vector((0, 0, FLOOR)), d, rnd.uniform(-0.3, 0.3), heap, f"Fry {i:03d}")
+
+    # loose fries, pointing up and out of the top
+    for i, (a, s, lean, k) in enumerate([(-1.15, 0.55, 0.55, 4), (-2.35, 0.75, 0.75, 0), (0.35, 0.6, 0.7, 5), (2.0, 0.4, 0.45, 1)]):
+        P, n, down = surface(a, s)
+        d = (Vector((math.cos(a), math.sin(a), 0)) * math.sin(lean) + Vector((0, 0, 1)) * math.cos(lean)).normalized()
+        c = P + n * 0.2 + d * 0.32
+        p = empty(f"FRIES_loose{i}_pivot", c - Vector((0, 0, FLOOR)), heap)
+        put(kinds[k][1], Vector((0, 0, 0)), d, 0.2 * i, p, f"Loose fry {i}")
+
+    # ketchup: feel where the fries are, then drape a thick sheet with drips over them
+    vs, fs = [], []
+    for a, b, c, d, me in laid:
+        q = d.to_track_quat("Z", "Y")
+        n0 = len(vs)
+        vs += [q @ v.co + c for v in me.vertices]
+        fs += [tuple(n0 + v for v in p.vertices) for p in me.polygons]
+    tree = BVHTree.FromPolygons(vs, fs)
+    A, B, REACH = 112, 34, 2.5
+    drip = [(-1.95, 2.1, 0.17), (-1.3, 1.45, 0.15), (-0.75, 2.4, 0.16), (-0.1, 1.55, 0.18), (0.6, 2.1, 0.18), (1.4, 1.6, 0.2), (2.1, 2.2, 0.18), (2.9, 1.7, 0.18), (-2.6, 1.65, 0.16)]
+
+    def reach(a):
+        far = 1.12
+        for c, l, w in drip:
+            g = abs((a - c + math.pi) % math.tau - math.pi)
+            far = max(far, 1.12 + (l - 1.12) * math.exp(-((g / w) ** 4)))
+        return far
+
+    far = [reach(j * math.tau / A) for j in range(A)]
+    far = [(far[j - 1] + 2 * far[j] + far[(j + 1) % A]) / 4 for j in range(A)]
+    high = []
+    for i in range(B + 1):
+        row = []
+        for j in range(A):
+            P, n, _ = surface(j * math.tau / A, far[j] * i / B)
+            hit = tree.ray_cast(P + n * 1.5, -n, 1.5)
+            row.append(1.5 - hit[3] if hit[0] else 0.12)
+        high.append(row)
+    top = max(high[0])
+    high[0] = [top] * A
+
+    def near(i, j, f, di, dj):
+        return f([high[max(0, min(B, i + x))][(j + y) % A] for x in range(-di, di + 1) for y in range(-dj, dj + 1)])
+
+    high = [[near(i, j, max, 2, 4) for j in range(A)] for i in range(B + 1)]
+    for _ in range(4):
+        high = [[near(i, j, lambda q: sum(q) / len(q), 1, 2) for j in range(A)] for i in range(B + 1)]
+    tip = Vector((0, 0, TOP + 0.1))
+    m0 = sum(high[0]) / A
+    v = [tuple(Vector((0, 0, TOP + m0 + 0.09)) - tip)]
+    for i in range(1, B + 1):
+        for j in range(A):
+            u = i / B
+            P, n, _ = surface(j * math.tau / A, far[j] * u)
+            k = min(1, i / 5)
+            h = high[i][j] * k + m0 * (1 - k)
+            thick = 0.09 * math.sqrt(max(0, 1 - u**10)) + 0.05 * math.exp(-(((u - 0.88) / 0.09) ** 2)) * (far[j] > 1.4)
+            v.append(tuple(P + n * (h + thick - (0.2 if i == B else 0)) - tip))
+    f = [(0, 1 + j, 1 + (j + 1) % A) for j in range(A)]
+    f += [(1 + i * A + j, 1 + (i + 1) * A + j, 1 + (i + 1) * A + (j + 1) % A, 1 + i * A + (j + 1) % A) for i in range(B - 1) for j in range(A)]
+    me = bpy.data.meshes.new("Fries ketchup")
+    me.from_pydata(v, [], f)
+    o = bpy.data.objects.new("Fries ketchup", me)
+    bpy.context.collection.objects.link(o)
+    pour = empty("FRIES_ketchup_pivot", tip - Vector((0, 0, FLOOR)), heap)
+    fin(o, "Fries ketchup", sauce, pour)
+    return root

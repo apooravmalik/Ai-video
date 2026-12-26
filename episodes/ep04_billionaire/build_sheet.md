@@ -2,7 +2,7 @@
 
 # Build sheet: BILLI-ONAIRE
 
-**Status:** models built (`billi`, `rasgulla_bowl`, `cash_pile`), all shots animated. episode.json has the final frames. Shot 3 is split into S3 (gene) and S3B (lick), so there are six voice clips: see voice_list.md. Lick, gulp, cash register, bass hit, thud and shutter are stand-ins made by make_music.py until the maker picks real ones. Left: voices, sound picks, 1080p export.
+**Status:** models built (`billi`, `rasgulla_bowl`, `cash_pile`), all shots animated. episode.json has the final frames. Shot 3 is split into S3 (gene) and S3B (lick), so there are six voice clips: see voice_list.md. Lick, gulp, cash register, bass hit, thud and shutter are stand-ins made by make_music.py until the maker picks real ones. Voices recorded and fitted, 1080p exported. Left: the maker's listen, and real sound picks if wanted.
 
 Tools gained: `"tracks"` in music (several pieces), `"flash"` in acting (camera flashes), `"pop": false` on sound words (growing text), `"hard_stop"`.
 

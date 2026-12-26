@@ -132,35 +132,35 @@ def snare(d=0.28):
     return np.tanh(1.9 * (body + 0.9 * filt(rng.normal(0, 1, len(t)), [1200, 9000], "band") * np.exp(-t * 17)))
 
 def pop():
-    """4 bars, 150 bpm rock-pop. Bar 1 is the shout (one huge ringing chord), bar 2 is the cash burst
-    (sixteenth-note chugs, 0.1 s apart, the same pulse as CHING). Bars 3 and 4 repeat with a higher ending."""
-    D, G = Loop(16, 150), Loop(16, 150)
+    """150 bpm rock-pop. The first 5 beats (2 s) are the shout (one huge ringing chord), the next 4 are the cash burst
+    (sixteenth-note chugs, 0.1 s apart, the same pulse as CHING). The second half repeats with a higher ending."""
+    D, G = Loop(18, 150), Loop(18, 150)
     b = D.b
-    for o, (r1, r2, r3) in ((0, (40, 43, 45)), (8, (40, 43, 47))):
+    for o, (r1, r2, r3) in ((0, (40, 43, 45)), (9, (40, 43, 47))):
         # shout bar: hit, ring, two stabs
         for pan in (-0.85, 0.85):                          # played twice, left and right, for width
-            G.add(power(r1, 2.4 * b), o, 0.62, pan)
-            G.add(power(r2, 0.7 * b), o + 2.5, 0.6, pan); G.add(power(r3, 0.75 * b), o + 3.25, 0.62, pan)
+            G.add(power(r1, 3.4 * b), o, 0.62, pan)
+            G.add(power(r2, 0.7 * b), o + 3.5, 0.6, pan); G.add(power(r3, 0.75 * b), o + 4.25, 0.62, pan)
             # burst bar: chugs with accents
             for q in range(16):
                 acc = q in (0, 6, 12)
                 n = {0: r1, 6: r2, 12: r3}.get(q, r1)
-                G.add(power(n, 0.5 * b if acc else 0.24 * b, not acc), o + 4 + q / 4, 0.62 if acc else 0.5, pan)
-        for t, n, d in ((0, r1, 2.4), (2.5, r2, .7), (3.25, r3, .75), *[(4 + q / 2, r1, .48) for q in range(8)]):
+                G.add(power(n, 0.5 * b if acc else 0.24 * b, not acc), o + 5 + q / 4, 0.62 if acc else 0.5, pan)
+        for t, n, d in ((0, r1, 3.4), (3.5, r2, .7), (4.25, r3, .75), *[(5 + q / 2, r1, .48) for q in range(8)]):
             G.add(np.tanh(2 * saws(n - 12, d * b, 0.03, 3, 1100)), o + t, 0.5)
         # singable lead on top, so it stays pop
-        for t, n, d in ((0, 76, .7), (.75, 79, .7), (1.5, 83, 1), (2.5, 81, .7), (3.25, 79, .7),
-                        (4, 83, .45), (4.5, 83, .45), (5, 86, .7), (5.75, 83, .45), (6.25, 81, .45), (6.75, 79, .45), (7.25, 81 if o == 0 else 88, .7)):
+        for t, n, d in ((0, 76, .7), (.75, 79, .7), (1.5, 83, 2), (3.5, 81, .7), (4.25, 79, .7),
+                        (5, 83, .45), (5.5, 83, .45), (6, 86, .7), (6.75, 83, .45), (7.25, 81, .45), (7.75, 79, .45), (8.25, 81 if o == 0 else 88, .7)):
             G.add(amp(string(n, d * b, 0.8, 0.999) + string(n + 0.08, d * b, 0.8, 0.999), 6) * np.minimum((d * b - tm(d * b)) / 0.01, 1), o + t, 0.30, 0.1)
-        for t in (0, .75, 1.5, 2.5, 3.25, *[4 + q / 4 for q in (0, 1, 2, 4, 6, 7, 8, 10, 12, 13, 14)]):
+        for t in (0, .75, 1.5, 2.5, 3.5, 4.25, *[5 + q / 4 for q in (0, 1, 2, 4, 6, 7, 8, 10, 12, 13, 14)]):
             D.add(rock_kick(), o + t, 1.0)
-        for t in (1, 3, 5, 7):
+        for t in (1, 3, 6, 8):
             D.add(snare(), o + t, 0.95)
-        for k, t in enumerate((7.25, 7.5, 7.75)):
+        for k, t in enumerate((8.25, 8.5, 8.75)):
             D.add(snare(0.16), o + t, 0.6 + 0.12 * k, -0.2)
-        for t in (0, 2.5, 4):
+        for t in (0, 3.5, 5):
             D.add(crash(), o + t, 0.42, 0.3 if t else -0.3)
-        for q in range(16):
+        for q in range(18):
             D.add(hat(0.1), o + q / 2, 0.28, 0.4)
     e = np.abs(D.x).max(1)                                  # guitars step back for a moment on every drum hit
     e = np.convolve(e, np.ones(1440) / 1440, "same"); e = np.minimum(e / 0.35, 1)

@@ -24,8 +24,9 @@ def terrace():
 def form(name, w=2.4, par=None, loc=(0, 0, 0), rot=(0, 0, 0)):
     """The permit form, facing -y."""
     o = M.panel(name, w, w * 1020 / 720, bpy.data.materials.get("Form") or M.picmat("Form", M.form_picture(), 0.85), par, loc, rot)
-    s = o.modifiers.new("t", "SOLIDIFY")
-    s.thickness = 0.012
+    # a blank back, so the writing never shows mirrored
+    h = w * 1020 / 720
+    b = box(name + " back", (0, 0.008, 0), (w, 0.010, h), paper(), o, bev=0)
     return o
 
 

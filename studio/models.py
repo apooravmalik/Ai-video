@@ -2562,3 +2562,151 @@ def fries_pile():
     pour = empty("FRIES_ketchup_pivot", tip - Vector((0, 0, FLOOR)), heap)
     fin(o, "Fries ketchup", sauce, pour)
     return root
+
+
+RUPEE = str(ROOT / "assets/fonts/Poppins-Bold.ttf")  # Baloo 2 has no rupee sign
+
+
+def rupee(loc, size, m, par, rot=(R(90), 0, 0), ex=0.004, bev=0.0):
+    o = txt("Rupee", "₹", loc, size, m, par, rot, ex, bev)
+    o.data.font = bpy.data.fonts.load(RUPEE, check_existing=True)
+    o.data.resolution_u = 4
+    return o
+
+
+def billi():
+    """The billi: a cream cat with a charcoal patch and a permanently bored face. About 2.3 tall, sits facing -y.
+
+    BILLI_body_pivot: scale (1.7, 1.6, 1.35) balloons her; lift BILLI_head_pivot (rest z 1.72) by 1.5 x (z scale - 1).
+    BILLI_lid0/1_pivot: x 0.05 is bored (rest), 1.4 shut, -0.7 wide. "close": {"billi": 1.35} is a full blink from bored.
+    BILLI_mouth_pivot: scale (0.7, 1, 0.05) is shut (rest), (1, 1, 1) wide open. BILLI_tongue_pivot: scale 1 sticks it out.
+    BILLI_lump0..2_pivot: swallowed lumps. Chain, shades, hat and teeth start at scale 0.001: pop them in with billi_bling().
+    """
+    fur, dark = mat("Billi fur", (0.93, 0.79, 0.60), 0.85, sheen=0.3), mat("Billi patch", (0.085, 0.065, 0.06), 0.85, sheen=0.3)
+    cream, pink = mat("Billi belly", (1, 0.94, 0.84), 0.9), mat("Billi pink", (0.95, 0.40, 0.43), 0.45)
+    white, black = mat("Billi eye", (0.97, 0.97, 0.94), 0.15), mat("Billi black", (0.01, 0.01, 0.012), 0.2, coat=1)
+    green, gold = mat("Billi iris", (0.22, 0.66, 0.27), 0.25), mat("Billi gold", (1.0, 0.60, 0.09), 0.2, 1)
+    maw = mat("Billi mouth", (0.24, 0.015, 0.025), 0.6)
+    root = empty("BILLI_root", (0, 0, 0))
+
+    # ---- body
+    b = empty("BILLI_body_pivot", (0, 0, 0), root)
+    rings = [(0.03, 0.42, 0.36, 0.05), (0.10, 0.56, 0.49, 0.05), (0.32, 0.655, 0.58, 0.04), (0.62, 0.64, 0.56, 0.04), (0.92, 0.55, 0.48, 0.03),
+             (1.18, 0.45, 0.39, 0.0), (1.38, 0.37, 0.33, -0.04), (1.52, 0.30, 0.27, -0.06), (1.60, 0.18, 0.16, -0.06)]  # fmt: skip
+    turned("Billi torso", rings, fur, b, 48)
+    ball("Billi bib", (0, -0.17, 0.72), (0.40, 0.385, 0.60), cream, b)
+    ball("Billi back patch", (0.27, 0.20, 0.92), (0.38, 0.38, 0.42), dark, b)
+    for s in (-1, 1):
+        ball("Billi haunch", (s * 0.50, -0.04, 0.33), (0.29, 0.42, 0.34), fur, b)
+        ball("Billi foot", (s * 0.47, -0.48, 0.11), (0.17, 0.26, 0.12), fur, b)
+        taper("Billi foreleg", [(s * 0.21, -0.27, 1.05), (s * 0.215, -0.40, 0.75), (s * 0.20, -0.46, 0.42), (s * 0.20, -0.49, 0.12)], [0.11, 0.145, 0.135, 0.13], fur, b)
+        ball("Billi paw", (s * 0.20, -0.56, 0.10), (0.165, 0.20, 0.11), dark if s < 0 else fur, b)
+        for k in (-1, 1):
+            ball("Billi toe line", (s * 0.20 + k * 0.05, -0.745, 0.10), (0.008, 0.02, 0.045), black if s > 0 else fur, b, seg=12)
+    for k in range(3):
+        g = empty(f"BILLI_lump{k}_pivot", (0, -0.30, 1.42 - 0.2 * k), b)
+        ball("Billi lump", (0, 0, 0), (0.33, 0.23, 0.15), fur, g)
+        g.scale = (0.001,) * 3
+    t = empty("BILLI_tail_pivot", (0.12, 0.48, 0.16), root)
+    pts = [(0, 0, 0), (0.45, 0.22, -0.03), (0.85, 0.02, 0.05), (1.0, -0.18, 0.45), (0.92, -0.22, 0.82), (0.74, -0.2, 1.02)]
+    taper("Billi tail", pts, [0.12, 0.12, 0.11, 0.10, 0.095, 0.09], dark, t)
+    ball("Billi tail tip", pts[-1], 0.09, dark, t, seg=24)
+
+    # ---- head
+    h = empty("BILLI_head_pivot", (0, -0.08, 1.72), root)
+    ball("Billi head", (0, 0, 0.05), (0.69, 0.56, 0.55), fur, h, seg=64)
+    ball("Billi face patch", (0.29, -0.035, 0.18), (0.405, 0.50, 0.415), dark, h, seg=64)
+    for s in (-1, 1):
+        c = dark if s > 0 else fur
+        e = empty(f"BILLI_ear{'LR'[s > 0]}_pivot", (s * 0.42, 0.03, 0.42), h, (0, R(s * 20), 0))
+        turned("Billi ear", [(-0.05, 0.25, 0.13, 0), (0.12, 0.20, 0.10, 0), (0.28, 0.11, 0.065, 0), (0.38, 0.035, 0.03, 0)], c, e, 28)
+        turned("Billi ear inside", [(-0.02, 0.17, 0.06, -0.085), (0.12, 0.13, 0.05, -0.07), (0.24, 0.06, 0.03, -0.055), (0.29, 0.02, 0.015, -0.045)], pink, e, 24)
+        eye = Vector((s * 0.255, -0.375, 0.165))
+        ball("Billi eyeball", eye, 0.20, white, h)
+        d = Vector((-s * 0.10, -1, -0.06)).normalized()
+        q = d.to_track_quat("Z", "Y").to_euler()
+        ball("Billi iris", eye + d * 0.168, (0.128, 0.128, 0.046), green, h, q)
+        ball("Billi pupil", eye + d * 0.197, (0.05, 0.095, 0.026), black, h, q)
+        ball("Billi glint", eye + d * 0.212 + Vector((-0.045, 0, -0.03)), 0.022, white, h, seg=16)
+        lid = empty(f"BILLI_lid{int(s > 0)}_pivot", eye, h, (0.05, 0, 0))
+        hemi("Billi lid", (0, 0, 0), 0.226, c, lid, (0, 0, 0), 0)
+        ball("Billi muzzle", (s * 0.125, -0.53, -0.115), (0.17, 0.125, 0.125), cream, h)
+        ball("Billi cheek", (s * 0.47, -0.355, -0.08), (0.095, 0.045, 0.055), pink, h, (0, 0, R(s * 32)))
+        for k in (-1, 0, 1):
+            tube("Billi whisker", [(s * 0.2, -0.61, -0.10 + k * 0.03), (s * 0.5, -0.65, -0.09 + k * 0.08), (s * 0.84, -0.55, -0.12 + k * 0.14)], 0.0085, white, h)
+    ball("Billi nose", (0, -0.655, -0.025), (0.075, 0.05, 0.048), pink, h)
+    m = empty("BILLI_mouth_pivot", (0, -0.40, -0.20), h)
+    ball("Billi mouth", (0, 0, -0.17), (0.29, 0.20, 0.23), maw, m)
+    ball("Billi jaw", (0, 0.075, -0.19), (0.33, 0.21, 0.28), cream, m)
+    ball("Billi mouth tongue", (0, -0.10, -0.27), (0.17, 0.12, 0.09), pink, m)
+    m.scale = (0.7, 1, 0.05)
+    g = empty("BILLI_tongue_pivot", (0, -0.58, -0.235), h, (R(10), 0, 0))
+    ball("Billi tongue", (0, -0.14, 0), (0.115, 0.20, 0.035), pink, g)
+    g.scale = (0.001,) * 3
+
+    # ---- bling
+    g = empty("BILLI_teeth_pivot", (0, -0.60, -0.225), h)
+    for k in range(-2, 3):
+        box("Billi gold tooth", (k * 0.092, 0.018 * abs(k) - 0.045, -0.02), (0.084, 0.05, 0.125 if abs(k) != 1 else 0.15), gold, g, bev=0.015)
+    g.scale = (0.001,) * 3
+    g = empty("BILLI_shades_pivot", (0, -0.60, 0.17), h)
+    for s in (-1, 1):
+        box("Billi lens", (s * 0.27, 0, -0.01), (0.44, 0.07, 0.29), black, g, (0, 0, R(s * 8)), bev=0.055)
+        box("Billi frame", (s * 0.27, 0.005, 0.14), (0.48, 0.085, 0.05), gold, g, (0, 0, R(s * 8)), bev=0.018)
+        tube("Billi arm", [(s * 0.50, 0.05, 0.13), (s * 0.64, 0.25, 0.12), (s * 0.69, 0.55, 0.10)], 0.022, gold, g)
+        box("Billi shine", (s * 0.27 - 0.1, -0.04, 0.05), (0.035, 0.01, 0.13), white, g, (0, R(28), 0), bev=0.004)
+    box("Billi bridge", (0, -0.03, 0.10), (0.16, 0.05, 0.05), gold, g, bev=0.015)
+    g.scale = (0.001,) * 3
+    g = empty("BILLI_hat_pivot", (0.02, 0.0, 0.54), h, (0, R(-8), 0))
+    cyl("Billi brim", (0, 0, 0.02), 0.47, 0.05, black, g)
+    cyl("Billi hat", (0, 0, 0.30), 0.30, 0.54, black, g, r2=0.345)
+    cyl("Billi band", (0, 0, 0.11), 0.317, 0.11, gold, g, r2=0.324)
+    g.scale = (0.001,) * 3
+    g = empty("BILLI_chain_pivot", (0, -0.05, 1.42), b)
+    for i in range(30):
+        a = math.tau * i / 30
+        front = max(0, math.sin(a))
+        ball("Billi link", (math.cos(a) * 0.47, -math.sin(a) * 0.44 - 0.09 * front, -0.40 * front**1.2 + 0.02), 0.062, gold, g, seg=18)
+    cyl("Billi coin", (0, -0.60, -0.60), 0.205, 0.07, gold, g, (R(82), 0, 0))
+    tor("Billi coin rim", (0, -0.635, -0.597), 0.17, 0.018, gold, g, (R(82), 0, 0))
+    rupee((0, -0.642, -0.597), 0.27, mat("Billi coin ink", (0.30, 0.13, 0.01), 0.4), g, (R(82), 0, 0), 0.008, 0.003)
+    g.scale = (0.001,) * 3
+    return root
+
+
+def rasgulla_bowl():
+    """A steel katori of syrup with one giant rasgulla. RASGULLA_pivot squashes or rolls the rasgulla."""
+    root = empty("BOWL_root", (0, 0, 0))
+    steel, syrup = mat("Katori steel", (0.86, 0.88, 0.92), 0.2, 0.65), mat("Rasgulla syrup", (0.98, 0.80, 0.42), 0.06, coat=1)
+    turned("Katori", [(0.03, 0.42, 0.42, 0), (0.06, 0.50, 0.50, 0), (0.22, 0.66, 0.66, 0), (0.42, 0.79, 0.79, 0), (0.50, 0.81, 0.81, 0), (0.505, 0.77, 0.77, 0), (0.44, 0.74, 0.74, 0)], steel, root, 64)
+    tor("Katori rim", (0, 0, 0.50), 0.80, 0.042, steel, root)
+    tor("Katori foot", (0, 0, 0.03), 0.42, 0.03, steel, root)
+    cyl("Syrup", (0, 0, 0.47), 0.765, 0.03, syrup, root, bev=0)
+    g = empty("RASGULLA_pivot", (0, 0, 0.40), root)
+    white = mat("Rasgulla", (0.99, 0.95, 0.86), 0.34, coat=0.6)
+    o = ball("Rasgulla ball", (0, 0, 0.52), (0.68, 0.68, 0.63), white, g, seg=96)
+    rng = random.Random(7)
+    dents = [(Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized(), rng.uniform(0.05, 0.11), rng.uniform(0.008, 0.02)) for _ in range(70)]
+    for v in o.data.vertices:  # soft sponge dimples
+        n = v.co.normalized()
+        v.co *= 1 - sum(d * math.exp(-(((n - p).length / w) ** 2)) for p, w, d in dents)
+    return root
+
+
+def cash_pile():
+    """Ten bundles of made-up notes in a pyramid. CASH_b0_pivot is the top bundle, b9 the last at the bottom."""
+    root = empty("CASH_root", (0, 0, 0))
+    paper, edge = mat("Cash note", (0.13, 0.58, 0.33), 0.7), mat("Cash edge", (0.55, 0.82, 0.62), 0.8)
+    band, ink = mat("Cash band", (0.98, 0.93, 0.80), 0.7), mat("Cash ink", (0.93, 0.98, 0.84), 0.6)
+    rng, k = random.Random(5), 9
+    for z, n in enumerate((4, 3, 2, 1)):
+        for i in range(n):
+            g = empty(f"CASH_b{k}_pivot", ((i - (n - 1) / 2) * 0.47 + rng.uniform(-0.02, 0.02), rng.uniform(-0.05, 0.05), 0.075 + z * 0.15), root, (0, 0, R(rng.uniform(-12, 12))))
+            for j in range(4):
+                box("Cash stack", (0, 0, -0.054 + j * 0.036), (0.50 - 0.006 * (j % 2), 0.25 - 0.006 * (j % 2), 0.032), paper if j % 3 == 0 else edge, g, bev=0.006)
+            box("Cash band", (0, 0, 0), (0.12, 0.262, 0.152), band, g, bev=0.008)
+            for x in (-0.155, 0.155):
+                rupee((x, 0, 0.0715), 0.17, ink, g, (0, 0, 0), 0.002)
+            rupee((0, -0.132, 0), 0.12, paper, g, ex=0.002)
+            k -= 1
+    return root

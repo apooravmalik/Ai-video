@@ -20,18 +20,18 @@ def words(s):
 
 
 def events(ep):
-    """Every caption as (start, end, [(text, colour)], height 0-1, size, tilt)."""
+    """Every caption as (start, end, [(text, colour)], height 0-1, size, tilt, pops in)."""
     E = []
     for k, l in ep.lines.items():
         t, c = ep.line_time(k), l.get("captions", [])
         c = [(a / l.get("speed", 1), text) for a, text in c]  # caption times are written for the clip as recorded
         for (a, text), (b, _) in zip(c, c[1:]):
             if text:
-                E.append((t + a, t + b, words(text), l.get("height", 0.74), l.get("size", 116), 0))
+                E.append((t + a, t + b, words(text), l.get("height", 0.74), l.get("size", 116), 0, True))
     for w in ep.d.get("sound_words", []):
         t = ep.time(w["at"])
         E.append(
-            (t, t + w.get("seconds", 0.5), [(w["text"], ORANGE)], w.get("height", 0.14), w.get("size", 150), w.get("tilt", -5))
+            (t, t + w.get("seconds", 0.5), [(w["text"], ORANGE)], w.get("height", 0.14), w.get("size", 150), w.get("tilt", -5), w.get("pop", True))
         )
     return E
 
@@ -60,14 +60,14 @@ class Captions:
         safe = ep.d.get("reel_safe", False)
         side = 160 if safe else 60
         self.items = [
-            (a, b, draw(p, s, self.w, side), min(max(y, 0.16), 0.68) if safe else y, r) for a, b, p, y, s, r in events(ep)
+            (a, b, draw(p, s, self.w, side), min(max(y, 0.16), 0.68) if safe else y, r, pop) for a, b, p, y, s, r, pop in events(ep)
         ]
 
     def on(self, im, t):
-        for a, b, pic, y, tilt in self.items:
+        for a, b, pic, y, tilt, pop in self.items:
             if a <= t < b:
                 u = int((t - a) * 30)
-                k = [0.62, 0.95, 1.1, 1.04][u] if u < 4 else 1  # pop in
+                k = [0.62, 0.95, 1.1, 1.04][u] if u < 4 and pop else 1  # pop in
                 q = pic.resize((int(pic.width * k), int(pic.height * k)), Image.LANCZOS)
                 if tilt:
                     q = q.rotate(tilt, Image.BICUBIC, expand=True)

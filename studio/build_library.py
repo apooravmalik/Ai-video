@@ -130,6 +130,23 @@ MODELS = {
         (0, 0, 1.95),
         82,
     ),
+    "billi": (
+        "characters",
+        M.billi,
+        "Bored cream cat with a charcoal patch. Blinks, licks, gulps (three throat lumps), balloons, and pops in a gold chain, shades, top hat and gold teeth with billi_bling().",
+        (-1.8, -9, 2.2),
+        (0.1, 0, 1.15),
+        92,
+    ),
+    "rasgulla_bowl": ("props", M.rasgulla_bowl, "Steel katori of syrup with one giant rasgulla. Squash RASGULLA_pivot.", (-1.0, -6, 2.6), (0, 0, 0.68), 88),
+    "cash_pile": (
+        "props",
+        M.cash_pile,
+        "Ten bundles of made-up notes in a pyramid. Move CASH_b0_pivot (top) to CASH_b9_pivot one by one.",
+        (-1.2, -5, 2.0),
+        (0, 0, 0.28),
+        72,
+    ),
     "terrace": ("sets", M.set_terrace, "Rooftop with washing line, buildings and clouds.", (-0.75, -10, 2.6), (0, 0, 2.4), 36),
     "studio": ("sets", M.set_studio, "Grid studio for facts. Any two colours.", (0, -10, 2.4), (0, 0, 2.4), 36),
     "clinic": (

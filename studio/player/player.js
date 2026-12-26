@@ -114,7 +114,8 @@ async function build(s) {
   const cast = [];
   root.traverse(o => { const m = /^(?!G_)(.+?)_(mouth|head|lid\w*)_pivot/.exec(o.name); if (m && m[1] !== 'DRIVER') cast.push({o, who:m[1].toLowerCase(), part:m[2].slice(0, 3), q:o.quaternion.clone(), moved:Object.keys(meta.anim).some(k => meta.anim[k].t && find(k) === o)}); });
   const birds = Object.keys(meta.flap).filter(n => !/^Swarm/.test(n) && !meta.anim[n]).map(find).filter(Boolean).map(o => ({o, p:o.position.clone()}));
-  return {scene, root, rig, meta, tracks, flaps, swarms, N, cast, birds, id:s.id, shot:s};
+  let flashLight; if (s.acting?.flash) { flashLight = new THREE.PointLight(new THREE.Color(.92, .96, 1), 0); scene.add(flashLight); }
+  return {flashLight, scene, root, rig, meta, tracks, flaps, swarms, N, cast, birds, id:s.id, shot:s};
 }
 
 /* ---------- acting layer: blinks, lip-sync, squash and shake on top of the blocked keys ---------- */
@@ -188,8 +189,22 @@ function pose(S, f, t = f) {
   if (camera.fov !== S.meta.cam.vfov) { camera.fov = S.meta.cam.vfov; camera.updateProjectionMatrix(); }
 }
 
+/* ---------- camera flashes: "flash": [[source frame, x 0-1, y 0-1, size, light 0-1], ...] in a shot's acting ---------- */
+const FX = new THREE.Scene(), fxCam = new THREE.OrthographicCamera(0, 9/16, 1, 0, -1, 1);
+const starMap = (() => { const n = 512, c = document.createElement('canvas'), g = c.getContext('2d'), h = n / 2; c.width = c.height = n;
+  const r = g.createRadialGradient(h, h, 0, h, h, h * .62); r.addColorStop(0, 'rgba(225,238,255,.95)'); r.addColorStop(.2, 'rgba(190,215,255,.4)'); r.addColorStop(.5, 'rgba(175,208,255,.1)'); r.addColorStop(1, 'rgba(160,200,255,0)'); g.fillStyle = r; g.fillRect(0, 0, n, n);
+  g.fillStyle = '#fff'; g.translate(h, h); g.rotate(.1); for (let i = 0; i < 8; i++) { const L = i % 2 ? h * .5 : h * .98; g.beginPath(); g.moveTo(0, -L); g.lineTo(13, 0); g.lineTo(-13, 0); g.fill(); g.rotate(Math.PI / 4); }
+  g.beginPath(); g.arc(0, 0, 34, 0, 7); g.fill(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const stars = Array.from({length:6}, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map:starMap, blending:THREE.AdditiveBlending, depthTest:false, depthWrite:false, transparent:true})); s.visible = false; FX.add(s); return s; });
+const FADE = [1, .85, .5, .24, .1];   // brightness on each frame after the flash fires
+function flashes(S, f) { const L = S.shot.acting?.flash; stars.forEach(s => s.visible = false); if (!L) return false;
+  let i = 0, glow = 0; for (const [at, x, y, size, light = 0] of L) { const u = Math.floor(f - at + 1e-6); if (u < 0 || u >= FADE.length || i >= stars.length) continue;
+    const s = stars[i++], k = FADE[u]; s.visible = true; s.position.set(x * 9 / 16, 1 - y, 0); s.scale.setScalar(size * .3 * (.8 + .2 * k + .06 * u)); s.material.opacity = Math.min(1, k * 1.2); s.material.color.setScalar(1 + 3 * k); s.material.rotation = at * .37 % .3; glow = Math.max(glow, light * k); }
+  if (S.flashLight) { S.flashLight.position.setFromMatrixPosition(camera.matrix); S.flashLight.position.x += 1.2; S.flashLight.position.z += 1; S.flashLight.intensity = glow * 150; }
+  return i > 0; }
+
 /* ---------- drawing ---------- */
-let composer, passR, passAO, useAO = true, dpr = Math.min(devicePixelRatio || 1, 2), size = [0, 0];
+let composer, passR, passAO, passF, useAO = true, dpr = Math.min(devicePixelRatio || 1, 2), size = [0, 0];
 function resize(w = stage.clientWidth, h = stage.clientHeight, r = dpr) {
   size = [w, h]; renderer.setPixelRatio(r); renderer.setSize(w, h, false);
   composer?.dispose();
@@ -197,9 +212,10 @@ function resize(w = stage.clientWidth, h = stage.clientHeight, r = dpr) {
   passR = new RenderPass(new THREE.Scene(), camera); composer.addPass(passR);
   passAO = new GTAOPass(passR.scene, camera, w * r, h * r);
   passAO.updateGtaoMaterial({radius:.45, distanceExponent:1.6, thickness:1.2, scale:1.15, samples:16});
-  passAO.blendIntensity = .85; passAO.enabled = useAO; composer.addPass(passAO); composer.addPass(new OutputPass());
+  passAO.blendIntensity = .85; passAO.enabled = useAO; composer.addPass(passAO);
+  passF = new RenderPass(FX, fxCam); passF.clear = false; passF.enabled = false; composer.addPass(passF); composer.addPass(new OutputPass());
 }
-function draw(S, f, t = f) { pose(S, f, t); passR.scene = passAO.scene = S.scene; composer.render(); }
+function draw(S, f, t = f) { pose(S, f, t); passF.enabled = flashes(S, f); passR.scene = passAO.scene = S.scene; composer.render(); }
 
 let cur = 0, frame = 0, playing = false, loopShot = false, S = null, last = 0, dirty = true, manual = false, drag = null, capKey = '';
 const sound = $('sound');

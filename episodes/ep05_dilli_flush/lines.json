@@ -1,0 +1,195 @@
+[
+ {
+  "id": "n01",
+  "clip": "01",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.19,
+  "shot": "S1",
+  "at": 6,
+  "say": [
+   [
+    "Agar *poori Dilli*",
+    "ek saath",
+    "*flush* kar de,"
+   ],
+   [
+    "toh kya hoga?"
+   ]
+  ]
+ },
+ {
+  "id": "g02",
+  "clip": "02",
+  "who": "guttu",
+  "height": 0.19,
+  "shot": "S2",
+  "at": 8,
+  "say": [
+   [
+    "Paani *neeche*",
+    "jaayega."
+   ],
+   [
+    "Main..."
+   ],
+   [
+    "*expert* hoon."
+   ]
+  ]
+ },
+ {
+  "id": "n03",
+  "clip": "03",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.19,
+  "shot": "S3",
+  "at": 4,
+  "say": [
+   [
+    "Theek hai, *expert.*"
+   ],
+   [
+    "Do crore log,"
+   ],
+   [
+    "do crore *flush.*"
+   ],
+   [
+    "*Teen...*"
+   ],
+   [
+    "*do...*"
+   ],
+   [
+    "*EK!*"
+   ]
+  ]
+ },
+ {
+  "id": "n04",
+  "clip": "04",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.165,
+  "shot": "S4",
+  "at": 4,
+  "say": [
+   [
+    "Ek flush mein",
+    "*chhe litre* paani."
+   ],
+   [
+    "Toh do crore flush",
+    "matlab..."
+   ],
+   [
+    "*baarah crore* litre!"
+   ]
+  ]
+ },
+ {
+  "id": "n05",
+  "clip": "05",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.19,
+  "shot": "S5",
+  "at": 4,
+  "say": [
+   [
+    "Itne paani se",
+    "*pachaas* Olympic",
+    "swimming pool",
+    "bhar jaayein!"
+   ]
+  ]
+ },
+ {
+  "id": "n06",
+  "clip": "06",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.19,
+  "shot": "S6",
+  "at": 4,
+  "say": [
+   [
+    "Badi pipe toh",
+    "*jhel legi.*"
+   ],
+   [
+    "Par gali ki",
+    "*patli pipe?*"
+   ],
+   [
+    "Jaise poora",
+    "*Rajiv Chowk*",
+    "ek hi gate se",
+    "nikal raha ho!"
+   ]
+  ]
+ },
+ {
+  "id": "u07",
+  "clip": "07",
+  "who": "uncle",
+  "height": 0.68,
+  "shot": "S7",
+  "at": 46,
+  "say": [
+   [
+    "Guttu..."
+   ],
+   [
+    "neeche se",
+    "*awaaz* aa",
+    "rahi hai."
+   ]
+  ]
+ },
+ {
+  "id": "g08",
+  "clip": "08",
+  "who": "guttu",
+  "height": 0.68,
+  "shot": "S7",
+  "at": 112,
+  "say": [
+   [
+    "*Gas* hogi."
+   ]
+  ]
+ },
+ {
+  "id": "u09",
+  "clip": "09",
+  "who": "uncle",
+  "height": 0.66,
+  "shot": "S8",
+  "at": 10,
+  "say": [
+   [
+    "YE GAS",
+    "*NAHI HAIII!*"
+   ]
+  ]
+ },
+ {
+  "id": "g10",
+  "clip": "10",
+  "who": "guttu",
+  "height": 0.19,
+  "shot": "S9",
+  "at": 44,
+  "say": [
+   [
+    "*Pressure*"
+   ],
+   [
+    "bahut tha."
+   ]
+  ]
+ }
+]

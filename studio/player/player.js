@@ -78,6 +78,7 @@ async function build(s) {
   const [gltf, meta] = await Promise.all([loader.loadAsync(`m/${s.id}.glb`), fetch(`m/${s.id}.json`).then(r => r.json())]);
   const scene = new THREE.Scene(), root = gltf.scene;
   scene.background = s.studio ? C(.56,.64,.75) : C(.262,.465,.75);
+  if (s.sky) scene.background = C(...s.sky);   // "sky": [r, g, b] in a shot, such as [.004, .006, .02] for space
   scene.environment = s.studio ? ENV.studio : ENV.sky; scene.environmentIntensity = .95;
   addLights(scene, s.shadow); scene.add(root);
   const by = {}; root.traverse(o => { if (o.userData.name) by[o.userData.name] = o; });

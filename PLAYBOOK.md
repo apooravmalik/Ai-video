@@ -290,6 +290,8 @@ While a character talks, keep that part of `timing` at normal speed, or the mout
 - Two pieces of music: `"music": {"tracks": [{"sound": "a", "from": ["S1", 0], "to": ["S5", 0], "gain": 0.9}, ...]}`. Each starts at its first beat and stops dead. `"hard_stop": ["S7", 40]` cuts every sound there.
 - Camera flashes: `"flash": [[frame, x, y, size, light]]` in `acting`, x and y from 0 to 1 across the picture. Keep bright ones (light above 0) to 3 a second at most.
 - Words that grow: give each later sound word `"pop": false`.
+- Black space or another background: `"sky": [0.004, 0.006, 0.02]` in a shot.
+- Captions can time themselves: write `lines.json` (phrases grouped by pause) and run `python studio/lines.py episodes/<name>` after recording.
 - `sounds`, `sound_words` and `music` hold only what the maker asked for.
 
 ---

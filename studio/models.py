@@ -1007,7 +1007,7 @@ def set_skyline():
 def fuse(name, parts, par):
     """Join parts into one mesh (one object = cheap on the web) and hang it from `par`. Build in world coordinates."""
     for o in parts:
-        if len(o.data.polygons) == 6 and not o.modifiers:  # plain boxes: flat faces, or they shade like pillows
+        if o.type == "MESH" and len(o.data.polygons) == 6 and not o.modifiers:  # plain boxes: flat faces, or they shade like pillows
             for p in o.data.polygons:
                 p.use_smooth = False
         for b in o.modifiers:
@@ -2710,3 +2710,408 @@ def cash_pile():
             rupee((0, -0.132, 0), 0.12, paper, g, ex=0.002)
             k -= 1
     return root
+
+
+# ---------- picture materials ----------
+def picmat(name, img, rough=0.6, coat=0):
+    """A material showing a small PIL picture. Use pic_uv() on the mesh to place it."""
+    import tempfile
+
+    m = mat(name, (1, 1, 1), rough, coat=coat)
+    f = str(Path(tempfile.gettempdir()) / f"pic_{name.replace(' ', '_')}.png")
+    img.save(f)
+    N, L = m.node_tree.nodes, m.node_tree.links
+    t = N.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(f, check_existing=False)
+    t.image.pack()
+    L.new(t.outputs[0], N["Principled BSDF"].inputs["Base Color"])
+    return m
+
+
+def box_uv(o, size=1.0):
+    """Tile a picture over any mesh, projected from the nearest side (object coordinates)."""
+    me = o.data
+    uv = me.uv_layers.active or me.uv_layers.new(name="UVMap")
+    for p in me.polygons:
+        n = p.normal
+        a = max(range(3), key=lambda i: abs(n[i]))
+        i, j = ((1, 2), (0, 2), (0, 1))[a]
+        for l in p.loop_indices:
+            c = me.vertices[me.loops[l].vertex_index].co
+            uv.data[l].uv = (c[i] / size, c[j] / size)
+    return o
+
+
+def panel(name, w, h, m, par=None, loc=(0, 0, 0), rot=(0, 0, 0)):
+    """A flat upright picture facing -y, with the whole picture on it once."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, 0, h / 2), (-w / 2, 0, h / 2)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(name="UVMap")
+    for l, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[l].uv = q
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    fin(o, name, m, par, False)
+    o.location, o.rotation_euler = loc, rot
+    return o
+
+
+def words_on(im, text, box_, colour, size=60, spacing=1.0):
+    """Centre one line of text in box_ (x0, y0, x1, y1), shrinking it to fit."""
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(FONT, size)
+    while f.getlength(text) > box_[2] - box_[0]:
+        size -= 2
+        f = ImageFont.truetype(FONT, size)
+    d.text(((box_[0] + box_[2]) / 2, (box_[1] + box_[3]) / 2), text, font=f, fill=colour, anchor="mm")
+
+
+def tile_picture(c, line, n=128, w=4):
+    im = Image.new("RGB", (n, n), c)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, n - 1, w), fill=line)
+    d.rectangle((0, 0, w, n - 1), fill=line)
+    return im
+
+
+def form_picture():
+    """The driver's permit form. Invented: no real department or emblem."""
+    im = Image.new("RGB", (720, 1020), (250, 243, 222))
+    d = ImageDraw.Draw(im)
+    d.rectangle((28, 28, 691, 991), outline=(60, 80, 150), width=6)
+    words_on(im, "PERMIT FORM", (60, 60, 660, 190), (190, 30, 40), 120)
+    d.line((70, 205, 650, 205), fill=(60, 80, 150), width=5)
+    for i in range(8):
+        y = 270 + i * 72
+        d.rectangle((75, y - 16, 75 + (150, 200, 120, 180)[i % 4], y), fill=(60, 80, 150))
+        d.line((300, y, 640 if i > 2 else 440, y), fill=(120, 130, 160), width=4)
+    d.rectangle((490, 250, 645, 435), outline=(60, 80, 150), width=5)
+    d.ellipse((540, 280, 595, 335), fill=(150, 160, 190))
+    d.pieslice((515, 340, 620, 480), 180, 360, fill=(150, 160, 190))
+    d.ellipse((455, 830, 625, 965), outline=(190, 30, 40), width=9)
+    words_on(im, "PENDING", (470, 860, 610, 935), (190, 30, 40), 60)
+    return im
+
+
+# ---------- Gupta uncle ----------
+def gupta_uncle():
+    """Ground-floor uncle, always sitting. Hips rest at z = 0.80 (a toilet lid or chair), feet at z = 0, faces -y. About 2.75 tall seated.
+
+    Arms hang along their own -z: pose them with lib.reach(). Faces: lib.uncle_expression().
+    "close": {"uncle": 2.1} is a full blink when worried, 1.2 when reading, 2.9 when screaming.
+    """
+    sk, sk2 = mat("Unc skin", (0.60, 0.33, 0.18), 0.5), mat("Unc skin shade", (0.47, 0.235, 0.125), 0.55)
+    vest, seam = mat("Unc vest", (0.94, 0.94, 0.92), 0.85), mat("Unc vest seam", (0.78, 0.79, 0.80), 0.85)
+    grey, wh = mat("Unc hair", (0.78, 0.78, 0.80), 0.7), mat("Unc eye", (0.96, 0.96, 0.94), 0.15)
+    bk, gold = mat("Unc black", (0.015, 0.012, 0.012), 0.25), mat("Unc frame", (0.05, 0.03, 0.025), 0.25, coat=0.6)
+    mo, tn, tt = mat("Unc mouth", (0.25, 0.01, 0.02), 0.5), mat("Unc tongue", (0.9, 0.25, 0.25), 0.4), mat("Unc teeth", (0.95, 0.93, 0.86), 0.4)
+    sole, strap = mat("Unc slipper", (0.85, 0.12, 0.10), 0.5), mat("Unc strap", (0.95, 0.85, 0.3), 0.4)
+    # checked lungi
+    im = Image.new("RGB", (128, 128), (43, 78, 168))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 127, 26), fill=(30, 52, 120)); d.rectangle((0, 0, 26, 127), fill=(30, 52, 120)); d.rectangle((0, 0, 26, 26), fill=(18, 32, 80))
+    for q in (62, 92):
+        d.rectangle((0, q, 127, q + 5), fill=(236, 236, 240)); d.rectangle((q, 0, q + 5, 127), fill=(236, 236, 240))
+    lungi = picmat("Unc lungi", im, 0.85)
+
+    root = empty("UNCLE_root", (0, 0, 0))
+    # lungi: one soft shape over hips, lap and knees, hanging to the shins
+    ps = [
+        ball("a", (0, 0.02, 0.98), (0.50, 0.42, 0.26), lungi),
+        ball("b", (-0.22, -0.36, 0.95), (0.29, 0.52, 0.21), lungi),
+        ball("c", (0.22, -0.36, 0.95), (0.29, 0.52, 0.21), lungi),
+        ball("d", (0, -0.34, 0.93), (0.32, 0.46, 0.17), lungi),
+    ]
+    for x in (-0.24, 0, 0.24):
+        ps.append(cyl("e", (x, -0.70, 0.66), 0.27, 0.56, lungi, bev=0, r2=0.21))
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in ps:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = ps[0]
+    bpy.ops.object.join()
+    o = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.data.remesh_voxel_size = 0.04
+    bpy.ops.object.voxel_remesh()
+    s = o.modifiers.new("sm", "SMOOTH")
+    s.iterations, s.factor = 9, 0.6
+    bpy.ops.object.modifier_apply(modifier="sm")
+    fin(o, "Lungi", lungi, root)
+    box_uv(o, 0.30)
+    # legs below the lungi
+    for q in (-1, 1):
+        cyl("Shin", (q * 0.23, -0.70, 0.27), 0.085, 0.40, sk, root, bev=0, r2=0.10)
+        ball("Foot", (q * 0.23, -0.80, 0.085), (0.105, 0.21, 0.07), sk, root)
+        c = cyl("Slipper", (q * 0.23, -0.80, 0.025), 0.13, 0.05, sole, root, bev=0.015)
+        c.scale = (1, 1.75, 1)
+        tor("Slipper strap", (q * 0.23, -0.86, 0.09), 0.115, 0.026, strap, root, (R(90), 0, 0), (1, 0.75, 1.5))
+
+    # body: belly in a white vest
+    p = empty("UNCLE_body_pivot", (0, 0, 0.98), root)
+    rings = [(-0.02, 0.36, 0.32, 0), (0.04, 0.44, 0.40, -0.03), (0.18, 0.50, 0.48, -0.07), (0.34, 0.49, 0.45, -0.06), (0.50, 0.44, 0.36, -0.03), (0.64, 0.41, 0.30, 0), (0.70, 0.36, 0.285, 0.0), (0.735, 0.25, 0.22, 0.0)]
+    turned("Vest", rings, vest, p, 48)
+    turned("Chest", [(0.62, 0.36, 0.25, 0), (0.70, 0.385, 0.27, 0.0), (0.80, 0.36, 0.24, 0.01), (0.88, 0.24, 0.18, 0.01), (0.93, 0.13, 0.13, 0.0), (1.0, 0.12, 0.12, 0)], sk, p, 48)
+    for q in (-1, 1):  # vest straps, front to back
+        taper("Vest strap", [(q * 0.22, -0.255, 0.62), (q * 0.23, -0.235, 0.72), (q * 0.235, -0.165, 0.81), (q * 0.235, -0.02, 0.855), (q * 0.235, 0.14, 0.81), (q * 0.22, 0.20, 0.68)], [0.085] * 6, vest, p)
+
+    # arms
+    for q in (-1, 1):
+        side = "L" if q < 0 else "R"
+        a = empty(f"UNCLE_arm_{side}_pivot", (q * 0.40, 0, 0.76), p, (0, R(-q * 18), 0))
+        ball("Shoulder", (0, 0, 0), (0.125, 0.125, 0.125), sk, a)
+        cyl("Upper arm", (0, 0, -0.20), 0.088, 0.40, sk, a, bev=0, r2=0.115)
+        e = empty(f"UNCLE_elbow_{side}_pivot", (0, 0, -0.40), a)
+        ball("Elbow", (0, 0, 0), 0.09, sk, e)
+        cyl("Forearm", (0, 0, -0.18), 0.068, 0.36, sk, e, bev=0, r2=0.088)
+        ball("Palm", (0, 0, -0.42), (0.085, 0.10, 0.10), sk, e)
+        for x, ln in ((0.062, 0.11), (0, 0.125), (-0.062, 0.105)):
+            taper("Finger", [(0, x, -0.46), (0, x * 1.1, -0.46 - ln * 0.6), (0, x * 1.1, -0.46 - ln), (0, x * 1.05, -0.475 - ln)], [0.036, 0.036, 0.032, 0.013], sk, e)
+        taper("Thumb", [(0, -0.06, -0.38), (0, -0.13, -0.42), (0, -0.145, -0.49), (0, -0.143, -0.505)], [0.037, 0.037, 0.031, 0.013], sk, e)
+
+    # head: bald, fluffy sides, big white moustache, glasses low on the nose
+    h = empty("UNCLE_head_pivot", (0, -0.03, 0.98), p)
+    ball("Head", (0, 0, 0.40), (0.41, 0.385, 0.43), sk, h, seg=64)
+    ball("Jaw", (0, -0.05, 0.20), (0.385, 0.335, 0.24), sk, h, seg=64)
+    ball("Shine", (-0.12, -0.13, 0.785), (0.09, 0.06, 0.02), mat("Unc shine", (0.80, 0.52, 0.34), 0.25, coat=1), h, (R(25), R(-18), 0))
+    for q in (-1, 1):
+        k = 0 if q < 0 else 1
+        for x, y, z, r in ((0.40, 0.06, 0.46, 0.12), (0.41, 0.14, 0.34, 0.13), (0.37, 0.24, 0.44, 0.13), (0.30, 0.31, 0.34, 0.14), (0.42, 0.04, 0.57, 0.075), (0.14, 0.37, 0.32, 0.13)):
+            ball("Hair tuft", (q * x, y, z), r, grey, h, seg=24)
+        ball("Ear", (q * 0.425, -0.02, 0.33), (0.065, 0.085, 0.115), sk, h, (0, R(q * 12), 0))
+        ball("Ear inner", (q * 0.455, -0.05, 0.33), (0.036, 0.05, 0.072), sk2, h, (0, R(q * 12), 0))
+        c, r = Vector((q * 0.15, -0.30, 0.45)), 0.135
+        ball("Eye", c, r, wh, h)
+        ball(f"Uncle_pupil{k}", c + Vector((0, -r * 0.965, 0)), (0.042, 0.042, 0.008), bk, h, (R(90), 0, 0))
+        lid = empty(f"UNCLE_lid{k}_pivot", c, h, (-0.6, 0, 0))
+        hemi(f"Eyelid{k}", (0, 0, 0), r * 1.1, sk2, lid, (0, 0, 0), 0.02)
+        b = empty(f"UNCLE_brow{k}_pivot", (q * 0.165, -0.375, 0.655), h, (0, R(q * 12), 0))
+        taper("Brow", [(-q * 0.10, -0.015, -0.006), (-q * 0.03, -0.03, 0.016), (q * 0.05, -0.005, 0.014), (q * 0.125, 0.05, -0.018)], [0.034, 0.050, 0.046, 0.014], grey, b)
+        ball("Cheek", (q * 0.235, -0.235, 0.24), (0.13, 0.11, 0.105), sk, h)
+        tor("Glasses", (q * 0.145, -0.475, 0.335), 0.115, 0.017, gold, h, (R(80), 0, 0), (1.08, 0.86, 1))
+        tube("Glasses arm", [(q * 0.27, -0.46, 0.35), (q * 0.38, -0.30, 0.37), (q * 0.43, -0.03, 0.40)], 0.012, gold, h)
+        taper("Moustache", [(0, -0.445, 0.185), (q * 0.08, -0.47, 0.195), (q * 0.18, -0.43, 0.155), (q * 0.27, -0.36, 0.13), (q * 0.33, -0.30, 0.19)], [0.055, 0.075, 0.066, 0.040, 0.010], grey, h)
+    tube("Glasses bridge", [(-0.035, -0.50, 0.35), (0, -0.515, 0.365), (0.035, -0.50, 0.35)], 0.014, gold, h)
+    ball("Nose", (0, -0.445, 0.30), (0.095, 0.10, 0.085), sk, h)
+    j = empty("UNCLE_mouth_pivot", (0, -0.17, 0.15), h)
+    ball("Mouth", (0, -0.175, -0.075), (0.13, 0.08, 0.10), mo, j)
+    ball("Tongue", (0, -0.225, -0.125), (0.075, 0.035, 0.035), tn, j)
+    ball("Teeth", (0, -0.222, -0.012), (0.09, 0.03, 0.022), tt, j)
+    tor("Lip", (0, -0.205, -0.075), 0.117, 0.015, sk2, j, (R(84), 0, 0), (1.05, 0.88, 1))
+    j.scale = (0.8, 1, 0.3)
+    return root
+
+
+def toilet():
+    """A plain western toilet. Closed lid top z = 0.80, centre at the origin, tank behind. TOILET_lid_pivot x = -95 degrees is open."""
+    c, c2 = mat("Ceramic", (0.93, 0.95, 0.97), 0.12, coat=1), mat("Ceramic seat", (0.80, 0.90, 0.98), 0.2, coat=0.8)
+    ch, w = mat("Chrome", (0.80, 0.82, 0.85), 0.15, 1), mat("Water blue", (0.03, 0.42, 0.92), 0.12, coat=0.8)
+    r = empty("TOILET_root", (0, 0, 0))
+    turned("Bowl", [(0, 0.27, 0.36, 0.10), (0.05, 0.29, 0.38, 0.10), (0.22, 0.22, 0.31, 0.10), (0.42, 0.36, 0.44, 0.0), (0.60, 0.45, 0.54, -0.03), (0.68, 0.46, 0.56, -0.03)], c, r, 48)
+    seat = empty("TOILET_seat_pivot", (0, 0.45, 0.71), r)
+    tor("Seat", (0, -0.48, 0), 0.38, 0.065, c2, seat, sc=(1.02, 1.28, 0.7))
+    ball("Bowl water", (0, -0.03, 0.655), (0.36, 0.46, 0.035), w, r)
+    lid = empty("TOILET_lid_pivot", (0, 0.45, 0.755), r)
+    turned("Toilet lid", [(-0.02, 0.44, 0.55, -0.48), (0.0, 0.455, 0.565, -0.48), (0.03, 0.445, 0.555, -0.48), (0.045, 0.40, 0.50, -0.48)], c2, lid, 48)
+    box("Tank", (0, 0.72, 1.12), (0.98, 0.36, 0.78), c, r, bev=0.08)
+    box("Tank lid", (0, 0.71, 1.54), (1.06, 0.44, 0.09), c, r, bev=0.035)
+    b = empty("TOILET_button_pivot", (0, 0.70, 1.585), r)
+    cyl("Flush button", (0, 0, 0.015), 0.10, 0.05, ch, b, bev=0.012)
+    return r
+
+
+def bathroom():
+    """Gupta uncle's tiny bathroom. Back wall y = 1.6, toilet at the origin, window ledge at (0.95, 1.35, 3.35), 1.5 wide and 1.6 high."""
+    wall, floor = picmat("Bath tile", tile_picture((74, 190, 190), (214, 243, 238)), 0.25, 0.4), picmat("Bath floor", tile_picture((240, 226, 196), (196, 170, 130)), 0.4)
+    white, sky = mat("Bath white", (0.95, 0.95, 0.92), 0.5), mat("Bath sky", (0.55, 0.80, 1), 1, emit=0.9)
+    paint = mat("Bath paint", (0.99, 0.80, 0.50), 0.9)
+    r = empty("BATHROOM_root", (0, 0, 0))
+    X, Z, W, H = 0.95, 3.35, 1.5, 1.6
+    # wall in four pieces round the window
+    for n, (x0, x1, z0, z1), m in (
+        ("Wall low", (-4, 4, 0, 3.0), wall), ("Wall l", (-4, X - W / 2, 3.0, Z + H), paint), ("Wall r", (X + W / 2, 4, 3.0, Z + H), paint),
+        ("Wall under", (X - W / 2, X + W / 2, 3.0, Z), paint), ("Wall top", (-4, 4, Z + H, 7.5), paint),
+    ):  # fmt: skip
+        o = box(n, ((x0 + x1) / 2, 1.75, (z0 + z1) / 2), (x1 - x0, 0.3, z1 - z0), m, r, bev=0)
+        for p in o.data.polygons:
+            p.use_smooth = False
+        box_uv(o, 0.42)
+    box("Tile edge", (0, 1.57, 3.0), (8, 0.10, 0.10), white, r, bev=0.02)
+    o = box("Bath floor", (0, -2, -0.05), (8, 7.4, 0.1), floor, r, bev=0)
+    for p in o.data.polygons:
+        p.use_smooth = False
+    box_uv(o, 0.8)
+    for x in (X - W / 2, X + W / 2):
+        box("Window side", (x, 1.60, Z + H / 2), (0.12, 0.22, H + 0.12), white, r, bev=0.02)
+    box("Window head", (X, 1.60, Z + H), (W + 0.12, 0.22, 0.12), white, r, bev=0.02)
+    box("Window ledge", (X, 1.35, Z - 0.05), (W + 0.3, 0.75, 0.10), white, r, bev=0.025)
+    box("Window sky", (X, 2.6, Z + H / 2), (W + 2, 0.05, H + 2), sky, r, bev=0)
+    # tap, bucket and mug
+    ch = mat("Chrome", (0.80, 0.82, 0.85), 0.15, 1)
+    tube("Tap", [(-1.45, 1.6, 1.25), (-1.45, 1.35, 1.27), (-1.45, 1.25, 1.22), (-1.45, 1.24, 1.08)], 0.055, ch, r)
+    cyl("Tap knob", (-1.45, 1.42, 1.38), 0.09, 0.06, ch, r)
+    red, blue = mat("Bucket red", (0.88, 0.10, 0.10), 0.35, coat=0.4), mat("Mug blue", (0.10, 0.30, 0.90), 0.35, coat=0.4)
+    cyl("Bucket", (-1.45, 0.85, 0.36), 0.30, 0.72, red, r, r2=0.40)
+    tor("Bucket rim", (-1.45, 0.85, 0.72), 0.40, 0.03, red, r)
+    cyl("Bucket water", (-1.45, 0.85, 0.69), 0.37, 0.03, mat("Water blue", (0.03, 0.42, 0.92), 0.12, coat=0.8), r, bev=0)
+    cyl("Mug", (-1.32, 0.70, 0.80), 0.11, 0.20, blue, r, (R(12), R(14), 0), r2=0.13)
+    return r
+
+
+def gali():
+    """A narrow Delhi lane seen from the front. Uncle's one-room house in the middle (x -1.5 to 1.5, y 0 to 3, roof z = 2.9). Five manholes: GALI_lid0_pivot to GALI_lid4_pivot. GALI_roof_pivot lifts off."""
+    r = empty("GALI_root", (0, 0, 0))
+    cols = [(0.98, 0.45, 0.42), (0.25, 0.72, 0.72), (1, 0.72, 0.2), (0.62, 0.5, 0.9), (0.4, 0.75, 0.45), (0.98, 0.6, 0.7)]
+    ms = [mat(f"Gali{i}", c, 0.85) for i, c in enumerate(cols)]
+    cap, win, door = mat("Cap", (0.95, 0.93, 0.88), 0.8), mat("Window", (0.08, 0.2, 0.35), 0.15), mat("Gali door", (0.40, 0.20, 0.08), 0.6)
+    road, iron = mat("Gali road", (0.36, 0.33, 0.31), 0.95), mat("Manhole iron", (0.16, 0.17, 0.20), 0.45, 0.6)
+    box("Road", (0, -4, -0.05), (60, 60, 0.1), road, r, bev=0)
+
+    def house(x, y, w, h, m, d=3.0):
+        box("H", (x, y + d / 2, h / 2), (w, d, h), m, r, bev=0.04)
+        box("Hc", (x, y + d / 2, h + 0.06), (w + 0.15, d + 0.15, 0.14), cap, r, bev=0.02)
+        for a in (-0.25, 0.25):
+            z = 1.5
+            while z < h - 0.4:
+                box("win", (x + a * w, y - 0.02, z), (0.5, 0.06, 0.6), win, r, bev=0)
+                box("sill", (x + a * w, y - 0.08, z - 0.36), (0.64, 0.16, 0.07), cap, r, bev=0)
+                z += 1.3
+        box("door", (x, y - 0.02, 0.5), (0.55, 0.06, 1.0), door, r, bev=0)
+
+    random.seed(12)
+    for q in (-1, 1):
+        x = q * 2.75
+        for i, (w, h) in enumerate(((2.3, 4.4), (2.2, 5.6), (2.4, 4.9))):
+            house(x + q * 2.45 * i, 0.4 + i * 0.6, w, h, ms[(i + (3 if q > 0 else 0)) % 6])
+    for i in range(9):
+        house(-9 + i * 2.3, 6.5, 2.15, 5.4 + random.random() * 2.2, ms[(i * 5 + 1) % 6])
+    # uncle's house: open box, so he can come out of the top
+    m = mat("Uncle wall", (1, 0.86, 0.55), 0.85)
+    for n, l, s in (("f", (0, 0.1, 1.45), (3.0, 0.2, 2.9)), ("b", (0, 2.9, 1.45), (3.0, 0.2, 2.9)), ("l", (-1.4, 1.5, 1.45), (0.2, 3.0, 2.9)), ("r", (1.4, 1.5, 1.45), (0.2, 3.0, 2.9))):
+        box("U" + n, l, s, m, r, bev=0.02)
+    box("U door", (-0.72, -0.02, 0.85), (0.8, 0.08, 1.7), mat("Uncle door", (0.05, 0.42, 0.42), 0.6), r, bev=0.02)
+    box("U window", (0.70, -0.02, 1.35), (0.8, 0.08, 0.7), win, r, bev=0.02)
+    box("U sill", (0.70, -0.09, 0.95), (1.0, 0.2, 0.08), cap, r, bev=0.02)
+    box("Name plate", (0, -0.05, 2.35), (2.1, 0.10, 0.52), mat("Plate", (0.98, 0.97, 0.92), 0.5), r, bev=0.03)
+    txt("Name", "GUPTA NIWAS", (0, -0.12, 2.34), 0.33, mat("Plate ink", (0.70, 0.05, 0.06), 0.5), r, ex=0.012, bev=0)
+    top = empty("GALI_roof_pivot", (0, 1.5, 2.95), r)
+    box("U roof", (0, 0, 0.05), (3.3, 3.3, 0.16), cap, top, bev=0.03)
+    for i, (x, y) in enumerate(((-1.05, -1.6), (1.15, -2.3), (-1.25, -3.6), (1.0, -4.6), (-0.4, -5.6))):
+        cyl("Hole", (x, y, 0.006), 0.40, 0.02, mat("Hole", (0.01, 0.01, 0.015), 1), r, bev=0)
+        tor("Hole ring", (x, y, 0.01), 0.45, 0.05, iron, r)
+        p = empty(f"GALI_lid{i}_pivot", (x, y, 0.05), r)
+        cyl("Manhole", (0, 0, 0), 0.42, 0.07, iron, p, bev=0.015)
+        for a in range(6):
+            box("Rib", (math.cos(a * math.pi / 3) * 0.22, math.sin(a * math.pi / 3) * 0.22, 0.04), (0.2, 0.05, 0.03), iron, p, (0, 0, a * math.pi / 3), 0)
+    return r
+
+
+# ---------- paper to the Moon ----------
+def edge_picture(seed=1):
+    """The side of a stack of paper: thin uneven lines."""
+    rnd = random.Random(seed)
+    im = Image.new("RGB", (64, 256), (247, 240, 222))
+    d = ImageDraw.Draw(im)
+    y = 0
+    while y < 256:
+        c = rnd.choice(((214, 202, 176), (228, 218, 194), (196, 184, 160)))
+        d.rectangle((0, y, 63, y + rnd.choice((1, 1, 2))), fill=c)
+        y += rnd.choice((6, 8, 10))
+    return im
+
+
+def paper_stack():
+    """A stack of folded paper, 1 x 1 x 1, base at z = 0. Scale STACK_root on z: the lines on its side stretch with it."""
+    r = empty("STACK_root", (0, 0, 0))
+    m = picmat("Paper edge", edge_picture(), 0.85)
+    o = box("Stack", (0, 0, 0.5), (1, 1, 1), m, r, bev=0)
+    for p in o.data.polygons:
+        p.use_smooth = False
+    box_uv(o, 1.0)
+    return r
+
+
+def moon():
+    """Toy Moon, radius 1, with craters."""
+    a, b = mat("Moon", (0.46, 0.455, 0.44), 0.95), mat("Moon crater", (0.27, 0.265, 0.26), 0.95)
+    r = empty("MOON_root", (0, 0, 0))
+    ball("Moon", (0, 0, 0), 1, a, r, seg=64)
+    random.seed(6)
+    for i in range(26):
+        d = Vector((random.gauss(0, 1), random.gauss(-0.5, 1), random.gauss(0, 1))).normalized()
+        s = random.uniform(0.07, 0.22)
+        q = d.to_track_quat("Z", "Y").to_euler()
+        ball("Crater", d * 0.985, (s, s, 0.022), b, r, q, 24)
+        tor("Crater rim", d * 0.995, s, 0.018, a, r, q)
+    return r
+
+
+def moon_ground():
+    """The Moon's surface: a wide gentle dome (top at z = 0) with craters and rocks. Stars are behind it."""
+    a, b = mat("Moon", (0.46, 0.455, 0.44), 0.95), mat("Moon crater", (0.27, 0.265, 0.26), 0.95)
+    r = empty("MOONGROUND_root", (0, 0, 0))
+    ball("Ground dome", (0, 4, -40), 40, a, r, seg=128)
+    z = lambda x, y: math.sqrt(max(0, 1600 - x * x - (y - 4) ** 2)) - 40
+    random.seed(21)
+    for x, y, s in ((-2.6, -1.4, 0.5), (2.7, 0.6, 0.7), (-3.0, 3.4, 0.9), (0.6, 5.5, 1.1), (3.9, 5.0, 0.8), (-1.0, -3.4, 0.6), (1.9, -2.7, 0.4), (-5, 7.5, 1.4), (4.5, 9, 1.3), (-0.8, 9.5, 0.9)):
+        ball("Crater", (x, y, z(x, y)), (s, s, 0.02), b, r, seg=32)
+        tor("Crater rim", (x, y, z(x, y)), s, 0.07, a, r, sc=(1, 1, 0.8))
+    for i in range(16):
+        x, y, s = random.uniform(-4.5, 4.5), random.uniform(-3, 9), random.uniform(0.05, 0.16)
+        if abs(x) > 1.6:
+            ball("Rock", (x, y, z(x, y) + s * 0.3), (s, s * 0.9, s * 0.7), b, r, seg=10)
+    return r
+
+
+def stars():
+    """A few hundred small stars on a far wall, y = 60."""
+    r = empty("STARS_root", (0, 0, 0))
+    m = mat("Star", (1, 0.98, 0.9), 1, emit=3)
+    random.seed(9)
+    v, f = [], []
+    for i in range(420):
+        x, z, s = random.uniform(-45, 45), random.uniform(-45, 65), random.choice((0.07, 0.07, 0.1, 0.16))
+        k = len(v)
+        v += [(x, 60, z + s), (x + s, 60, z), (x, 60, z - s), (x - s, 60, z)]
+        f.append((k + 3, k + 2, k + 1, k))
+    me = bpy.data.meshes.new("Stars")
+    me.from_pydata(v, [], f)
+    o = bpy.data.objects.new("Stars", me)
+    bpy.context.collection.objects.link(o)
+    fin(o, "Stars", m, r, False)
+    return r
+
+
+def sarkari_counter():
+    """A one-window government office. Faces -y, desk top z = 1.35, window x -0.95 to 0.95, z 1.4 to 3.1. COUNTER_shutter_pivot: z 0 is shut, 1.72 is open. COUNTER_bell_pivot squashes."""
+    g, g2 = mat("Office green", (0.32, 0.52, 0.40), 0.8), mat("Office cream", (0.93, 0.88, 0.72), 0.85)
+    wood, steel = mat("Office wood", (0.42, 0.22, 0.09), 0.55), mat("Office steel", (0.62, 0.65, 0.68), 0.35, 0.8)
+    dark, paper = mat("Office dark", (0.16, 0.13, 0.11), 0.95), mat("Office paper", (0.95, 0.91, 0.80), 0.9)
+    r = empty("OFFICE_root", (0, 0, 0))
+    box("Front low", (0, 0, 0.65), (3.3, 0.24, 1.3), g, r, bev=0.03)
+    box("Dado", (0, -0.13, 1.18), (3.3, 0.04, 0.10), g2, r, bev=0)
+    for x in (-1.32, 1.32):
+        box("Front side", (x, 0, 2.25), (0.66, 0.24, 1.9), g2, r, bev=0.03)
+    box("Front top", (0, 0, 3.55), (3.3, 0.24, 0.8), g2, r, bev=0.03)
+    for x in (-1.58, 1.58):
+        box("Side", (x, 1.0, 1.95), (0.14, 2.0, 3.9), g2, r, bev=0)
+    box("Back", (0, 2.0, 1.95), (3.3, 0.14, 3.9), dark, r, bev=0)
+    box("Roof", (0, 0.95, 3.99), (3.7, 2.5, 0.14), wood, r, bev=0.03)
+    box("Desk", (0, -0.12, 1.37), (2.3, 0.85, 0.10), wood, r, bev=0.03)
+    box("Sign", (0, -0.17, 3.58), (2.7, 0.10, 0.58), mat("Sign blue", (0.02, 0.12, 0.42), 0.5), r, bev=0.03)
+    txt("Sign text", "SARKARI DAFTAR", (0, -0.24, 3.57), 0.34, mat("Sign white", (1, 1, 1), 0.5), r, ex=0.012, bev=0)
+    # files stacked behind the window and beside it
+    random.seed(5)
+    for x0, y0, n, z0 in ((-1.05, 0.9, 13, 1.35), (1.1, 1.0, 11, 1.35), (1.35, -0.42, 7, 0.0), (-1.38, -0.42, 10, 0.0)):
+        for i in range(n):
+            c = random.choice(((0.75, 0.13, 0.10), (0.90, 0.62, 0.15), (0.16, 0.36, 0.60), (0.80, 0.70, 0.50)))
+            box("File", (x0 + random.uniform(-0.04, 0.04), y0, z0 + 0.06 + i * 0.12), (0.50, 0.38, 0.055), mat(f"File{c[0]}", c, 0.8), r, (0, 0, random.uniform(-0.18, 0.18)), 0)
+            box("Sheets", (x0, y0, z0 + 0.115 + i * 0.12), (0.46, 0.34, 0.06), paper, r, (0, 0, random.uniform(-0.12, 0.12)), 0)
+    s = empty("COUNTER_shutter_pivot", (0, 0.04, 1.42), r)
+    for i in range(12):
+        box("Slat", (0, 0, 0.075 + i * 0.145), (1.98, 0.05, 0.135), steel, s, bev=0.02)
+    box("Slat bar", (0, -0.02, 0.03), (1.98, 0.08, 0.08), wood, s, bev=0.02)
+    b = empty("COUNTER_bell_pivot", (0.72, -0.34, 1.42), r)
+    cyl("Bell base", (0, 0, 0.02), 0.13, 0.04, dark, b)
+    hemi("Bell", (0, 0, 0.04), (0.12, 0.12, 0.10), mat("Bell gold", (0.95, 0.68, 0.18), 0.2, 1), b, (0, 0, 0), 0.01)
+    cyl("Bell knob", (0, 0, 0.16), 0.022, 0.05, dark, b)
+    return r

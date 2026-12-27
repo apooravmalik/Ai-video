@@ -75,23 +75,19 @@ class Captions:
         return im
 
 
+# The maker's standard for every episode: one file that suits Instagram Reels and YouTube Shorts.
+EXPORT = """-vf scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709
+-color_range tv -color_primaries bt709 -color_trc bt709 -colorspace bt709
+-c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset slow -b:v 11M -maxrate 12M -bufsize 12M
+-g 60 -keyint_min 60 -sc_threshold 0 -flags +cgop
+-c:a aac -b:a 192k -ar 48000 -ac 2""".split()  # -g 60 is a keyframe every 2 seconds at 30 frames a second
+
+
 def finish(ep, name):
     cap, out = Captions(ep), ep.build / name
     tmp = out.with_name("part_" + name)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(ep.fps), "-i", "-"]
-    cmd += [
-        "-i",
-        str(ep.build / "mix.wav"),
-        "-map",
-        "0:v",
-        "-map",
-        "1:a",
-        "-vf",
-        "scale=out_color_matrix=bt709",
-        "-colorspace",
-        "bt709",
-    ]
-    cmd += ["-c:v", "libx264", "-crf", "18", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k"]
+    cmd += ["-i", str(ep.build / "mix.wav"), "-map", "0:v", "-map", "1:a", *EXPORT]
     p = subprocess.Popen(cmd + ["-shortest", "-movflags", "+faststart", str(tmp)], stdin=subprocess.PIPE)
     for i in range(ep.frames):
         im = Image.open(ep.build / f"frames/{i:04d}.jpg").convert("RGB")

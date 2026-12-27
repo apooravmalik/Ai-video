@@ -397,6 +397,18 @@ If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Cur
 
 If an export stops, run the same command again and it carries on.
 
+**Export standard, for every episode:** `finish` writes one MP4 that suits Instagram Reels and YouTube Shorts. The settings are `EXPORT` in studio/captions.py.
+
+| Part | Setting |
+|---|---|
+| Picture | 1080 x 1920 (9:16), 30 FPS, H.264 High Profile, yuv420p, Rec.709 SDR |
+| Bitrate | 10 to 12 Mbps |
+| Keyframes | every 2 seconds |
+| Sound | AAC stereo, 192 kbps, 48 kHz |
+| File | faststart on |
+
+Always export from the filmed 1080p frames, never from an older MP4, so animation and captions stay sharp and the sound stays in sync.
+
 ---
 
 ## 11. Using Claude Code

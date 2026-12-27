@@ -1,0 +1,763 @@
+{
+ "title": "Mercedes Bhains",
+ "fps": 30,
+ "reel_safe": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Gajar",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     46,
+     60
+    ]
+   ],
+   "acting": {
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "name": "2. Orange doodh",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     38,
+     42
+    ]
+   ],
+   "acting": {
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    }
+   }
+  },
+  {
+   "id": "S2B",
+   "name": "2B. Nagpur, expert",
+   "timing": [
+    [
+     0,
+     6
+    ],
+    [
+     160,
+     166
+    ]
+   ],
+   "acting": {
+    "blink": [
+     44,
+     150
+    ],
+    "close": {
+     "bhains": 1.2217294444444444
+    },
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. Carotene",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     42,
+     40
+    ],
+    [
+     72,
+     78
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      6,
+      18,
+      0.1
+     ]
+    ]
+   },
+   "studio": true
+  },
+  {
+   "id": "S4",
+   "name": "4. Gaaye",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     66,
+     84
+    ]
+   ],
+   "acting": {
+    "blink": [
+     50
+    ],
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    }
+   },
+   "studio": true
+  },
+  {
+   "id": "S5",
+   "name": "5. Bhains",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     33,
+     50
+    ],
+    [
+     82,
+     92
+    ],
+    [
+     100,
+     114
+    ]
+   ],
+   "acting": {
+    "blink": [
+     88
+    ],
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    }
+   },
+   "studio": true
+  },
+  {
+   "id": "S6",
+   "name": "6. Chaar tyre",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     66,
+     80
+    ],
+    [
+     88,
+     102
+    ]
+   ],
+   "acting": {
+    "blink": [
+     20,
+     60
+    ],
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    },
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S7",
+   "name": "7. Mercedes Bhainzzz",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     84
+    ]
+   ],
+   "acting": {
+    "blink": [
+     48
+    ],
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      17,
+      28,
+      0.1
+     ],
+     [
+      38,
+      84,
+      0.1
+     ]
+    ],
+    "mood": "smug",
+    "waving": 0.001,
+    "hits": [
+     [
+      34,
+      0.12
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S7B",
+   "name": "7B. Vroom vroom",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     66,
+     66
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "bhains": 1.2217,
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      8,
+      56,
+      0.09
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "name": "8. Paani mein",
+   "timing": [
+    [
+     0,
+     8
+    ],
+    [
+     68,
+     76
+    ],
+    [
+     124,
+     102
+    ]
+   ],
+   "acting": {
+    "blink": [
+     76,
+     110
+    ],
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    },
+    "mood": "smug",
+    "waving": 0.001,
+    "shake": [
+     [
+      41,
+      58,
+      0.14
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "name": "9. Last sip",
+   "timing": [
+    [
+     0,
+     4
+    ],
+    [
+     72,
+     78
+    ]
+   ],
+   "acting": {
+    "blink": [
+     40
+    ],
+    "close": {
+     "bhains": 1.2217294444444444,
+     "gaaye": 1.2217294444444444,
+     "driver": 2.9
+    },
+    "mood": "smug",
+    "waving": 0.001
+   }
+  }
+ ],
+ "lines": {
+  "n01": {
+   "file": "voice/01.wav",
+   "who": "narr",
+   "shot": "S1",
+   "at": 5,
+   "text": "अगर भैंस सिर्फ़ गाजर खाए, तो क्या दूध orange हो जाएगा?",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Agar *bhains*"
+    ],
+    [
+     0.62,
+     "sirf +gajar+"
+    ],
+    [
+     1.12,
+     "khaye,"
+    ],
+    [
+     1.58,
+     "toh kya doodh"
+    ],
+    [
+     2.02,
+     "*orange*"
+    ],
+    [
+     2.35,
+     "ho jaayega?"
+    ],
+    [
+     2.79,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "g02": {
+   "file": "voice/02.wav",
+   "who": "guttu",
+   "shot": "S2B",
+   "at": 8,
+   "text": "हाँ... नागपुर की भैंस है।",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Haan..."
+    ],
+    [
+     1.0,
+     "*Nagpur* ki"
+    ],
+    [
+     1.87,
+     "*bhains* hai."
+    ],
+    [
+     2.5,
+     null
+    ]
+   ]
+  },
+  "g09": {
+   "file": "voice/09.wav",
+   "who": "guttu",
+   "shot": "S2B",
+   "at": 84,
+   "text": "मैं एक एक्सपर्ट हूँ।",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Main ek"
+    ],
+    [
+     1.03,
+     "*expert* hoon."
+    ],
+    [
+     2.45,
+     null
+    ]
+   ]
+  },
+  "n03": {
+   "file": "voice/03.wav",
+   "who": "narr",
+   "shot": "S3",
+   "at": 3,
+   "text": "नहीं! गाजर का रंग कैरोटीन से आता है।",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*NAHI!*"
+    ],
+    [
+     0.62,
+     "Gajar ka rang"
+    ],
+    [
+     1.57,
+     "*carotene*"
+    ],
+    [
+     2.03,
+     "se aata hai."
+    ],
+    [
+     2.6,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n04": {
+   "file": "voice/04.wav",
+   "who": "narr",
+   "shot": "S4",
+   "at": 3,
+   "text": "गाय का दूध इसी से हल्का पीला होता है।",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*Gaaye* ka doodh"
+    ],
+    [
+     0.9,
+     "isi se"
+    ],
+    [
+     1.36,
+     "*halka peela*"
+    ],
+    [
+     1.9,
+     "hota hai."
+    ],
+    [
+     2.32,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n05": {
+   "file": "voice/05.wav",
+   "who": "narr",
+   "shot": "S5",
+   "at": 3,
+   "text": "पर भैंस कैरोटीन को विटामिन A बना देती है। रंग... ग़ायब!",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Par *bhains*"
+    ],
+    [
+     0.5,
+     "carotene ko"
+    ],
+    [
+     1.02,
+     "*vitamin A*"
+    ],
+    [
+     1.55,
+     "bana deti hai."
+    ],
+    [
+     2.54,
+     "Rang..."
+    ],
+    [
+     3.0,
+     "*GAYAB!*"
+    ],
+    [
+     3.6,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n06": {
+   "file": "voice/06.wav",
+   "who": "narr",
+   "shot": "S6",
+   "at": 3,
+   "text": "तो अगर भैंस चार टायर खा ले, तो बन जाएगी...",
+   "height": 0.66,
+   "captions": [
+    [
+     0.1,
+     "Toh agar bhains"
+    ],
+    [
+     1.13,
+     "*chaar tyre*"
+    ],
+    [
+     1.85,
+     "kha le,"
+    ],
+    [
+     2.2,
+     "toh ban"
+    ],
+    [
+     2.5,
+     "jaayegi..."
+    ],
+    [
+     3.05,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n07": {
+   "file": "voice/07.wav",
+   "who": "narr",
+   "shot": "S7",
+   "at": 5,
+   "text": "मर्सिडीज़ भेंज़ज़ज़ज़ज़ज़ज़!!!",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*MERCEDES*"
+    ],
+    [
+     1.1,
+     "*BHAINZ!*"
+    ],
+    [
+     1.5,
+     "*BHAINZZ!*"
+    ],
+    [
+     1.85,
+     "*BHAINZZZ!*"
+    ],
+    [
+     2.15,
+     "*BHAINZZZZ!*"
+    ],
+    [
+     2.85,
+     null
+    ]
+   ],
+   "size": 138,
+   "gain": 1.35
+  },
+  "b10": {
+   "file": "voice/10.wav",
+   "who": "bhains",
+   "shot": "S7B",
+   "at": 0,
+   "text": "व्रूम! व्रूऊऊऊम!!!",
+   "height": 0.66,
+   "size": 138,
+   "gain": 1.25,
+   "captions": [
+    [
+     0,
+     "*VROOM!*"
+    ],
+    [
+     0.34,
+     "*VROOM!*"
+    ],
+    [
+     0.68,
+     "*VROOOM!*"
+    ],
+    [
+     1.1,
+     "*VROOOOOM!*"
+    ],
+    [
+     2.0,
+     null
+    ]
+   ]
+  },
+  "d08": {
+   "file": "voice/08.wav",
+   "who": "driver",
+   "shot": "S8",
+   "at": 44,
+   "text": "गई भैंस पानी में!",
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Gayi *bhains*"
+    ],
+    [
+     1.28,
+     "*paani* mein!"
+    ],
+    [
+     2.6,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "sound": "rock",
+  "start": [
+   "S7",
+   5
+  ],
+  "end": [
+   "S8",
+   41
+  ],
+  "gain": 3.0
+ },
+ "sounds": [
+  {
+   "sound": "pop",
+   "at": [
+    "S5",
+    27
+   ],
+   "every": [
+    7,
+    0.2
+   ],
+   "gain": 0.34,
+   "pitch": 1.35
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S6",
+    19
+   ],
+   "gain": 0.95,
+   "pitch": 1
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S6",
+    38
+   ],
+   "gain": 0.95,
+   "pitch": 1.06
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S6",
+    57
+   ],
+   "gain": 0.95,
+   "pitch": 0.94
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S6",
+    76
+   ],
+   "gain": 0.95,
+   "pitch": 0.82
+  },
+  {
+   "sound": "splash",
+   "at": [
+    "S8",
+    41
+   ],
+   "gain": 2.4
+  },
+  {
+   "sound": "gutar_gu",
+   "at": [
+    "S9",
+    48
+   ],
+   "gain": 1.5
+  },
+  {
+   "sound": "rev",
+   "at": [
+    "n07",
+    2.0
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "skid",
+   "at": [
+    "S7B",
+    7
+   ],
+   "gain": 1.0
+  },
+  {
+   "sound": "rev_off",
+   "at": [
+    "S7B",
+    0
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "rev_off",
+   "at": [
+    "S8",
+    9
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "skid_short",
+   "at": [
+    "S8",
+    20
+   ],
+   "gain": 1.2
+  }
+ ]
+}

@@ -114,6 +114,8 @@ def mix(ep):
         y = sosfilt(butter(2, 80, "high", fs=SR, output="sos"), load(path))
         if l.get("speed", 1) != 1:
             y = faster(y, l["speed"])
+        if l.get("muffled"):  # head in the sand
+            y = sosfilt(butter(4, 650, "low", fs=SR, output="sos"), y)
         loud = y[np.abs(y) > 0.02]
         y = y / np.sqrt(np.mean(loud**2)) * 0.17 * l.get("gain", 1)
         for a, b, g in l.get("quieten", []):

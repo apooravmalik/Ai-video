@@ -156,6 +156,19 @@ MODELS = {
         (1.5, 0, 0),
         36,
     ),
+    "ostrich": ("characters", M.ostrich, "Ostrich with giant eyes. Neck, wings, hips, knees, beak and lids move; aim the eyes with OSTRICH_gaze0 and 1.", (-4, -12, 3.6), (0, 0.2, 2.45), 62),
+    "lion": ("characters", M.lion, "Sitting cartoon lion. Lids, brows, jaw and tail move; aim the eyes with LION_gaze0 and 1.", (-2, -9, 2.3), (0, 0, 1.45), 72),
+    "brain": ("characters", M.brain, "Tiny worried brain with arms and legs.", (-0.7, -4, 0.8), (0, 0, 0.45), 110),
+    **{
+        f"eyeball_{k}": ("props", lambda k=k: M.eyeball(k), f"Loose {k} eyeball, radius 1. Turn EYEBALL_pivot to roll it.", (-0.8, -8, 1.8), (0, 0, 1), 92)
+        for k in ("ostrich", "horse", "human")
+    },
+    "ostrich_skull": ("props", M.ostrich_skull, "See-through ostrich skull with two eye sockets and a small gap for a brain. Sizes are in models.py.", (-1.5, -13, 3.2), (0, 0, 1.95), 66),
+    "speed_camera": ("props", M.speed_camera, "Speed camera with a live number. Pop SPEEDCAM_flash_pivot to flash.", (-1.5, -9, 2.6), (0, 0, 1.9), 62),
+    "safari_hat": ("props", M.safari_hat, "Safari hat for Guttu: parent to Kadhai_pivot. HAT_brim_pivot flops the front brim.", (-0.8, -4, 1.4), (0, 0, 0.15), 70),
+    "binoculars": ("props", M.binoculars, "Binoculars. Narrow ends face the camera, so Guttu holds them backwards.", (-1, -3, 0.9), (0, 0, 0), 80),
+    "bush": ("props", M.bush, "One small dry bush, too small to hide a lion.", (-0.5, -5, 1.2), (0, 0, 0.55), 82),
+    "savanna": ("sets", M.savanna, "Dry grassland with acacias and hills. Sand patch in front, clear lane along +y to y = 34.", (0, -12, 3.0), (0, 0, 2.6), 36),
     "skyline": ("sets", M.set_skyline, "City seen from above. Lower its root to go higher.", (0, -12, 9), (0, 9, 2), 32),
 }
 
@@ -185,7 +198,7 @@ def build(name, spec=None):
                 (
                     -1.7
                     if name == "weight"
-                    else -6 if name in ("cloud", "tower", "counter", "phone", "earth_brake", "speedometer", "express_banner") else -0.3 if name == "pigeon" else 0
+                    else -6 if name in ("cloud", "tower", "counter", "phone", "earth_brake", "speedometer", "express_banner") else -0.25 if name in ("safari_hat", "binoculars") else -0.3 if name == "pigeon" else 0
                 ),
             ),
         )

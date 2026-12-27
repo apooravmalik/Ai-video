@@ -265,7 +265,78 @@ def music():
     return x / np.sqrt(np.mean(x**2)) * 0.1
 
 
+def swell(t, d, a=0.01, b=0.05):
+    return np.minimum(1, np.minimum(t / a, (d - t) / b))
+
+
+def wet_blink():
+    d = 0.24
+    t = tm(d)
+    y = np.zeros(len(t))
+    for at, p in ((0.0, 520), (0.12, 760)):  # lid shuts, lid peels open
+        u = np.maximum(0, t - at)
+        y += (t >= at) * (osc(p * (1 + 1.3 * u / 0.09)) * np.exp(-u * 42) * 0.7 + bp(noise(d), 900, 3800) * np.exp(-u * 55) * 0.5)
+    return y
+
+
+def hat_flop():
+    t = tm(0.3)
+    return lp(noise(0.3), 700) * np.exp(-t * 22) * 2.2 + osc(150 * np.exp(-t * 10) + 60) * np.exp(-t * 16) * 0.7
+
+
+def squish():
+    d = 0.38
+    t = tm(d)
+    w = np.sin(2 * np.pi * (9 + 16 * t / d) * t) ** 2
+    return (bp(noise(d), 350, 2400) * w * 1.1 + 0.5 * osc(240 + 380 * t / d + 60 * np.sin(2 * np.pi * 24 * t)) * w) * swell(t, d, 0.02, 0.12)
+
+
+def eep():
+    d = 0.24
+    t = tm(d)
+    f = 1250 + 950 * (t / d) ** 0.6 + 35 * np.sin(2 * np.pi * 28 * t)
+    return (osc(f) * 0.6 + osc(2 * f) * 0.16) * swell(t, d, 0.012, 0.06)
+
+
+def gulp():
+    d = 0.34
+    t = tm(d)
+    u = np.maximum(0, t - 0.13)
+    return osc(260 * np.exp(-t * 5) + 70) * np.exp(-t * 15) + (t >= 0.13) * osc(130 + 1500 * u) * np.exp(-u * 24) * 0.9
+
+
+def camera_click():
+    t = tm(0.2)
+    u = np.maximum(0, t - 0.075)
+    return bp(noise(0.2), 1800, 7000) * (np.exp(-t * 160) + 0.7 * (t >= 0.075) * np.exp(-u * 130)) + 0.2 * osc(np.full(len(t), 2400.0)) * np.exp(-t * 90)
+
+
+def sand_trickle():
+    d = 2.0
+    t = tm(d)
+    grain = np.abs(lp(rng.normal(0, 1, len(t)), 60))
+    return bp(noise(d), 2600, 9000) * (0.35 + 5 * grain) * swell(t, d, 0.1, 0.9) * 0.7
+
+
+def growl():
+    d = 1.5
+    t = tm(d)
+    f = 62 + 16 * np.sin(np.pi * t / d) + 3 * np.sin(2 * np.pi * 7 * t)
+    saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+    rough = 0.55 + 0.45 * np.sin(2 * np.pi * 24 * t + 2 * np.sin(2 * np.pi * 3 * t))
+    x = saw * 0.9 + lp(noise(d), 500) * 1.3
+    return (bp(x, 90, 420) + 0.6 * bp(x, 500, 1100)) * rough * swell(t, d, 0.18, 0.45) * 1.6
+
+
 SOUNDS = dict(
+    wet_blink=wet_blink,
+    hat_flop=hat_flop,
+    squish=squish,
+    eep=eep,
+    gulp=gulp,
+    camera_click=camera_click,
+    sand_trickle=sand_trickle,
+    growl=growl,
     whoosh_short=lambda: whoosh(0.25),
     whoosh=lambda: whoosh(0.4),
     whoosh_big=lambda: whoosh(0.9, 4500),
@@ -297,10 +368,15 @@ SOUNDS = dict(
     puff=puff,
 )
 if __name__ == "__main__":
+    import sys
+
     OUT.mkdir(exist_ok=True)
-    for i in range(6):
+    only = sys.argv[1:]  # names, or everything
+    for i in range(0 if only else 6):
         sf.write(OUT / f"flap_{i+1}.wav", flap() * 0.5, SR, subtype="PCM_16")
     for n, f in SOUNDS.items():
+        if only and n not in only:
+            continue
         y = f()
         pk = np.abs(y).max()
         sf.write(OUT / f"{n}.wav", y * 0.5 if pk <= 2 else y / pk, SR, subtype="PCM_16")

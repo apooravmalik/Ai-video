@@ -1,0 +1,750 @@
+{
+ "title": "Ostrich ki aankh, dimaag se badi!",
+ "fps": 30,
+ "safe_zone": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Hook",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     40
+    ],
+    [
+     88,
+     75
+    ]
+   ],
+   "acting": {
+    "blink": [
+     12,
+     14,
+     72
+    ],
+    "close": {
+     "ostrich": 2.7,
+     "lion": 2.7
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "name": "2. Expert",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     25
+    ],
+    [
+     56,
+     44
+    ],
+    [
+     96,
+     80
+    ],
+    [
+     114,
+     98
+    ]
+   ],
+   "acting": {
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. The eye",
+   "studio": true,
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     44,
+     29
+    ],
+    [
+     58,
+     46
+    ],
+    [
+     90,
+     64
+    ],
+    [
+     122,
+     98
+    ],
+    [
+     146,
+     118
+    ]
+   ],
+   "acting": {}
+  },
+  {
+   "id": "S4",
+   "name": "4. The brain",
+   "studio": true,
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     40
+    ],
+    [
+     42,
+     60
+    ],
+    [
+     84,
+     98
+    ],
+    [
+     92,
+     104
+    ],
+    [
+     124,
+     135
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      103,
+      112,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "name": "5. Lion",
+   "shadow": 38,
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     50
+    ],
+    [
+     84,
+     74
+    ],
+    [
+     106,
+     96
+    ]
+   ],
+   "acting": {
+    "blink": [
+     74,
+     100
+    ],
+    "close": {
+     "ostrich": 2.7,
+     "lion": 2.7
+    }
+   }
+  },
+  {
+   "id": "S6",
+   "name": "6. Escape",
+   "shadow": 14,
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     78,
+     78
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      13,
+      24,
+      0.06
+     ]
+    ],
+    "close": {
+     "ostrich": 2.7,
+     "lion": 2.7
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "name": "7. Myth",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     104
+    ],
+    [
+     184,
+     178
+    ]
+   ],
+   "acting": {
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S8",
+   "name": "8. Punchline",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     172,
+     172
+    ]
+   ],
+   "acting": {
+    "waving": 0.001,
+    "blink": [
+     84,
+     120,
+     164
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "name": "9. Lion and loop",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "acting": {
+    "close": {
+     "ostrich": 2.7,
+     "lion": 2.7
+    }
+   }
+  }
+ ],
+ "lines": {
+  "n01": {
+   "file": "voice/01.wav",
+   "who": "narr",
+   "shot": "S1",
+   "at": 3,
+   "text": "Ostrich ki aankh, uske dimaag se badi hoti hai!",
+   "captions": [
+    [
+     0,
+     "Ostrich ki"
+    ],
+    [
+     0.82,
+     "*aankh,*"
+    ],
+    [
+     1.48,
+     "uske *dimaag*"
+    ],
+    [
+     2.05,
+     "se *badi*"
+    ],
+    [
+     2.5,
+     "hoti hai!"
+    ],
+    [
+     3.05,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "speed": 1.13
+  },
+  "g02": {
+   "file": "voice/02.wav",
+   "who": "guttu",
+   "shot": "S2",
+   "at": 6,
+   "text": "Main ostrich expert hoon.",
+   "captions": [
+    [
+     0,
+     "Main"
+    ],
+    [
+     0.98,
+     "ostrich"
+    ],
+    [
+     1.75,
+     "*expert* hoon."
+    ],
+    [
+     2.95,
+     null
+    ]
+   ],
+   "height": 0.6
+  },
+  "n03": {
+   "file": "voice/03.wav",
+   "who": "narr",
+   "shot": "S3",
+   "at": 4,
+   "text": "Ek aankh, paanch centimetre tak. Zameen ke har jaanwar se badi!",
+   "captions": [
+    [
+     0,
+     "Ek aankh,"
+    ],
+    [
+     1.55,
+     "*paanch*"
+    ],
+    [
+     1.85,
+     "*centimetre*"
+    ],
+    [
+     2.45,
+     "tak."
+    ],
+    [
+     3.2,
+     "Zameen ke"
+    ],
+    [
+     3.75,
+     "har jaanwar"
+    ],
+    [
+     4.4,
+     "se *badi!*"
+    ],
+    [
+     5.2,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "speed": 1.13
+  },
+  "n04": {
+   "file": "voice/04.wav",
+   "who": "narr",
+   "shot": "S4",
+   "at": 3,
+   "text": "Aur dimaag? Akhrot jitna! Badi aankhon ke baad jagah hi kam bachi.",
+   "captions": [
+    [
+     0,
+     "Aur dimaag?"
+    ],
+    [
+     1.02,
+     "*Akhrot* jitna!"
+    ],
+    [
+     2.25,
+     "Badi aankhon"
+    ],
+    [
+     2.8,
+     "ke baad"
+    ],
+    [
+     3.05,
+     "*jagah hi*"
+    ],
+    [
+     3.4,
+     "*kam bachi.*"
+    ],
+    [
+     3.95,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "speed": 1.13
+  },
+  "n05": {
+   "file": "voice/05.wav",
+   "who": "narr",
+   "shot": "S5",
+   "at": 3,
+   "text": "Par yahi aankhein, sher ko door se hi pakad leti hain.",
+   "captions": [
+    [
+     0.05,
+     "Par yahi"
+    ],
+    [
+     0.5,
+     "aankhein,"
+    ],
+    [
+     1.2,
+     "*sher* ko"
+    ],
+    [
+     1.65,
+     "door se hi"
+    ],
+    [
+     2.15,
+     "*pakad* leti"
+    ],
+    [
+     2.75,
+     "hain."
+    ],
+    [
+     3.06,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "speed": 1.13
+  },
+  "n06": {
+   "file": "voice/06.wav",
+   "who": "narr",
+   "shot": "S6",
+   "at": 2,
+   "text": "Phir sattar ki speed se... gayab!",
+   "captions": [
+    [
+     0,
+     "Phir *sattar*"
+    ],
+    [
+     0.95,
+     "ki speed se..."
+    ],
+    [
+     1.8,
+     "*gayab!*"
+    ],
+    [
+     2.45,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "speed": 1.13
+  },
+  "n07": {
+   "file": "voice/07.wav",
+   "who": "narr",
+   "shot": "S7",
+   "at": 8,
+   "text": "Aur ostrich ret mein sar nahi chhupata. Woh jhooth hai.",
+   "captions": [
+    [
+     0,
+     "Aur ostrich"
+    ],
+    [
+     0.65,
+     "ret mein sar"
+    ],
+    [
+     1.2,
+     "*nahi*"
+    ],
+    [
+     1.45,
+     "chhupata."
+    ],
+    [
+     2.08,
+     "Woh *jhooth*"
+    ],
+    [
+     2.5,
+     "hai."
+    ],
+    [
+     2.79,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "speed": 1.13
+  },
+  "g08": {
+   "file": "voice/08.wav",
+   "who": "guttu",
+   "shot": "S7",
+   "at": 98,
+   "text": "Main chhup gaya.",
+   "captions": [
+    [
+     0,
+     "Main..."
+    ],
+    [
+     1.33,
+     "*chhup* gaya."
+    ],
+    [
+     2.75,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "muffled": true
+  },
+  "n09": {
+   "file": "voice/09.wav",
+   "who": "narr",
+   "shot": "S8",
+   "at": 10,
+   "text": "Dimaag lagao, bhaago!",
+   "captions": [
+    [
+     0,
+     "*Dimaag* lagao,"
+    ],
+    [
+     0.63,
+     "*bhaago!*"
+    ],
+    [
+     1.2,
+     null
+    ]
+   ],
+   "height": 0.6,
+   "speed": 1.13
+  },
+  "g10": {
+   "file": "voice/10.wav",
+   "who": "guttu",
+   "shot": "S8",
+   "at": 88,
+   "text": "Dimaag ka kya karna hai?",
+   "captions": [
+    [
+     0,
+     "Dimaag ka"
+    ],
+    [
+     0.72,
+     "*kya* karna"
+    ],
+    [
+     1.4,
+     "hai?"
+    ],
+    [
+     2.05,
+     null
+    ]
+   ],
+   "height": 0.6
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "sound": "music_loop",
+  "gain": 0.7
+ },
+ "sounds": [
+  {
+   "sound": "wet_blink",
+   "at": [
+    "S1",
+    11
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "whoosh",
+   "at": [
+    "S1",
+    25
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "hat_flop",
+   "at": [
+    "S2",
+    80
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S3",
+    3
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "snap",
+   "at": [
+    "S3",
+    29
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "plop",
+   "at": [
+    "S3",
+    80
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "plop",
+   "at": [
+    "S3",
+    92
+   ],
+   "gain": 0.4,
+   "pitch": 1.3
+  },
+  {
+   "sound": "squish",
+   "at": [
+    "S4",
+    10
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "squish",
+   "at": [
+    "S4",
+    26
+   ],
+   "gain": 0.6,
+   "pitch": 1.12
+  },
+  {
+   "sound": "eep",
+   "at": [
+    "S4",
+    102
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S5",
+    12
+   ],
+   "gain": 0.5
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S5",
+    28
+   ],
+   "gain": 0.55,
+   "pitch": 1.12
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S5",
+    44
+   ],
+   "gain": 0.6,
+   "pitch": 1.25
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S5",
+    76
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "engine",
+   "at": [
+    "S6",
+    0
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "camera_click",
+   "at": [
+    "S6",
+    49
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "scratch",
+   "at": [
+    "S7",
+    2
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "growl",
+   "at": [
+    "S9",
+    3
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "sand_trickle",
+   "at": [
+    "S8",
+    70
+   ],
+   "gain": 0.45
+  }
+ ]
+}

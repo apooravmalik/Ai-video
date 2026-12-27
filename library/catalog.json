@@ -381,5 +381,141 @@
    "FRIES_loose3_pivot",
    "FRIES_root"
   ]
+ },
+ "ostrich": {
+  "kind": "characters",
+  "about": "Ostrich with giant eyes. Neck, wings, hips, knees, beak and lids move; aim the eyes with OSTRICH_gaze0 and 1.",
+  "root": "OSTRICH_root",
+  "move_these": [
+   "OSTRICH_body_pivot",
+   "OSTRICH_gaze0",
+   "OSTRICH_gaze1",
+   "OSTRICH_head_pivot",
+   "OSTRICH_knee_L_pivot",
+   "OSTRICH_knee_R_pivot",
+   "OSTRICH_leg_L_pivot",
+   "OSTRICH_leg_R_pivot",
+   "OSTRICH_lid0_pivot",
+   "OSTRICH_lid1_pivot",
+   "OSTRICH_mouth_pivot",
+   "OSTRICH_neck_pivot",
+   "OSTRICH_root",
+   "OSTRICH_wing_L_pivot",
+   "OSTRICH_wing_R_pivot"
+  ]
+ },
+ "lion": {
+  "kind": "characters",
+  "about": "Sitting cartoon lion. Lids, brows, jaw and tail move; aim the eyes with LION_gaze0 and 1.",
+  "root": "LION_root",
+  "move_these": [
+   "LION_brow0_pivot",
+   "LION_brow1_pivot",
+   "LION_gaze0",
+   "LION_gaze1",
+   "LION_head_pivot",
+   "LION_lid0_pivot",
+   "LION_lid1_pivot",
+   "LION_mouth_pivot",
+   "LION_root",
+   "LION_tail_pivot"
+  ]
+ },
+ "brain": {
+  "kind": "characters",
+  "about": "Tiny worried brain with arms and legs.",
+  "root": "BRAIN_root",
+  "move_these": [
+   "BRAIN_arm_L_pivot",
+   "BRAIN_arm_R_pivot",
+   "BRAIN_body_pivot",
+   "BRAIN_leg_L_pivot",
+   "BRAIN_leg_R_pivot",
+   "BRAIN_mouth_pivot",
+   "BRAIN_root"
+  ]
+ },
+ "eyeball_ostrich": {
+  "kind": "props",
+  "about": "Loose ostrich eyeball, radius 1. Turn EYEBALL_pivot to roll it.",
+  "root": "EYEBALL_root",
+  "move_these": [
+   "EYEBALL_gaze0",
+   "EYEBALL_pivot",
+   "EYEBALL_root"
+  ]
+ },
+ "eyeball_horse": {
+  "kind": "props",
+  "about": "Loose horse eyeball, radius 1. Turn EYEBALL_pivot to roll it.",
+  "root": "EYEBALL_root",
+  "move_these": [
+   "EYEBALL_gaze0",
+   "EYEBALL_pivot",
+   "EYEBALL_root"
+  ]
+ },
+ "eyeball_human": {
+  "kind": "props",
+  "about": "Loose human eyeball, radius 1. Turn EYEBALL_pivot to roll it.",
+  "root": "EYEBALL_root",
+  "move_these": [
+   "EYEBALL_gaze0",
+   "EYEBALL_pivot",
+   "EYEBALL_root"
+  ]
+ },
+ "ostrich_skull": {
+  "kind": "props",
+  "about": "See-through ostrich skull with two eye sockets and a small gap for a brain. Sizes are in models.py.",
+  "root": "SKULL_root",
+  "move_these": [
+   "SKULL_jaw_pivot",
+   "SKULL_root"
+  ]
+ },
+ "speed_camera": {
+  "kind": "props",
+  "about": "Speed camera with a live number. Pop SPEEDCAM_flash_pivot to flash.",
+  "root": "SPEEDCAM_root",
+  "move_these": [
+   "SPEEDCAM_flash_pivot",
+   "SPEEDCAM_head_part",
+   "SPEEDCAM_root",
+   "SPEEDCAM_text"
+  ]
+ },
+ "safari_hat": {
+  "kind": "props",
+  "about": "Safari hat for Guttu: parent to Kadhai_pivot. HAT_brim_pivot flops the front brim.",
+  "root": "HAT_root",
+  "move_these": [
+   "HAT_brim_pivot",
+   "HAT_root"
+  ]
+ },
+ "binoculars": {
+  "kind": "props",
+  "about": "Binoculars. Narrow ends face the camera, so Guttu holds them backwards.",
+  "root": "BINO_root",
+  "move_these": [
+   "BINO_root"
+  ]
+ },
+ "bush": {
+  "kind": "props",
+  "about": "One small dry bush, too small to hide a lion.",
+  "root": "BUSH_root",
+  "move_these": [
+   "BUSH_root"
+  ]
+ },
+ "savanna": {
+  "kind": "sets",
+  "about": "Dry grassland with acacias and hills. Sand patch in front, clear lane along +y to y = 34.",
+  "root": "SAVANNA_root",
+  "move_these": [
+   "SAVANNA_root"
+  ]
  }
 }

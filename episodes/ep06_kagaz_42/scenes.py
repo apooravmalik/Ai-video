@@ -69,8 +69,11 @@ def tower(name, loc, side, height, par=None):
 
 
 def big(text, loc, size, colour, f, off=None, face=None):
-    o = label(text, loc, size, colour, name="L " + text)
-    o.data.extrude = 0.07
+    if size < 0.75:  # small signs need thin, crisp letters
+        o = txt("L " + text, text, loc, size, mat("L " + text, colour, 0.4, coat=0.3), None, ex=0.04, bev=0.006)
+    else:
+        o = label(text, loc, size, colour, name="L " + text)
+        o.data.extrude = 0.07
     key(o, 1, sc=0.001)
     pop_in(o, f)
     if off:

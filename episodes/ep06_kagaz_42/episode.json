@@ -12,7 +12,7 @@
      0
     ],
     [
-     110,
+     98,
      110
     ]
    ],
@@ -28,7 +28,15 @@
      0
     ],
     [
-     125,
+     20,
+     50
+    ],
+    [
+     56,
+     88
+    ],
+    [
+     118,
      125
     ]
    ],
@@ -53,7 +61,19 @@
      0
     ],
     [
-     180,
+     88,
+     78
+    ],
+    [
+     112,
+     104
+    ],
+    [
+     138,
+     132
+    ],
+    [
+     158,
      180
     ]
    ],
@@ -69,7 +89,27 @@
      0
     ],
     [
-     110,
+     12,
+     13
+    ],
+    [
+     44,
+     26
+    ],
+    [
+     56,
+     36
+    ],
+    [
+     62,
+     62
+    ],
+    [
+     80,
+     82
+    ],
+    [
+     128,
      110
     ]
    ],
@@ -91,7 +131,19 @@
      0
     ],
     [
-     105,
+     24,
+     4
+    ],
+    [
+     52,
+     34
+    ],
+    [
+     66,
+     50
+    ],
+    [
+     90,
      105
     ]
    ],
@@ -117,7 +169,15 @@
      0
     ],
     [
-     145,
+     14,
+     24
+    ],
+    [
+     62,
+     40
+    ],
+    [
+     178,
      145
     ]
    ],
@@ -138,7 +198,11 @@
      0
     ],
     [
-     95,
+     50,
+     50
+    ],
+    [
+     82,
      95
     ]
    ],
@@ -167,7 +231,15 @@
      0
     ],
     [
-     115,
+     40,
+     48
+    ],
+    [
+     50,
+     62
+    ],
+    [
+     106,
      115
     ]
    ],
@@ -189,7 +261,15 @@
      0
     ],
     [
-     175,
+     22,
+     22
+    ],
+    [
+     98,
+     112
+    ],
+    [
+     166,
      175
     ]
    ],
@@ -278,7 +358,11 @@
      0
     ],
     [
-     120,
+     62,
+     74
+    ],
+    [
+     112,
      120
     ]
    ],
@@ -305,7 +389,7 @@
      0
     ],
     [
-     60,
+     52,
      60
     ]
    ],
@@ -333,7 +417,11 @@
      0
     ],
     [
-     96,
+     44,
+     50
+    ],
+    [
+     92,
      96
     ]
    ],
@@ -369,27 +457,27 @@
    "text": "Ek kagaz ko 42 baar fold karo, toh kitna mota hoga?",
    "captions": [
     [
-     0.05,
+     0.0,
      "Ek *kagaz* ko"
     ],
     [
-     0.85,
+     0.95,
      "*42 baar*"
     ],
     [
-     1.12,
+     1.26,
      "fold karo,"
     ],
     [
-     2.1,
+     2.22,
      "toh kitna"
     ],
     [
-     2.72,
+     2.67,
      "mota hoga?"
     ],
     [
-     3.65,
+     3.37,
      null
     ]
    ]
@@ -403,23 +491,23 @@
    "text": "Haan... jeb mein aa jaayega. Main... expert hoon.",
    "captions": [
     [
-     0.05,
+     0.02,
      "Haan..."
     ],
     [
-     0.67,
+     0.31,
      "*jeb* mein"
     ],
     [
-     1.11,
+     0.78,
      "aa jaayega."
     ],
     [
-     2.27,
+     1.98,
      "Main..."
     ],
     [
-     2.89,
+     2.73,
      "*expert* hoon."
     ],
     [
@@ -442,31 +530,31 @@
      "*Expert ji,*"
     ],
     [
-     1.02,
+     0.7,
      "har fold par"
     ],
     [
-     1.65,
+     1.27,
      "motai *double*"
     ],
     [
-     2.45,
+     2.01,
      "hoti hai."
     ],
     [
-     3.43,
+     2.8,
      "Ek ka do,"
     ],
     [
-     4.4,
+     3.61,
      "do ka chaar,"
     ],
     [
-     5.38,
+     4.56,
      "chaar ka *aath...*"
     ],
     [
-     6.12,
+     5.46,
      null
     ]
    ]
@@ -481,19 +569,19 @@
    "text": "Das fold par, bas ek mutthi jitna.",
    "captions": [
     [
-     0.05,
+     0.01,
      "Das fold par,"
     ],
     [
-     1.02,
+     1.37,
      "bas ek"
     ],
     [
-     1.47,
+     1.75,
      "*mutthi* jitna."
     ],
     [
-     2.4,
+     2.56,
      null
     ]
    ]
@@ -502,12 +590,12 @@
    "who": "guttu",
    "height": 0.16,
    "shot": "S4",
-   "at": 82,
+   "at": 80,
    "file": "voice/05.wav",
    "text": "Dekha? Jeb.",
    "captions": [
     [
-     0.05,
+     0.01,
      "Dekha?"
     ],
     [
@@ -515,7 +603,7 @@
      "*Jeb.*"
     ],
     [
-     1.23,
+     1.59,
      null
     ]
    ]
@@ -530,30 +618,30 @@
    "text": "Par sattaais fold par... Mount Everest se bhi ooncha!",
    "captions": [
     [
-     0.05,
+     0.01,
      "Par *sattaais*"
     ],
     [
-     0.68,
+     0.53,
      "fold par..."
     ],
     [
-     1.47,
+     1.2,
      "*Mount Everest*"
     ],
     [
-     2.27,
+     1.99,
      "se bhi ooncha!"
     ],
     [
-     3.2,
+     2.9,
      null
     ]
    ]
   },
   "n07": {
    "who": "narr",
-   "speed": 1.13,
+   "speed": 1.22,
    "height": 0.64,
    "shot": "S6",
    "at": 4,
@@ -561,31 +649,31 @@
    "text": "Iktaalees fold par, chaand ka aadha raasta paar. Aur bas ek fold aur...",
    "captions": [
     [
-     0.05,
+     0.0,
      "Iktaalees fold par,"
     ],
     [
-     1.38,
+     1.76,
      "chaand ka"
     ],
     [
-     1.83,
+     2.47,
      "*aadha raasta*"
     ],
     [
-     2.63,
+     3.75,
      "paar."
     ],
     [
-     3.25,
+     4.52,
      "Aur bas"
     ],
     [
-     3.7,
+     5.52,
      "*ek fold* aur..."
     ],
     [
-     4.44,
+     7.05,
      null
     ]
    ]
@@ -600,19 +688,19 @@
    "text": "DOUBLE! Seedha chaand ke bhi paar!",
    "captions": [
     [
-     0.05,
+     0.0,
      "*DOUBLE!*"
     ],
     [
-     0.85,
+     0.78,
      "Seedha *chaand*"
     ],
     [
-     1.47,
+     1.38,
      "ke bhi paar!"
     ],
     [
-     2.22,
+     2.1,
      null
     ]
    ]
@@ -627,11 +715,11 @@
    "text": "Ab rakho jeb mein.",
    "captions": [
     [
-     0.05,
+     0.04,
      "Ab rakho"
     ],
     [
-     0.68,
+     0.67,
      "*jeb* mein."
     ],
     [
@@ -644,7 +732,7 @@
    "who": "guttu",
    "height": 0.19,
    "shot": "S8",
-   "at": 62,
+   "at": 50,
    "file": "voice/10.wav",
    "text": "Jeb ki galti hai.",
    "captions": [
@@ -653,11 +741,11 @@
      "*Jeb* ki"
     ],
     [
-     0.5,
+     0.75,
      "galti hai."
     ],
     [
-     1.24,
+     1.84,
      null
     ]
    ]
@@ -675,19 +763,19 @@
      "*Bhaiya!*"
     ],
     [
-     0.85,
+     0.83,
      "Wo mera"
     ],
     [
-     1.47,
+     1.4,
      "*permit* ka"
     ],
     [
-     2.1,
+     1.98,
      "*form* tha!"
     ],
     [
-     2.66,
+     2.51,
      null
     ]
    ]
@@ -696,20 +784,20 @@
    "who": "guttu",
    "height": 0.19,
    "shot": "S8B",
-   "at": 112,
+   "at": 98,
    "file": "voice/12.wav",
    "text": "Toh upar jaake jama kar do.",
    "captions": [
     [
-     0.05,
+     0.0,
      "Toh *upar* jaake"
     ],
     [
-     1.03,
+     1.15,
      "jama kar do."
     ],
     [
-     1.96,
+     2.21,
      null
     ]
    ]
@@ -718,7 +806,7 @@
    "who": "guttu",
    "height": 0.19,
    "shot": "S10",
-   "at": 74,
+   "at": 62,
    "file": "voice/13.wav",
    "text": "Photocopy kahan hai?",
    "captions": [
@@ -727,11 +815,11 @@
      "*Photocopy*"
     ],
     [
-     0.68,
+     0.83,
      "kahan hai?"
     ],
     [
-     1.42,
+     1.73,
      null
     ]
    ]
@@ -745,11 +833,11 @@
    "text": "Kal aana.",
    "captions": [
     [
-     0.05,
+     0.0,
      "*Kal* aana."
     ],
     [
-     0.8,
+     1.18,
      null
     ]
    ]

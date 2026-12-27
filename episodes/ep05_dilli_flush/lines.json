@@ -9,11 +9,11 @@
   "at": 6,
   "say": [
    [
-    "Agar *poori Dilli*",
-    "ek saath",
-    "*flush* kar de,"
+    "Agar *poori Dilli*"
    ],
    [
+    "ek saath",
+    "*flush* kar de,",
     "toh kya hoga?"
    ]
   ]
@@ -36,7 +36,8 @@
    [
     "*expert* hoon."
    ]
-  ]
+  ],
+  "pause": 0.4
  },
  {
   "id": "n03",
@@ -65,7 +66,8 @@
    [
     "*EK!*"
    ]
-  ]
+  ],
+  "pause": 0.42
  },
  {
   "id": "n04",
@@ -117,9 +119,7 @@
   "say": [
    [
     "Badi pipe toh",
-    "*jhel legi.*"
-   ],
-   [
+    "*jhel legi.*",
     "Par gali ki",
     "*patli pipe?*"
    ],
@@ -137,7 +137,7 @@
   "who": "uncle",
   "height": 0.68,
   "shot": "S7",
-  "at": 46,
+  "at": 36,
   "say": [
    [
     "Guttu..."
@@ -155,7 +155,7 @@
   "who": "guttu",
   "height": 0.68,
   "shot": "S7",
-  "at": 112,
+  "at": 140,
   "say": [
    [
     "*Gas* hogi."
@@ -182,12 +182,10 @@
   "who": "guttu",
   "height": 0.19,
   "shot": "S9",
-  "at": 44,
+  "at": 30,
   "say": [
    [
-    "*Pressure*"
-   ],
-   [
+    "*Pressure*",
     "bahut tha."
    ]
   ]

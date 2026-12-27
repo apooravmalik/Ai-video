@@ -28,9 +28,7 @@
   "at": 6,
   "say": [
    [
-    "Haan..."
-   ],
-   [
+    "Haan...",
     "*jeb* mein",
     "aa jaayega."
    ],
@@ -94,7 +92,7 @@
   "who": "guttu",
   "height": 0.16,
   "shot": "S4",
-  "at": 82,
+  "at": 80,
   "say": [
    [
     "Dekha?"
@@ -121,13 +119,14 @@
     "*Mount Everest*",
     "se bhi ooncha!"
    ]
-  ]
+  ],
+  "pause": 0.3
  },
  {
   "id": "n07",
   "clip": "07",
   "who": "narr",
-  "speed": 1.13,
+  "speed": 1.22,
   "height": 0.64,
   "shot": "S6",
   "at": 4,
@@ -144,7 +143,8 @@
     "Aur bas",
     "*ek fold* aur..."
    ]
-  ]
+  ],
+  "pause": 0.34
  },
  {
   "id": "n08",
@@ -185,7 +185,7 @@
   "who": "guttu",
   "height": 0.19,
   "shot": "S8",
-  "at": 62,
+  "at": 50,
   "say": [
    [
     "*Jeb* ki",
@@ -217,7 +217,7 @@
   "who": "guttu",
   "height": 0.19,
   "shot": "S8B",
-  "at": 112,
+  "at": 98,
   "say": [
    [
     "Toh *upar* jaake",
@@ -231,7 +231,7 @@
   "who": "guttu",
   "height": 0.19,
   "shot": "S10",
-  "at": 74,
+  "at": 62,
   "say": [
    [
     "*Photocopy*",

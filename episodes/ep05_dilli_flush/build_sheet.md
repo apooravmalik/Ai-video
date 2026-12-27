@@ -2,7 +2,7 @@
 
 # Build sheet: Poori Dilli ek saath flush kare
 
-**Status:** models built, all nine shots animated, captions timed to estimated voices. Left: voices (voice_list.md), real sound picks, 1080p export.
+**Status:** finished and exported in 1080p. Sounds are still stand-ins until the maker picks real ones.
 
 | Needed | Decision | Library name |
 |---|---|---|

@@ -2561,6 +2561,372 @@ def fries_pile():
     bpy.context.collection.objects.link(o)
     pour = empty("FRIES_ketchup_pivot", tip - Vector((0, 0, FLOOR)), heap)
     fin(o, "Fries ketchup", sauce, pour)
+
+
+# ---------- Episode 3: ostrich, lion, eyes, savanna ----------
+def iris_picture(name, inner, outer, ring, pupil=0.44, slot=False):
+    """A painted iris with its pupil, as a packed picture."""
+    import tempfile
+    from pathlib import Path
+
+    n, c = 512, 256
+    random.seed(3)
+    im = Image.new("RGB", (n, n), ring)
+    d = ImageDraw.Draw(im)
+    for r in range(236, 0, -1):
+        k = r / 236
+        d.ellipse((c - r, c - r, c + r, c + r), fill=tuple(int(a + (b - a) * k**1.4) for a, b in zip(inner, outer)))
+    for i in range(150):  # fibres
+        a, r0, r1 = i * math.tau / 150 + random.uniform(-0.02, 0.02), 256 * pupil * 0.9, random.uniform(170, 232)
+        q = random.choice((1.28, 1.15, 0.72, 0.82))
+        col = tuple(min(255, int((a_ + b_) / 2 * q)) for a_, b_ in zip(inner, outer))
+        d.line((c + math.cos(a) * r0, c + math.sin(a) * r0, c + math.cos(a) * r1, c + math.sin(a) * r1), fill=col, width=3)
+    p = 256 * pupil
+    if slot:
+        d.rounded_rectangle((c - p * 1.35, c - p * 0.62, c + p * 1.35, c + p * 0.62), p * 0.6, fill=(4, 4, 6))
+    else:
+        d.ellipse((c - p, c - p, c + p, c + p), fill=(4, 4, 6))
+    f = str(Path(tempfile.gettempdir()) / f"{name}.png")
+    im.save(f)
+    m = mat(name, (1, 1, 1), 0.12, coat=1)
+    t = m.node_tree.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(f)
+    t.image.pack()
+    m.node_tree.links.new(t.outputs["Color"], m.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    return m
+
+
+IRIS = {  # inner colour, outer colour, dark rim, pupil size, slot pupil
+    "ostrich": ((196, 112, 40), (92, 44, 18), (24, 10, 6), 0.46, False),
+    "lion": ((255, 206, 60), (214, 118, 14), (60, 26, 4), 0.46, False),
+    "horse": ((120, 70, 34), (58, 30, 16), (16, 8, 6), 0.42, True),
+    "human": ((120, 190, 235), (32, 96, 170), (10, 30, 60), 0.4, False),
+}
+
+
+def eye(n, k, par, c, r, kind, angle=48):
+    """An eyeball that looks along -y. Turn NAME_gaze{k} to aim it. Every close-up eye has the same proportions."""
+    g = empty(f"{n}_gaze{k}", c, par)
+    ball(f"{n} eyeball{k}", (0, 0, 0), r, mat("Eyeball white", (0.95, 0.94, 0.9), 0.14, coat=1), g, seg=64)
+    m, rr, seg, rings = iris_picture(f"Iris {kind}", *IRIS[kind]), r * 1.012, 64, 14
+    v, uv, f = [(0, -rr, 0)], [(0.5, 0.5)], []
+    for i in range(1, rings + 1):
+        a = R(angle) * i / rings
+        for j in range(seg):
+            b, q = j * math.tau / seg, 0.5 * i / rings
+            v.append((math.sin(a) * math.cos(b) * rr, -math.cos(a) * rr, math.sin(a) * math.sin(b) * rr))
+            uv.append((0.5 + q * math.cos(b), 0.5 + q * math.sin(b)))
+    f += [(0, 1 + j, 1 + (j + 1) % seg) for j in range(seg)]
+    f += [(1 + i * seg + j, 1 + (i + 1) * seg + j, 1 + (i + 1) * seg + (j + 1) % seg, 1 + i * seg + (j + 1) % seg) for i in range(rings - 1) for j in range(seg)]
+    me = bpy.data.meshes.new(f"{n} iris{k}")
+    me.from_pydata(v, [], f)
+    u = me.uv_layers.new(name="UVMap")
+    for l in me.loops:
+        u.data[l.index].uv = uv[l.vertex_index]
+    o = bpy.data.objects.new(f"{n} iris{k}", me)
+    bpy.context.collection.objects.link(o)
+    fin(o, f"{n} iris{k}", m, g)
+    gl = mat("Eye glint", (1, 1, 1), 0.2, emit=1)
+    for x, z, s in ((-0.3, 0.34, 0.13), (0.24, -0.26, 0.06)):  # fixed to the head side, so they stay put as the eye turns
+        d = Vector((x, -math.sqrt(1 - x * x - z * z), z))
+        ball(f"{n} glint{k}", Vector(c) + d * rr * 1.004, (r * s, r * s, r * 0.03), gl, par, d.to_track_quat("Z", "Y").to_euler(), seg=24)
+    return g
+
+
+def lid(n, k, par, c, r, m, rest=-1.15, tilt=0, lashes=None):
+    p = empty(f"{n}_lid{k}_pivot", c, par, (rest, tilt, 0))
+    hemi(f"{n} eyelid{k}", (0, 0, 0), r * 1.06, m, p, (0, 0, 0), r * 0.05)
+    for i in range(7 if lashes else 0):
+        a = R(-54 + 18 * i)
+        d = Vector((math.sin(a), -math.cos(a), 0))
+        e = r * 1.08
+        taper(f"{n} lash{k}{i}", [d * e, d * (e + r * 0.2) + Vector((0, 0, r * 0.03)), d * (e + r * 0.36) + Vector((0, 0, r * 0.17)), d * (e + r * 0.42) + Vector((0, 0, r * 0.3))], [r * 0.045, r * 0.04, r * 0.026, r * 0.008], lashes, p)
+    return p
+
+
+def eyeball(kind):
+    """A loose eyeball resting on the floor, 1 unit in radius."""
+    root = empty("EYEBALL_root", (0, 0, 0))
+    p = empty("EYEBALL_pivot", (0, 0, 1), root)
+    eye("EYEBALL", 0, p, (0, 0, 0), 1, kind)
+    return root
+
+
+def ostrich():
+    """About 4.9 tall, faces -y. Neck, head, wings, hips, knees and gaze all move."""
+    skin, skin2 = mat("Ostrich skin", (0.86, 0.47, 0.38), 0.55), mat("Ostrich skin dark", (0.68, 0.32, 0.27), 0.6)
+    blk, wht = mat("Plume black", (0.03, 0.028, 0.045), 0.85), mat("Plume white", (0.95, 0.92, 0.86), 0.85)
+    bk, bk2, ink = mat("Ostrich beak", (0.95, 0.62, 0.3), 0.4, coat=0.3), mat("Ostrich beak dark", (0.62, 0.28, 0.14), 0.5), mat("Lash", (0.02, 0.015, 0.02), 0.5)
+    mo, fz = mat("Ostrich mouth", (0.4, 0.03, 0.05), 0.5), mat("Ostrich fuzz", (0.32, 0.2, 0.16), 0.9)
+    root = empty("OSTRICH_root", (0, 0, 0))
+    b = empty("OSTRICH_body_pivot", (0, 0.25, 2.15), root)
+    parts = [ball("t", (0, 0.25, 2.2), (0.88, 1.12, 0.78), blk)]
+    random.seed(5)
+    for i in range(46):  # plume clumps, so the outline is fluffy
+        a, h = i * 2.399, 1 - 1.75 * (i + 0.5) / 46
+        q = math.sqrt(1 - h * h)
+        parts.append(ball("t", (math.cos(a) * q * 0.82, 0.25 + math.sin(a) * q * 1.08, 2.2 + h * 0.7), random.uniform(0.2, 0.29), blk, seg=20))
+    fuse("Ostrich plumage", parts, b)
+    for i in range(9):
+        a = R(-64 + 16 * i)
+        taper("Tail plume", [(math.sin(a) * 0.2, 0.9, 0.2), (math.sin(a) * 0.55, 1.25, 0.35 + 0.35 * math.cos(a)), (math.sin(a) * 0.85, 1.4, 0.35 + 0.62 * math.cos(a)), (math.sin(a) * 0.95, 1.32, 0.3 + 0.8 * math.cos(a))], [0.12, 0.2, 0.2, 0.07], wht, b)
+    for s in (-1, 1):
+        w = empty(f"OSTRICH_wing_{'L' if s < 0 else 'R'}_pivot", (s * 0.74, -0.35, 0.3), b)
+        ball("Ostrich wing", (s * 0.1, 0.45, -0.12), (0.2, 0.68, 0.42), blk, w)
+        for i in range(5):
+            z = 0.12 - i * 0.13
+            taper("Wing plume", [(s * 0.14, 0.75, z), (s * 0.2, 1.05, z - 0.05), (s * 0.18, 1.3, z - 0.02), (s * 0.12, 1.4, z + 0.08)], [0.1, 0.14, 0.12, 0.04], wht, w)
+        side = "L" if s < 0 else "R"
+        g = empty(f"OSTRICH_leg_{side}_pivot", (s * 0.4, 0.2, 1.85), root)
+        turned("Ostrich thigh", [(-0.85, 0.09, 0.09, 0), (-0.6, 0.13, 0.15, 0), (-0.3, 0.22, 0.27, 0), (0, 0.27, 0.33, 0), (0.15, 0.2, 0.25, 0)], skin, g)
+        kn = empty(f"OSTRICH_knee_{side}_pivot", (0, 0, -0.85), g)
+        ball("Ostrich knee", (0, 0, 0), 0.125, skin2, kn)
+        cyl("Ostrich shin", (0, 0, -0.45), 0.075, 0.9, skin, kn, bev=0, r2=0.08)
+        for x, ln in ((-s * 0.05, 0.3), (s * 0.12, 0.2)):  # ostriches have two toes
+            ball("Ostrich toe", (x, -ln * 0.65, -0.925), (0.085, ln, 0.075), skin2, kn)
+            ball("Ostrich claw", (x, -ln * 1.55, -0.93), (0.045, 0.075, 0.04), ink, kn, seg=20)
+        ball("Ostrich heel", (0, 0.03, -0.92), (0.1, 0.12, 0.08), skin2, kn)
+    nk = empty("OSTRICH_neck_pivot", (0, -0.6, 2.4), root)
+    taper("Ostrich neck", [(0, 0.3, -0.15), (0, -0.12, 0.0), (0, -0.3, 0.35), (0, -0.16, 0.85), (0, -0.06, 1.3), (0, -0.1, 1.75)], [0.34, 0.31, 0.235, 0.19, 0.18, 0.2], skin, nk)
+    for i in range(11):  # white collar
+        a = i * math.tau / 11
+        ball("Ostrich collar", (math.cos(a) * 0.25, -0.12 + math.sin(a) * 0.25, 0.16 + 0.07 * math.sin(a)), (0.13, 0.13, 0.12), wht, nk, seg=20)
+    h = empty("OSTRICH_head_pivot", (0, -0.1, 1.75), nk)
+    ball("Ostrich head", (0, 0.02, 0.26), (0.4, 0.42, 0.36), skin, h)
+    ball("Ostrich cheek", (0, -0.2, 0.08), (0.3, 0.3, 0.2), skin, h)
+    for i in range(9):  # messy hair
+        a = (i - 4) * 0.19
+        taper("Ostrich hair", [(math.sin(a) * 0.3, 0.08, 0.55), (math.sin(a) * 0.38, 0.1, 0.72 + 0.05 * (i % 3)), (math.sin(a) * 0.52, 0.06, 0.84 + 0.09 * (i % 2))], [0.035, 0.026, 0.006], fz, h)
+    top = ball("Ostrich beak top", (0, -0.55, 0.07), (0.25, 0.42, 0.095), bk, h)
+    for v in top.data.vertices:
+        t = max(0, -v.co.y)
+        v.co.z -= 0.5 * t * t
+    for s in (-1, 1):
+        ball("Ostrich nostril", (s * 0.075, -0.75, 0.135), (0.02, 0.045, 0.015), bk2, h, seg=20)
+    j = empty("OSTRICH_mouth_pivot", (0, -0.28, 0.0), h)
+    ball("Ostrich beak low", (0, -0.24, -0.02), (0.21, 0.36, 0.06), bk2, j)
+    ball("Ostrich tongue", (0, -0.2, 0.02), (0.14, 0.26, 0.03), mo, j)
+    for k, s in enumerate((-1, 1)):
+        c = (s * 0.275, -0.2, 0.36)
+        eye("OSTRICH", k, h, c, 0.29, "ostrich")
+        lid("OSTRICH", k, h, c, 0.29, skin2, lashes=ink)
+    return root
+
+
+def lion():
+    """Sitting, about 3 tall, faces -y. Cartoon, not scary."""
+    fur, lt = mat("Lion fur", (0.93, 0.56, 0.16), 0.75), mat("Lion light", (0.98, 0.82, 0.52), 0.75)
+    ma, ma2 = mat("Mane", (0.45, 0.16, 0.04), 0.85), mat("Mane light", (0.66, 0.27, 0.06), 0.85)
+    no, mo, tn, te = mat("Lion nose", (0.16, 0.05, 0.05), 0.35, coat=0.5), mat("Lion mouth", (0.35, 0.02, 0.03), 0.5), mat("Lion tongue", (0.93, 0.32, 0.32), 0.4), mat("Lion tooth", (0.98, 0.96, 0.9), 0.3)
+    root = empty("LION_root", (0, 0, 0))
+    turned("Lion body", [(0.02, 0.5, 0.45, 0.25), (0.15, 0.72, 0.72, 0.25), (0.5, 0.74, 0.76, 0.22), (1.0, 0.6, 0.58, 0.08), (1.4, 0.5, 0.45, 0), (1.7, 0.3, 0.3, 0)], fur, root)
+    ball("Lion chest", (0, -0.28, 1.0), (0.4, 0.32, 0.5), lt, root)
+    for s in (-1, 1):
+        cyl("Lion leg", (s * 0.27, -0.5, 0.45), 0.17, 0.9, fur, root, bev=0, r2=0.2)
+        ball("Lion paw", (s * 0.29, -0.66, 0.12), (0.24, 0.3, 0.14), lt, root)
+        ball("Lion haunch", (s * 0.6, 0.1, 0.36), (0.34, 0.5, 0.4), fur, root)
+        ball("Lion paw", (s * 0.68, -0.42, 0.1), (0.2, 0.28, 0.12), lt, root)
+    t = empty("LION_tail_pivot", (0, 0.85, 0.2), root)
+    taper("Lion tail", [(0, 0, 0), (0.5, 0.25, 0.0), (0.95, 0.2, 0.25), (1.0, 0.15, 0.7), (1.15, 0.1, 0.95)], [0.09, 0.08, 0.07, 0.06, 0.06], fur, t)
+    ball("Lion tail tuft", (1.17, 0.1, 1.05), (0.16, 0.14, 0.24), ma, t, (0, R(15), 0))
+    h = empty("LION_head_pivot", (0, -0.1, 1.95), root)
+    for ring, (n, r, y, sz, m) in enumerate(((15, 0.78, 0.3, 0.36, ma), (13, 0.66, 0.05, 0.3, ma2))):
+        for i in range(n):
+            a = (i + 0.5 * ring) * math.tau / n
+            ball("Mane tuft", (math.sin(a) * r, y, 0.12 + math.cos(a) * r), (sz * 0.62, sz * 0.75, sz * 1.15), m, h, (0, a, 0), seg=24)
+    ball("Lion head", (0, -0.05, 0.12), (0.62, 0.56, 0.58), fur, h)
+    for s in (-1, 1):
+        ball("Lion ear", (s * 0.5, -0.05, 0.72), (0.19, 0.12, 0.2), fur, h)
+        ball("Lion ear inner", (s * 0.5, -0.14, 0.71), (0.11, 0.06, 0.12), lt, h)
+        ball("Lion muzzle", (s * 0.155, -0.56, -0.1), (0.22, 0.2, 0.17), lt, h)
+        for q in (-1, 0, 1):
+            tube("Whisker", [(s * 0.28, -0.7, -0.08 + q * 0.045), (s * 0.5, -0.72, -0.07 + q * 0.08), (s * 0.72, -0.66, -0.1 + q * 0.12)], 0.008, no, h)
+    ball("Lion nose tip", (0, -0.74, 0.03), (0.12, 0.08, 0.075), no, h)
+    j = empty("LION_mouth_pivot", (0, -0.35, -0.2), h)
+    ball("Lion jaw", (0, -0.2, -0.07), (0.2, 0.2, 0.09), lt, j)
+    ball("Lion mouth in", (0, -0.2, -0.02), (0.17, 0.18, 0.05), mo, j)
+    ball("Lion tongue", (0, -0.25, 0.015), (0.09, 0.14, 0.025), tn, j)
+    for k, s in enumerate((-1, 1)):
+        c = (s * 0.245, -0.46, 0.27)
+        eye("LION", k, h, c, 0.21, "lion")
+        lid("LION", k, h, c, 0.21, ma2, tilt=0)
+        br = empty(f"LION_brow{k}_pivot", (s * 0.25, -0.62, 0.53), h)
+        taper("Lion brow", [(-s * 0.15, 0, -0.02), (0, -0.03, 0.03), (s * 0.16, 0.05, 0)], [0.045, 0.055, 0.025], ma, br)
+    return root
+
+
+def ostrich_skull():
+    """A glassy ostrich skull. Eyes of radius 0.86 fit at (-0.86, -0.5, 2.3) and (0.86, -0.5, 2.3); the gap for the brain is at (0, 0, 3.3)."""
+    glass = mat("Skull glass", (0.72, 0.9, 1), 0.08, coat=1)
+    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.26
+    bone, bone2 = mat("Skull bone", (0.95, 0.89, 0.75), 0.5, coat=0.2), mat("Skull bone dark", (0.72, 0.6, 0.42), 0.6)
+    root = empty("SKULL_root", (0, 0, 0))
+    ball("Skull dome", (0, 0.35, 2.5), (1.95, 1.35, 1.5), glass, root, seg=64)
+    for s in (-1, 1):
+        tor("Skull socket", (s * 0.86, -0.42, 2.3), 0.98, 0.1, bone, root, (R(90), 0, R(s * 10)))
+        taper("Skull cheekbone", [(s * 1.72, 0.0, 1.9), (s * 1.5, -0.3, 1.35), (s * 0.95, -0.8, 1.05), (s * 0.5, -1.15, 0.95)], [0.09, 0.12, 0.13, 0.1], bone, root)
+    top = ball("Skull beak", (0, -1.1, 1.0), (0.72, 1.15, 0.3), bone, root, seg=64)
+    for v in top.data.vertices:
+        t = max(0, -v.co.y)
+        v.co.z -= 0.45 * t * t
+        v.co.x *= 1 - 0.25 * t * t
+    for s in (-1, 1):
+        ball("Skull nostril", (s * 0.2, -1.65, 1.17), (0.07, 0.17, 0.05), bone2, root)
+    j = empty("SKULL_jaw_pivot", (0, -0.1, 0.75), root)
+    ball("Skull jaw", (0, -0.95, -0.08), (0.62, 1.0, 0.14), bone2, j)
+    cyl("Skull stand", (0, 0.3, 0.45), 0.2, 0.9, bone2, root, r2=0.32)
+    cyl("Skull base", (0, 0.3, 0.06), 0.95, 0.12, bone2, root)
+    return root
+
+
+def brain():
+    """A tiny worried brain, about 0.8 tall with feet at z = 0."""
+    pk, pk2, ink, wh = mat("Brain pink", (0.98, 0.5, 0.56), 0.45, coat=0.4), mat("Brain fold", (0.84, 0.28, 0.38), 0.5), mat("Brain ink", (0.05, 0.01, 0.03), 0.5), mat("Brain eye", (0.97, 0.97, 0.95), 0.15, coat=1)
+    root = empty("BRAIN_root", (0, 0, 0))
+    b = empty("BRAIN_body_pivot", (0, 0, 0.2), root)
+    ball("Brain core", (0, 0.02, 0.29), (0.35, 0.33, 0.27), pk2, b)
+    ball("Brain face", (0, -0.05, 0.25), (0.31, 0.29, 0.2), pk, b)
+    for i, roll in enumerate((-82, -57, -34, -11, 11, 34, 57, 82)):  # fat wrinkles, front to back over the top
+        pts = []
+        for q in range(15):
+            e, a = R(38 + q * 11.5), R(roll + 8 * math.sin(q * 1.5 + i * 2.1))
+            y, up = -math.cos(e), math.sin(e)
+            pts.append((0.36 * up * math.sin(a), 0.02 + 0.34 * y, 0.29 + 0.28 * up * math.cos(a)))
+        taper("Brain fold", pts, [0.04] + [0.074] * 13 + [0.04], pk, b)
+    for s in (-1, 1):
+        ball("Brain eye", (s * 0.1, -0.31, 0.3), 0.085, wh, b)
+        ball("Brain pupil", (s * 0.095, -0.392, 0.305), (0.03, 0.012, 0.035), ink, b)
+        taper("Brain brow", [(s * 0.04, -0.36, 0.44), (s * 0.1, -0.375, 0.425), (s * 0.17, -0.33, 0.385)], [0.016, 0.018, 0.008], ink, b)
+        a = empty(f"BRAIN_arm_{'L' if s < 0 else 'R'}_pivot", (s * 0.36, -0.05, 0.25), b)
+        taper("Brain arm", [(0, 0, 0), (s * 0.12, -0.03, 0.05), (s * 0.18, -0.05, 0.18)], [0.03, 0.028, 0.026], pk2, a)
+        ball("Brain hand", (s * 0.185, -0.05, 0.21), 0.05, pk, a)
+        l = empty(f"BRAIN_leg_{'L' if s < 0 else 'R'}_pivot", (s * 0.12, 0, 0.24), root)
+        cyl("Brain leg", (0, 0, -0.11), 0.028, 0.2, pk2, l, bev=0)
+        ball("Brain foot", (0, -0.04, -0.205), (0.05, 0.09, 0.035), pk, l)
+    m = empty("BRAIN_mouth_pivot", (0, -0.315, 0.17), b)
+    ball("Brain mouth", (0, 0, 0), (0.045, 0.03, 0.04), ink, m)
+    return root
+
+
+def savanna():
+    """Dry grassland. Open sand in front (x -5 to 5, y -8 to 6), trees and hills behind. A clear lane runs along +y to y = 34."""
+    root = empty("SAVANNA_root", (0, 0, 0))
+    gr, sand, hill, hill2 = mat("Savanna ground", (0.8, 0.56, 0.2), 0.95), mat("Sand", (0.93, 0.74, 0.42), 0.95), mat("Hill", (0.55, 0.42, 0.3), 1), mat("Hill far", (0.5, 0.47, 0.5), 1)
+    g1, g2, bark = mat("Dry grass", (0.86, 0.62, 0.16), 0.9), mat("Dry grass dark", (0.62, 0.45, 0.1), 0.9), mat("Bark", (0.3, 0.17, 0.09), 0.9)
+    lf, lf2, cl = mat("Acacia leaf", (0.27, 0.42, 0.1), 0.9), mat("Acacia leaf light", (0.42, 0.55, 0.14), 0.9), mat("Cloud", (1, 1, 1), 1, emit=0.35)
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 100, 0))
+    fin(bpy.context.object, "Savanna floor", gr, root)
+    ball("Sand patch", (0, -1.5, 0), (6.5, 6.5, 0.04), sand, root, seg=64)
+    random.seed(11)
+    for m, y, h, w in ((hill2, 105, 13, 34), (hill, 80, 7, 24)):
+        fuse("Hills", [ball("h", (x + random.uniform(-6, 6), y, -1), (w * random.uniform(0.7, 1.1), 9, h * random.uniform(0.6, 1.1)), m, seg=32) for x in range(-90, 91, 30)], root)
+    trunks, leaves, light_ = [], [], []
+    for x, y, s in ((-7.5, 17, 1.25), (8.5, 24, 1.5), (-13, 34, 1.7), (15, 40, 1.8), (-6.5, 48, 1.7), (7.5, 58, 1.9), (-20, 55, 2.0), (22, 62, 2)):
+        for dx in (-0.7, 0, 0.75):
+            o = taper("t", [(x, y, 0), (x + 0.1 * s, y, 1.2 * s), (x + dx * 0.6 * s, y, 2.2 * s), (x + dx * 1.7 * s, y, 3.2 * s)], [0.2 * s, 0.15 * s, 0.1 * s, 0.05 * s], bark, None)
+            bpy.ops.object.select_all(action="DESELECT")
+            o.select_set(True)
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.convert(target="MESH")
+            trunks.append(bpy.context.object)
+        for i in range(8):
+            q = (i - 3.5) * 0.5 * s
+            (leaves if i % 2 else light_).append(ball("l", (x + q, y + random.uniform(-0.5, 0.5) * s, (3.35 + random.uniform(-0.1, 0.18)) * s), (0.95 * s, 0.95 * s, 0.3 * s), lf if i % 2 else lf2, seg=20))
+    fuse("Acacia trunks", trunks, root), fuse("Acacia leaves", leaves, root), fuse("Acacia leaves light", light_, root)
+    for m in (g1, g2):
+        bl = []
+        for i in range(120):
+            y = random.uniform(5, 46)
+            x = random.choice((-1, 1)) * random.uniform(2.6 + y * 0.09, 6 + y * 0.45)
+            for q in range(5):
+                a = (q - 2) * 0.28
+                h = random.uniform(0.35, 0.75) * (1 + y * 0.015)
+                bl.append(cyl("g", (x + math.sin(a) * h * 0.5 + q * 0.03, y, h * 0.5), 0.05 * (1 + y * 0.02), h, m, rot=(0, a, 0), bev=0, r2=0.004))
+        for o in bl:  # few faces: they are tiny on screen
+            pass
+        fuse("Grass", bl, root)
+    fuse("Clouds", [ball("Cloud", (cx + (q - 3) * 2.2, 95, cz + random.uniform(-0.3, 1.2)), (random.uniform(2, 3.2), 1.5, random.uniform(1.2, 2)), cl, seg=20) for cx, cz in ((-20, 38), (17, 46), (2, 62)) for q in range(7)], root)
+    return root
+
+
+def bush():
+    """One small dry bush, about 1 tall. Badly suited to hiding a lion."""
+    lf, lf2, br = mat("Bush leaf", (0.36, 0.5, 0.12), 0.9), mat("Bush leaf light", (0.52, 0.64, 0.18), 0.9), mat("Bush twig", (0.3, 0.17, 0.09), 0.9)
+    root = empty("BUSH_root", (0, 0, 0))
+    random.seed(2)
+    for m in (lf, lf2):
+        fuse("Bush leaves", [ball("b", (random.uniform(-0.6, 0.6), random.uniform(-0.25, 0.25), random.uniform(0.28, 0.72)), random.uniform(0.2, 0.32), m, seg=20) for _ in range(11)], root)
+    for i in range(5):
+        a = (i - 2) * 0.4
+        taper("Bush twig", [(a * 0.3, 0, 0), (a * 0.7, -0.1, 0.6), (a * 1.1, -0.12, 1.12)], [0.03, 0.02, 0.006], br, root)
+    return root
+
+
+def speed_camera():
+    """A roadside speed camera with a live number. Pop SPEEDCAM_flash_pivot to flash."""
+    ye, ink, st = mat("Camera yellow", (1, 0.7, 0.03), 0.35, coat=0.5), mat("Camera ink", (0.03, 0.03, 0.045), 0.4), mat("Camera pole", (0.55, 0.57, 0.6), 0.3, 0.8)
+    gl, on, fl = mat("Camera lens", (0.03, 0.16, 0.3), 0.05, coat=1), mat("Camera number", (1, 0.28, 0.1), 0.4, emit=2.2), mat("Camera flash", (1, 1, 0.92), 0.4, emit=5)
+    root = empty("SPEEDCAM_root", (0, 0, 0))
+    cyl("Pole", (0, 0, 1.0), 0.1, 2.0, st, root)
+    cyl("Pole foot", (0, 0, 0.05), 0.35, 0.1, st, root)
+    h = empty("SPEEDCAM_head_part", (0, 0, 2.95), root)
+    box("Camera board", (0, 0, -0.42), (2.3, 0.28, 0.82), ink, h, bev=0.08)
+    txt("SPEEDCAM_text", "70 KM/H", (0, -0.17, -0.44), 0.56, on, h, ex=0.015, bev=0.004)
+    box("Camera body", (0, 0, 0.42), (1.35, 0.7, 0.75), ye, h, bev=0.12)
+    cyl("Camera barrel", (-0.24, -0.42, 0.42), 0.27, 0.22, ink, h, (R(90), 0, 0))
+    ball("Camera glass", (-0.24, -0.53, 0.42), (0.2, 0.06, 0.2), gl, h)
+    box("Camera flash box", (0.36, -0.36, 0.42), (0.38, 0.08, 0.4), mat("Camera flash off", (0.8, 0.85, 0.88), 0.2, coat=1), h, bev=0.04)
+    f = empty("SPEEDCAM_flash_pivot", (0.36, -0.44, 0.42), h)
+    ball("Flash core", (0, 0, 0), (0.22, 0.05, 0.22), fl, f)
+    for i in range(12):
+        a, L = i * math.tau / 12, 1.0 if i % 2 else 0.62
+        cyl("Flash ray", (math.sin(a) * L * 0.5, 0, math.cos(a) * L * 0.5), 0.075, L, fl, f, (0, a, 0), 0, 0.002)
+    return root
+
+
+def safari_hat():
+    """Sits on Guttu's kadhai: parent to Kadhai_pivot. HAT_brim_pivot flops the front of the brim."""
+    kh, bd, pf = mat("Safari khaki", (0.76, 0.6, 0.36), 0.85), mat("Safari band", (0.3, 0.17, 0.08), 0.6), mat("Safari feather", (0.95, 0.3, 0.2), 0.7)
+    root = empty("HAT_root", (0, 0, 0))
+    turned("Hat crown", [(0, 0.5, 0.5, 0), (0.02, 0.51, 0.51, 0), (0.22, 0.48, 0.48, 0), (0.38, 0.4, 0.42, 0), (0.45, 0.25, 0.3, 0), (0.42, 0.06, 0.12, 0)], kh, root)
+    tor("Hat band", (0, 0, 0.08), 0.505, 0.045, bd, root, sc=(1, 1, 1.3))
+    taper("Hat feather", [(0.46, 0.1, 0.08), (0.58, 0.12, 0.35), (0.56, 0.2, 0.62)], [0.03, 0.07, 0.01], pf, root)
+
+    def brim(n, a0, a1, par, off):
+        v, f, S = [], [], 28
+        for i in range(S + 1):
+            a = a0 + (a1 - a0) * i / S
+            for q in range(5):
+                r = 0.46 + 0.42 * q / 4
+                v.append((math.cos(a) * r - off[0], math.sin(a) * r - off[1], 0.1 * abs(math.cos(a)) ** 3 * (q / 4) ** 2 - 0.03 * q / 4 - off[2]))
+        f = [(i * 5 + q, (i + 1) * 5 + q, (i + 1) * 5 + q + 1, i * 5 + q + 1) for i in range(S) for q in range(4)]
+        me = bpy.data.meshes.new(n)
+        me.from_pydata(v, [], f)
+        o = bpy.data.objects.new(n, me)
+        bpy.context.collection.objects.link(o)
+        s = o.modifiers.new("t", "SOLIDIFY")
+        s.thickness = 0.035
+        return fin(o, n, kh, par)
+
+    brim("Hat brim back", R(-20), R(200), root, (0, 0, 0))
+    p = empty("HAT_brim_pivot", (0, -0.3, 0), root)
+    brim("Hat brim front", R(198), R(342), p, (0, -0.3, 0))
+    return root
+
+
+def binoculars():
+    """Wide ends point along +y, narrow ends along -y: hold them to a face that looks along -y and they are backwards."""
+    bk, rb, br, gl = mat("Binocular black", (0.05, 0.055, 0.07), 0.45, coat=0.3), mat("Binocular rubber", (0.2, 0.3, 0.17), 0.7), mat("Binocular brass", (0.95, 0.62, 0.18), 0.25, 0.9), mat("Binocular glass", (0.1, 0.45, 0.6), 0.05, coat=1)
+    root = empty("BINO_root", (0, 0, 0))
+    for s in (-1, 1):
+        x = s * 0.23
+        cyl("Barrel wide", (x, 0.12, 0), 0.2, 0.3, rb, root, (R(90), 0, 0))
+        cyl("Barrel taper", (x, -0.12, 0), 0.19, 0.22, bk, root, (R(90), 0, 0), 0.01, 0.115)
+        cyl("Barrel narrow", (x, -0.32, 0), 0.115, 0.24, bk, root, (R(90), 0, 0))
+        tor("Eyepiece ring", (x, -0.44, 0), 0.105, 0.028, br, root, (R(90), 0, 0))
+        ball("Eyepiece glass", (x, -0.44, 0), (0.09, 0.02, 0.09), gl, root)
+        tor("Wide ring", (x, 0.27, 0), 0.19, 0.025, br, root, (R(90), 0, 0))
+    cyl("Hinge", (0, -0.05, 0.02), 0.06, 0.4, br, root, (R(90), 0, 0))
     return root
 
 

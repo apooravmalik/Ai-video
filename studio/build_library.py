@@ -114,6 +114,41 @@ MODELS = {
         (0, 0, -1.1),
         62,
     ),
+    "bhains": (
+        "characters",
+        M.bhains,
+        "The bhains (water buffalo). Bored half-shut eyes, curled horns, bell. Jaw, neck, head, ears, tail and four legs move. Fits four tyres at x = +-0.62, y = -0.75 / 0.8.",
+        (-5.2, -8.5, 3.0),
+        (0, -0.35, 1.45),
+        66,
+    ),
+    "gaaye": (
+        "characters",
+        M.gaaye,
+        "The gaaye (desi cow): cream and brown, hump, short horns, bell. Same moving parts as the bhains.",
+        (-5.2, -8.5, 3.0),
+        (0, -0.35, 1.45),
+        66,
+    ),
+    "tyre": ("props", M.tyre, "Tyre with a shiny rim, radius 0.42, rolls about x.", (3.2, -2.4, 1.1), (0, 0, 0), 88),
+    "gajar": ("props", M.gajar, "Fat gajar standing on its point, 1.5 tall with leaves.", (-1, -5, 1.6), (0, 0, 0.72), 88),
+    "milk_glass": (
+        "props",
+        M.milk_glass,
+        "Glass of milk, 1.2 tall. Fill with MILK_level_pivot scale z 0.02 to 1; recolour the material 'Milk'.",
+        (-1, -5, 1.9),
+        (0, 0, 0.6),
+        88,
+    ),
+    "no_parking": ("props", M.no_parking, "Village NO PARKING board on a post, 2.3 tall.", (-1.4, -7, 1.7), (0, 0, 1.1), 82),
+    "village_pond": (
+        "sets",
+        M.village_pond,
+        "Village green with huts, trees and a real, deep pond on the right (water z = -0.16, x 2.6 to 10.6, y -1.8 to 4.2).",
+        (3, -13, 4.6),
+        (3, 2, 1.4),
+        36,
+    ),
     "ketchup_bottle": (
         "props",
         M.ketchup_bottle,
@@ -227,7 +262,7 @@ def build(name, spec=None):
                 (
                     -1.7
                     if name == "weight"
-                    else -6 if name in ("cloud", "tower", "counter", "phone", "earth_brake", "speedometer", "express_banner", "moon", "stars") else -0.3 if name == "pigeon" else 0
+                    else -6 if name in ("cloud", "tower", "counter", "phone", "earth_brake", "speedometer", "express_banner", "moon", "stars") else -0.3 if name == "pigeon" else -0.44 if name == "tyre" else 0
                 ),
             ),
         )

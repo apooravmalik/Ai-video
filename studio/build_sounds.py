@@ -265,6 +265,112 @@ def music():
     return x / np.sqrt(np.mean(x**2)) * 0.1
 
 
+def gulp(d=0.3):
+    """A big cartoon swallow: the throat closes, then opens lower down."""
+    t = tm(d)
+    f = np.interp(t, [0, 0.07, 0.13, 0.2, d], [210, 95, 80, 230, 150])
+    a = np.interp(t, [0, 0.015, 0.08, 0.12, 0.15, 0.2, d], [0, 1, 0.5, 0.08, 1, 0.7, 0])
+    return (osc(f) + 0.45 * osc(2 * f) + 0.2 * osc(3 * f)) * a + bp(noise(d), 300, 1100) * a * 0.12
+
+
+def rev(points=((0, 48), (0.28, 120), (0.42, 78), (0.75, 175), (1.0, 120)), d=1.0):
+    """An engine revving: a rough pulse train with a growl under it. points are (second, pitch)."""
+    t = tm(d)
+    f = np.interp(t, *zip(*points)) * (1 + 0.012 * lp(noise(d), 30) / 0.05)
+    x = sum(np.sin(2 * np.pi * np.cumsum(f * m) / SR + m) / m**0.75 for m in (0.5, 1, 1.5, 2, 3, 4, 5, 6, 8))
+    x = np.tanh(x * 1.6) + bp(noise(d), 200, 1800) * 0.25 * (0.4 + f / f.max())
+    return lp(x, 3200) * np.interp(t, [0, 0.03, d - 0.12, d], [0, 1, 1, 0]) * np.interp(f, [40, 175], [0.55, 1])
+
+
+def splash(d=1.5):
+    """Something heavy hits the water: slap, body of spray, then drops falling back."""
+    t = tm(d)
+    x = bp(noise(d), 500, 7000) * np.exp(-t * 5) * np.interp(t, [0, 0.01], [0, 1]) + lp(noise(d), 260) * 3 * np.exp(-t * 9)
+    x += bp(noise(d), 1500, 9000) * 0.5 * np.exp(-((t - 0.38) ** 2) / 0.03)
+    for _ in range(26):
+        i, k = int(rng.uniform(0.35, d - 0.12) * SR), tm(0.07)
+        x[i : i + len(k)] += osc(rng.uniform(700, 1700) * (1 + 6 * k)) * np.exp(-k * 60) * rng.uniform(0.1, 0.35)
+    return x * np.interp(t, [d - 0.2, d], [1, 0])
+
+
+def skid(d=1.7):
+    """Tyres sliding sideways: several squeals that wobble against each other, over rubber noise."""
+    t = tm(d)
+    x = np.zeros(len(t))
+    for f0, g in ((1040, 1), (1270, 0.7), (1590, 0.55), (2130, 0.3)):
+        w = lp(noise(d), 14)
+        w = w / np.abs(w).max()
+        x += g * osc(f0 * (1 + 0.07 * w + 0.05 * np.sin(2 * np.pi * 2.3 * t + f0) - 0.12 * t / d))
+    x = np.tanh(1.6 * x) * 0.5 + bp(noise(d), 900, 5200) * 0.35
+    flutter = 0.8 + 0.2 * np.sign(np.sin(2 * np.pi * 31 * t))
+    return lp(x * flutter, 6500) * np.interp(t, [0, 0.03, d - 0.3, d], [0, 1, 0.9, 0])
+
+
+def rock(bars=8, bpm=156):
+    """A heavy rock riff: two distorted guitars, bass and drums. Starts on a crash and loops."""
+    beat = 60 / bpm
+    n = int(SR * beat * 4 * bars)
+    out = np.zeros(n)
+
+    def add(y, t, g, bus=None):
+        bus = out if bus is None else bus
+        i = int(t * SR)
+        y = y[: max(0, n - i)]
+        bus[i : i + len(y)] += y * g
+
+    def string(f, d, mute, seed):
+        """One plucked string (Karplus-Strong)."""
+        k = int(SR / f)
+        r = np.random.default_rng(seed)
+        buf, m = lp(r.uniform(-1, 1, k), 5000), int(SR * d)
+        y, keep = np.empty(m), 0.965 if mute else 0.9975
+        for a in range(0, m, k):
+            y[a : a + k] = buf[: min(k, m - a)]
+            buf = keep * 0.5 * (buf + np.roll(buf, 1))
+        return y * np.interp(np.arange(m) / SR, [0, d - 0.02, d], [1, 1, 0])
+
+    def chord(root, d, mute, seed):
+        return sum(string(hz(root + i) * (1 + 0.0015 * (seed % 3)), d, mute, seed + i) for i in (0, 7, 12))
+
+    # each bar: (start in eighths, length in eighths, note above E, palm muted)
+    a = [(0, 1.5, 0, 0), (1.5, 0.5, 0, 1), (2, 0.5, 0, 1), (2.5, 0.5, 0, 1), (3, 1, 3, 0), (4, 0.5, 0, 1), (4.5, 0.5, 0, 1), (5, 1, 5, 0), (6, 0.5, 0, 1), (6.5, 0.5, 0, 1), (7, 1, 3, 0)]
+    b = [(0, 1.5, 0, 0), (1.5, 0.5, 0, 1), (2, 0.5, 0, 1), (2.5, 0.5, 0, 1), (3, 1, 3, 0), (4, 1, 5, 0), (5, 1, 6, 0), (6, 1, 5, 0), (7, 1, 3, 0)]
+    for side in (0, 1):
+        g = np.zeros(n)
+        for bar in range(bars):
+            for t, d, note, mute in (b if bar % 2 else a):
+                add(chord(40 + note, d * beat / 2 * 0.97, mute, 10 * bar + int(t * 2) + 500 * side), (bar * 4 + t / 2) * beat + 0.007 * side, 1.0, g)
+        g = np.tanh(14 * bp(g, 110, 3800))
+        out += lp(bp(g, 90, 4200), 4300) * 0.42
+    bass = np.zeros(n)
+    for bar in range(bars):
+        for t, d, note, mute in (b if bar % 2 else a):
+            q = tm(d * beat / 2 * 0.95)
+            f = hz(28 + note)
+            add((np.sin(2 * np.pi * f * q) + 0.5 * np.sin(4 * np.pi * f * q) + 0.25 * np.sin(6 * np.pi * f * q)) * np.exp(-q * 2), (bar * 4 + t / 2) * beat, 1, bass)
+    out += np.tanh(bass * 1.5) * 0.4
+    q = tm(0.22)
+    kick = osc(48 + 130 * np.exp(-q * 38)) * np.exp(-q * 14) + bp(noise(0.22), 2000, 5000) * np.exp(-q * 160) * 0.5
+    q = tm(0.2)
+    snare = (osc(185 + 60 * np.exp(-q * 60)) * 0.7 + bp(noise(0.2), 1200, 8000) * 0.8) * np.exp(-q * 19)
+    q = tm(0.05)
+    hat = bp(noise(0.05), 7000, 14000) * np.exp(-q * 70)
+    q = tm(1.6)
+    cym = bp(noise(1.6), 3500, 13000) * np.exp(-q * 2.6)
+    for bar in range(bars):
+        for e in range(8):
+            t = (bar * 4 + e / 2) * beat
+            add(hat, t, 0.5 if e % 2 else 0.8)
+            if e in (0, 3, 4, 7) if bar % 2 else e in (0, 3, 5):
+                add(kick, t, 1.25)
+            if e in (2, 6):
+                add(snare, t, 1.05)
+        if bar % 4 == 0:
+            add(cym, bar * 4 * beat, 0.75)
+    x = np.tanh(out * 0.9)
+    return x / np.sqrt(np.mean(x**2)) * 0.2
+
+
 SOUNDS = dict(
     whoosh_short=lambda: whoosh(0.25),
     whoosh=lambda: whoosh(0.4),
@@ -295,6 +401,13 @@ SOUNDS = dict(
     boom=boom,
     engine=engine,
     puff=puff,
+    gulp=gulp,
+    rev=rev,
+    rev_off=lambda: rev(((0, 90), (0.2, 190), (0.3, 130), (0.75, 230), (1.3, 260)), 1.3),
+    splash=splash,
+    skid=skid,
+    skid_short=lambda: skid(0.6),
+    rock=rock,
 )
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

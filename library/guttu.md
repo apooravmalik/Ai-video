@@ -47,11 +47,11 @@ Read this before writing, voicing or animating any scene with Guttu. The script 
 
 | Line | When |
 |---|---|
-| "Main... expert hoon." | Someone doubts him, or nobody asked |
+| "Main... expert hoon." or "Main ek expert hoon." | **Every episode, once.** Straight after his wrong claim |
 | "Sab plan tha." | Right after a disaster |
 | "Agla sawaal..." | The problem is unsolved and he's bored, or a follow-up question is coming |
 
-Don't force all three into one episode. Each lands best once.
+The expert line is his signature and is in every episode. The other two are optional: use one only when it fits. Each lands best once.
 
 **He never says:** "Sorry" or "Mujhe nahi pata".
 
@@ -83,7 +83,7 @@ Don't force all three into one episode. Each lands best once.
 ## Episode shape
 
 1. **Question:** An odd "what if" or a strange fact.
-2. **Guttu's claim:** One confident, wrong line.
+2. **Guttu's claim:** One confident, wrong line, then "Main... expert hoon."
 3. **Real fact:** The narrator explains what actually happens.
 4. **Experiment:** Guttu tries his idea anyway. The driver usually pays for it.
 5. **Disaster:** Big for everyone else, nothing for Guttu.
@@ -94,6 +94,7 @@ Don't force all three into one episode. Each lands best once.
 - [ ] Is the real fact correct, and is it clear to the viewer?
 - [ ] Is Guttu's conclusion wrong, and is he sure of it?
 - [ ] Is he calmest at the worst moment?
+- [ ] Does he say "Main... expert hoon" once, straight after his wrong claim?
 - [ ] Is each of his lines short?
 - [ ] Does he avoid apologising, panicking and admitting he doesn't know?
 - [ ] Is he trying to help, not hurt?

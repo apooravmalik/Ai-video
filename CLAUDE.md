@@ -41,6 +41,7 @@ episodes/ep01_kabooter/ is the worked example. Open it only when you need one.
 
 ## Working rules
 
+- Guttu says "Main... expert hoon." (or "Main ek expert hoon.") once in every episode, straight after his wrong claim. If a script leaves it out, ask the maker before the build sheet. Don't add it yourself.
 - Guttu's specs are always down over his eyes (`goggles_on()`).
 - The auto driver is always `driver_v2`, also inside an auto (`seat_driver()`). Never use `driver` or `driver_full` in a new episode. See "The driver" in PLAYBOOK.md section 4.
 - Never rebuild a model that is in library/. Load it with `add()`. New models go into the library first, then into the episode.

@@ -3115,3 +3115,343 @@ def sarkari_counter():
     hemi("Bell", (0, 0, 0.04), (0.12, 0.12, 0.10), mat("Bell gold", (0.95, 0.68, 0.18), 0.2, 1), b, (0, 0, 0), 0.01)
     cyl("Bell knob", (0, 0, 0.16), 0.022, 0.05, dark, b)
     return r
+
+
+# ---------- Episode 6: the bhains, the gaaye and the village pond ----------
+def clay(name, blobs, m, par, voxel=0.045, keep=0.35):
+    """One smooth body from overlapping balls [(place, size) or (place, size, rotation)], given from `par`."""
+    parts = [ball("Blob", b[0], b[1], None, rot=b[2] if len(b) > 2 else (0, 0, 0), seg=32) for b in blobs]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in parts:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    if len(parts) > 1:
+        bpy.ops.object.join()
+    o = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    r = o.modifiers.new("r", "REMESH")
+    r.mode, r.voxel_size = "VOXEL", voxel
+    s = o.modifiers.new("s", "SMOOTH")
+    s.factor, s.iterations = 0.6, 14
+    d = o.modifiers.new("d", "DECIMATE")
+    d.ratio = keep
+    bpy.ops.object.convert(target="MESH")
+    o = bpy.context.object
+    o.data.name = name
+    return fin(o, name, m, par)
+
+
+def bovine(P, body, dark, pad, horn, tip, hair, desi):
+    """A toy cow or buffalo. Faces -y, feet at z = 0, about 2.9 tall to the horns and 3.6 long.
+
+    P_body_pivot carries everything except the legs. P_neck_pivot and P_head_pivot nod, P_mouth_pivot opens (turn +x),
+    P_lid0/1_pivot blink, P_ear_L/R_pivot, P_tail_pivot, P_leg_FL/FR/BL/BR_pivot (L is screen left seen from the front).
+    """
+    T = P.title()
+    white, black = mat(T + " eye", (0.97, 0.96, 0.93), 0.15, coat=0.6), mat(T + " pupil", (0.012, 0.01, 0.012), 0.2, coat=0.8)
+    hoof, pink = mat(T + " hoof", (0.045, 0.035, 0.03), 0.45), mat(T + " tongue", (0.85, 0.25, 0.28), 0.4)
+    ear, mouth = mat(T + " ear inner", (0.62, 0.3, 0.28), 0.7), mat(T + " mouth", (0.2, 0.02, 0.03), 0.6)
+    teeth, cord = mat(T + " teeth", (0.95, 0.92, 0.82), 0.3), mat(T + " cord", (0.75, 0.03, 0.03), 0.7)
+    brass = mat(T + " bell", (0.95, 0.62, 0.15), 0.22, 1)
+    udder = mat(T + " udder", (0.8, 0.42, 0.4), 0.55)
+
+    root = empty(P + "_root", (0, 0, 0))
+    b = empty(P + "_body_pivot", (0, 0, 1.38), root)
+    blobs = [
+        ((0, 0.05, 0), (0.7, 1.08, 0.66)), ((0, -0.62, 0.02), (0.6, 0.52, 0.66)), ((0, 0.76, 0.08), (0.62, 0.48, 0.6)),
+        ((0, 0.1, -0.2), (0.66, 0.85, 0.56)), ((0, -0.98, 0.24), (0.4, 0.42, 0.44)),
+        ((-0.36, -0.68, -0.3), (0.25, 0.28, 0.38)), ((0.36, -0.68, -0.3), (0.25, 0.28, 0.38)),
+        ((-0.38, 0.78, -0.24), (0.27, 0.34, 0.42)), ((0.38, 0.78, -0.24), (0.27, 0.34, 0.42)),
+    ]  # fmt: skip
+    if desi:
+        blobs += [((0, -0.52, 0.66), (0.24, 0.34, 0.3)), ((0, -1.05, -0.2), (0.12, 0.36, 0.42))]
+    clay(T + " body", blobs, body, b)
+    if desi:  # brown patches that follow the hide
+        for n, (c, s) in enumerate([((0.45, 0.25, 0.28), (0.36, 0.42, 0.34)), ((-0.47, -0.3, 0.2), (0.34, 0.36, 0.38)), ((-0.42, 0.72, 0.3), (0.34, 0.34, 0.3)), ((0.44, -0.6, -0.05), (0.3, 0.26, 0.3))]):
+            ball(f"{T} patch", c, s, dark, b)
+    ball(T + " udder", (0, 0.42, -0.72), (0.27, 0.3, 0.17), udder, b)
+    for x in (-0.11, 0.11):
+        for y in (0.32, 0.52):
+            ball(T + " teat", (x, y, -0.88), (0.038, 0.038, 0.075), udder, b, seg=16)
+
+    # ---- neck, collar and bell
+    n = empty(P + "_neck_pivot", (0, -0.98, 0.3), b)
+    clay(T + " neck", [((0, 0, 0), (0.4, 0.42, 0.42)), ((0, -0.24, 0.14), (0.35, 0.4, 0.37)), ((0, -0.45, 0.26), (0.32, 0.34, 0.33))], body, n)
+    tor(T + " cord", (0, -0.2, 0.1), 0.385, 0.04, cord, n, (R(62), 0, 0), (1, 1.06, 1))
+    ball(T + " bell top", (0, -0.42, -0.3), (0.09, 0.09, 0.07), brass, n)
+    cyl(T + " bell", (0, -0.42, -0.4), 0.13, 0.17, brass, n, bev=0.02, r2=0.085)
+    ball(T + " bell tongue", (0, -0.42, -0.5), 0.045, black, n, seg=16)
+
+    # ---- head
+    h = empty(P + "_head_pivot", (0, -0.42, 0.3), n)
+    clay(T + " head", [
+        ((0, -0.18, 0.14), (0.45, 0.42, 0.42)), ((0, -0.42, 0.06), (0.38, 0.4, 0.33)), ((0, -0.7, -0.02), (0.33, 0.33, 0.24)),
+        ((-0.25, -0.36, 0.3), (0.2, 0.2, 0.17)), ((0.25, -0.36, 0.3), (0.2, 0.2, 0.17)), ((0, 0.0, 0.42), (0.3, 0.2, 0.16)),
+    ], body, h, 0.035, 0.45)  # fmt: skip
+    if desi:
+        ball(T + " blaze", (0, -0.42, 0.28), (0.13, 0.3, 0.16), dark, h)
+    ball(T + " muzzle", (0, -0.86, 0.0), (0.34, 0.24, 0.225), pad, h, seg=64)
+    for s in (-1, 1):
+        k = 0 if s < 0 else 1
+        side = "L" if s < 0 else "R"
+        ball(T + " nostril rim", (s * 0.14, -1.055, 0.075), (0.085, 0.05, 0.075), pad, h, (0, R(s * 20), 0))
+        ball(T + " nostril", (s * 0.145, -1.09, 0.075), (0.05, 0.03, 0.045), black, h, (0, R(s * 20), 0), 24)
+        c, r = Vector((s * 0.235, -0.5, 0.36)), 0.185
+        ball(T + " eyeball", c, r, white, h)
+        way = Vector((s * 0.12, -1, -0.05)).normalized()
+        ball(f"{P}_pupil{k}", c + way * r * 0.95, (0.078, 0.085, 0.022), black, h, way.to_track_quat("Z", "Y").to_euler())
+        ball(f"{P}_glint{k}", c + way * r * 1.06 + Vector((-0.03, 0, 0.04)), 0.019, white, h, seg=16)
+        lid = empty(f"{P}_lid{k}_pivot", c, h, (R(-10), R(s * -7), 0))
+        hemi(f"{T} eyelid", (0, 0, 0), r * 1.1, body if not desi else dark, lid, (0, 0, 0), 0.02)
+        for q in (-1, 0, 1):  # lashes
+            a = Vector((s * 0.05 + q * 0.09, -0.2, 0.012))
+            taper(T + " lash", [a * 0.96, a * 1.12 + Vector((q * 0.012, 0, 0.012)), a * 1.26 + Vector((q * 0.03, 0, 0.05)), a * 1.28 + Vector((q * 0.032, 0, 0.056))], [0.014, 0.013, 0.009, 0.004], black, lid)
+        e = empty(f"{P}_ear_{side}_pivot", (s * 0.4, -0.02, 0.24), h, (0, R(s * (14 if not desi else 24)), 0))
+        ball(T + " ear", (s * 0.24, 0, 0), (0.27, 0.07, 0.14), body if not desi else dark, e)
+        ball(T + " ear inside", (s * 0.25, -0.045, -0.005), (0.19, 0.045, 0.085), ear, e)
+        if desi:
+            pts = [(s * 0.17, 0.0, 0.46), (s * 0.27, 0.01, 0.64), (s * 0.33, -0.02, 0.82), (s * 0.27, -0.06, 0.98), (s * 0.25, -0.07, 1.02)]
+            rad = [0.1, 0.09, 0.065, 0.035, 0.01]
+        else:  # wide, swept back and curled up: the bhains outline
+            pts = [(s * 0.2, 0.02, 0.44), (s * 0.5, 0.08, 0.56), (s * 0.84, 0.2, 0.6), (s * 1.04, 0.3, 0.84), (s * 0.9, 0.28, 1.12), (s * 0.68, 0.2, 1.2), (s * 0.63, 0.18, 1.2)]
+            rad = [0.15, 0.145, 0.12, 0.095, 0.065, 0.03, 0.01]
+        taper(f"{P}_horn{k}", pts, rad, horn, h)
+        if not desi:
+            for t, rr in ((0.25, 0.152), (0.45, 0.148)):
+                p0 = Vector(pts[0]).lerp(Vector(pts[1]), t + 0.25)
+                tor(T + " horn ring", p0, rr, 0.016, tip, h, Vector((s * 0.95, 0.15, 0.3)).to_track_quat("Z", "Y").to_euler())
+    for i in range(7):  # fringe between the horns
+        x = (i - 3) * 0.062
+        taper(T + " fringe", [(x * 0.7, 0.02, 0.56), (x, -0.13, 0.62), (x * 1.35, -0.25, 0.54), (x * 1.5, -0.3, 0.44 + 0.03 * (i % 2))], [0.05, 0.065, 0.05, 0.012], hair, h)
+
+    # ---- mouth: a jaw on a hinge
+    ball(T + " mouth roof", (0, -0.78, -0.12), (0.25, 0.26, 0.09), mouth, h)
+    j = empty(P + "_mouth_pivot", (0, -0.42, -0.14), h)
+    ball(T + " jaw", (0, -0.32, -0.08), (0.265, 0.34, 0.115), pad, j)
+    ball(T + " jaw inside", (0, -0.33, -0.015), (0.225, 0.29, 0.07), mouth, j)
+    ball(T + " tongue", (0, -0.36, 0.02), (0.14, 0.24, 0.045), pink, j)
+    for x in (-0.065, 0.065):
+        box(T + " tooth", (x, -0.59, 0.045), (0.11, 0.05, 0.1), teeth, j, bev=0.02)
+
+    # ---- tail and legs
+    t = empty(P + "_tail_pivot", (0, 1.2, 0.36), b)
+    taper(T + " tail", [(0, -0.06, 0), (0, 0.12, 0.02), (0, 0.24, -0.25), (0, 0.24, -0.7), (0, 0.27, -0.95)], [0.07, 0.06, 0.045, 0.036, 0.03], body, t)
+    clay(T + " tail tuft", [((0, 0.27, -1.0), (0.075, 0.075, 0.13)), ((0, 0.29, -1.15), (0.055, 0.055, 0.12))], hair, t, 0.03)
+    for y, a in ((-0.68, "F"), (0.78, "B")):
+        for s in (-1, 1):
+            g = empty(f"{P}_leg_{a}{'L' if s < 0 else 'R'}_pivot", (s * 0.37, y, 0.98), root)
+            clay(T + " leg", [((0, 0, 0), (0.24, 0.27, 0.3)), ((0, 0, -0.25), (0.19, 0.2, 0.3)), ((0, 0, -0.5), (0.165, 0.17, 0.26)), ((0, 0, -0.7), (0.165, 0.17, 0.16))], body, g)
+            cyl(T + " hoof", (0, -0.02, -0.89), 0.2, 0.18, hoof, g, bev=0.035, r2=0.17)
+            box(T + " hoof split", (0, -0.2, -0.9), (0.025, 0.06, 0.17), black, g, bev=0.005)
+    return root
+
+
+def bhains():
+    """The bhains (water buffalo): slate black, wide curled horns, half-shut bored eyes. See bovine()."""
+    return bovine(
+        "BHAINS",
+        mat("Bhains hide", (0.052, 0.056, 0.078), 0.42, sheen=0.3, coat=0.25),
+        None,
+        mat("Bhains muzzle", (0.2, 0.17, 0.2), 0.35, coat=0.4),
+        mat("Bhains horn", (0.11, 0.1, 0.1), 0.32, coat=0.5),
+        mat("Bhains horn ring", (0.2, 0.18, 0.17), 0.4),
+        mat("Bhains hair", (0.028, 0.02, 0.02), 0.7),
+        False,
+    )
+
+
+def gaaye():
+    """The gaaye (desi cow): cream with brown patches, hump, dewlap and short upright horns. See bovine()."""
+    return bovine(
+        "GAAYE",
+        mat("Gaaye hide", (0.93, 0.84, 0.7), 0.6, sheen=0.3),
+        mat("Gaaye brown", (0.42, 0.17, 0.07), 0.6, sheen=0.3),
+        mat("Gaaye muzzle", (0.88, 0.52, 0.45), 0.4, coat=0.3),
+        mat("Gaaye horn", (0.62, 0.5, 0.36), 0.35, coat=0.4),
+        mat("Gaaye horn ring", (0.45, 0.35, 0.25), 0.4),
+        mat("Gaaye hair", (0.3, 0.12, 0.05), 0.75),
+        True,
+    )
+
+
+def tyre():
+    """A tyre with a shiny five-spoke rim, radius 0.42. Rolls about x: turn TYRE_root on x. Rim faces +x and -x."""
+    rb, st, gr = mat("Tyre rubber", (0.022, 0.022, 0.026), 0.75), mat("Tyre rim", (0.85, 0.86, 0.9), 0.14, 1), mat("Tyre groove", (0.06, 0.06, 0.068), 0.8)
+    yl = mat("Tyre cap", (1, 0.62, 0.02), 0.3, coat=0.6)
+    r = empty("TYRE_root", (0, 0, 0))
+    q = (0, R(90), 0)
+    tor("Tyre body", (0, 0, 0), 0.315, 0.115, rb, r, q, (1, 1, 1.12))
+    for i in range(26):
+        a = i * math.tau / 26
+        box("Tyre tread", (0, 0.424 * math.cos(a), 0.424 * math.sin(a)), (0.2, 0.07, 0.03), gr, r, (a - R(90), 0, 0), 0.012)
+    cyl("Tyre barrel", (0, 0, 0), 0.215, 0.15, gr, r, q, bev=0)
+    tor("Tyre rim ring", (0.085, 0, 0), 0.212, 0.022, st, r, q)
+    tor("Tyre rim ring", (-0.085, 0, 0), 0.212, 0.022, st, r, q)
+    for s in (-1, 1):
+        for i in range(5):
+            a = i * math.tau / 5
+            box("Tyre spoke", (s * 0.088, 0.115 * math.cos(a), 0.115 * math.sin(a)), (0.028, 0.2, 0.062), st, r, (a, 0, 0), 0.012)
+        cyl("Tyre hub", (s * 0.1, 0, 0), 0.062, 0.03, yl, r, q, bev=0.01)
+    return r
+
+
+def gajar():
+    """A fat orange gajar, point down at z = 0, about 1.5 tall with its leaves."""
+    o, g, ln = mat("Gajar orange", (1, 0.27, 0.015), 0.38, coat=0.4), mat("Gajar leaf", (0.1, 0.45, 0.06), 0.6), mat("Gajar line", (0.75, 0.15, 0.01), 0.5)
+    r = empty("GAJAR_root", (0, 0, 0))
+    rings = [(0, 0.012), (0.03, 0.035), (0.2, 0.095), (0.45, 0.165), (0.7, 0.215), (0.88, 0.235), (0.97, 0.21), (1.0, 0.13)]
+    turned("Gajar body", [(z, w, w, 0) for z, w in rings], o, r, 32)
+    for i, (z, w) in enumerate([(0.3, 0.13), (0.46, 0.172), (0.62, 0.2), (0.78, 0.228)]):
+        a = R(-90 + (-30, 25, -10, 35)[i])
+        taper("Gajar line", [(w * math.cos(a + k), w * math.sin(a + k), z) for k in (-0.45, -0.15, 0.15, 0.45)], [0.003, 0.012, 0.012, 0.003], ln, r)
+    for i in range(7):
+        a = i * math.tau / 7
+        k = 0.1 + 0.05 * (i % 2)
+        x, y = math.cos(a), math.sin(a)
+        taper("Gajar leaf", [(0, 0, 0.98), (x * k * 0.5, y * k * 0.5, 1.15), (x * k * 1.5, y * k * 1.5, 1.33), (x * k * 2.3, y * k * 2.3, 1.45 - 0.05 * (i % 2)), (x * k * 2.5, y * k * 2.5, 1.46)], [0.03, 0.03, 0.055, 0.035, 0.006], g, r)
+    return r
+
+
+def milk_glass():
+    """A steel-rimmed glass of milk, 1.2 tall. Fill it: MILK_level_pivot scale z 0.02 to 1. Colour: the material "Milk"."""
+    gl = mat("Milk glass", (0.8, 0.94, 1), 0.05, coat=1)
+    gl.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.2
+    rim, milk = mat("Milk glass rim", (0.88, 0.95, 1), 0.12, coat=1), mat("Milk", (0.97, 0.95, 0.9), 0.35, coat=0.3)
+    r = empty("GLASS_root", (0, 0, 0))
+    cyl("Glass wall", (0, 0, 0.62), 0.37, 1.18, gl, r, bev=0.03, r2=0.46)
+    tor("Glass lip", (0, 0, 1.2), 0.455, 0.024, rim, r)
+    tor("Glass foot", (0, 0, 0.04), 0.36, 0.034, rim, r)
+    p = empty("MILK_level_pivot", (0, 0, 0.08), r)
+    cyl("Milk body", (0, 0, 0.475), 0.335, 0.95, milk, p, bev=0.015, r2=0.41)
+    return r
+
+
+def no_parking():
+    """A village NO PARKING board on a post, 2.3 tall, facing -y."""
+    red, wh, wood = mat("Board red", (0.75, 0.02, 0.025), 0.45, coat=0.3), mat("Board white", (0.97, 0.95, 0.88), 0.5), mat("Board post", (0.4, 0.2, 0.08), 0.75)
+    ink = mat("Board ink", (0.02, 0.02, 0.03), 0.6)
+    r = empty("BOARD_root", (0, 0, 0))
+    cyl("Board post", (0, 0.06, 0.8), 0.06, 2.2, wood, r)
+    p = empty("BOARD_plate_pivot", (0, 0, 1.62), r, (0, R(-3), 0))
+    box("Board edge", (0, 0, 0), (1.62, 0.07, 1.0), red, p, bev=0.05)
+    box("Board plate", (0, -0.02, 0), (1.48, 0.07, 0.86), wh, p, bev=0.04)
+    txt("Board text top", "NO", (0, -0.062, 0.2), 0.42, red, p, ex=0.008, bev=0.003)
+    txt("Board text bottom", "PARKING", (0, -0.062, -0.19), 0.34, ink, p, ex=0.008, bev=0.003)
+    return r
+
+
+POND = (6.6, 1.2, 4.0, 3.0)  # centre x, y and half widths of the water in village_pond
+
+
+def village_pond():
+    """A village green with a pond on the right. Ground z = 0, water z = -0.16, pond floor -1.9. See POND for its place."""
+    old = set(bpy.data.objects)
+    random.seed(11)
+    px, py, ax, ay = POND
+    grass, mud, bed = mat("Grass", (0.2, 0.46, 0.07), 0.95), mat("Pond mud", (0.36, 0.2, 0.09), 0.9), mat("Pond bed", (0.12, 0.09, 0.05), 1)
+    water = mat("Water", (0.03, 0.34, 0.42), 0.06, coat=1)
+    lite, deep = mat("Grass light", (0.36, 0.62, 0.1), 0.9), mat("Grass deep", (0.11, 0.34, 0.05), 0.9)
+
+    def rad(x, y):
+        return math.hypot((x - px) / ax, (y - py) / ay)
+
+    # green, with a hole where the bank goes
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=170, y_subdivisions=150, size=1, location=(0, 0, 0))
+    g = bpy.context.object
+    bm = bmesh.new()
+    bm.from_mesh(g.data)
+    for v in bm.verts:
+        v.co = (v.co.x * 68, v.co.y * 60 + 14, 0)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if rad(v.co.x, v.co.y) < 1.1], context="VERTS")
+    bm.to_mesh(g.data)
+    bm.free()
+    fin(g, "Green", grass)
+    seg = 96
+    for n, prof, m in [
+        ("Bank grass", [(1.34, 0.004), (1.2, 0.03), (1.12, 0.05), (1.07, 0.03)], grass),
+        ("Bank mud", [(1.07, 0.03), (1.03, -0.03), (0.98, -0.16), (0.9, -0.45), (0.75, -1.2), (0.6, -1.9)], mud),
+        ("Pond bed", [(0.6, -1.9), (0.001, -1.95)], bed),
+    ]:
+        v = [(px + ax * k * math.cos(i * math.tau / seg), py + ay * k * math.sin(i * math.tau / seg), z) for k, z in prof for i in range(seg)]
+        f = [(i * seg + a, (i + 1) * seg + a, (i + 1) * seg + (a + 1) % seg, i * seg + (a + 1) % seg) for i in range(len(prof) - 1) for a in range(seg)]
+        me = bpy.data.meshes.new(n)
+        me.from_pydata(v, [], [tuple(reversed(q)) for q in f])
+        o = bpy.data.objects.new(n, me)
+        bpy.context.collection.objects.link(o)
+        fin(o, n, m)
+    w = cyl("Water", (px, py, -0.17), 1, 0.02, water, bev=0)
+    w.scale = (ax * 1.0, ay * 1.0, 1)
+
+    # grass blades: one mesh per colour
+    for m, count, lo, hi in ((lite, 2600, 0.1, 0.2), (deep, 2200, 0.09, 0.18)):
+        v, f = [], []
+        while len(f) < count * 4:
+            y = random.uniform(-9, 11)
+            x = random.uniform(-9, 17)
+            if rad(x, y) < 1.12:
+                continue
+            for _ in range(4):
+                a, h, q = random.uniform(0, math.tau), random.uniform(lo, hi), len(v)
+                cx, cy, t = x + random.uniform(-0.07, 0.07), y + random.uniform(-0.07, 0.07), random.uniform(-0.07, 0.07)
+                dx, dy = math.cos(a) * 0.022, math.sin(a) * 0.022
+                v += [(cx - dx, cy - dy, -0.01), (cx + dx, cy + dy, -0.01), (cx + t, cy + t * 0.6, h)]
+                f.append((q, q + 1, q + 2))
+        me = bpy.data.meshes.new("Blades")
+        me.from_pydata(v, [], f)
+        o = bpy.data.objects.new("Blades", me)
+        bpy.context.collection.objects.link(o)
+        fin(o, "Blades", m, smooth=False)
+    # flowers, stones and lily pads
+    petal, eye = [mat("Petal a", (1, 0.85, 0.2), 0.6), mat("Petal b", (1, 0.45, 0.62), 0.6), mat("Petal c", (0.97, 0.96, 0.95), 0.6)], mat("Petal eye", (0.95, 0.5, 0.05), 0.7)
+    for i in range(46):
+        x, y = random.uniform(-6, 13), random.uniform(1.8, 9.5)
+        if rad(x, y) < 1.15 or (abs(x) < 2.4 and y < 3):
+            continue
+        for k in range(5):
+            ball("Flower", (x + 0.06 * math.cos(k * 1.257), y + 0.03 * math.sin(k * 1.257), 0.2 + 0.06 * math.sin(k * 1.257)), 0.045, petal[i % 3], seg=8)
+        ball("Flower eye", (x, y - 0.03, 0.2), 0.035, eye, seg=8)
+    stone = mat("Stone", (0.55, 0.53, 0.5), 0.8)
+    for i in range(22):
+        a = random.uniform(0, math.tau)
+        k = random.uniform(1.06, 1.13)
+        s = random.uniform(0.1, 0.24)
+        ball("Stone", (px + ax * k * math.cos(a), py + ay * k * math.sin(a), s * 0.25), (s * 1.3, s, s * 0.75), stone, rot=(0, 0, a), seg=16)
+    pad, lotus = mat("Lily pad", (0.07, 0.38, 0.12), 0.45, coat=0.3), mat("Lotus", (1, 0.42, 0.62), 0.45)
+    for x, y, s in ((8.6, 3.0, 0.42), (9.2, 2.3, 0.32), (4.6, 3.1, 0.34), (8.9, -0.4, 0.36), (6.9, 3.6, 0.3)):
+        cyl("Pad", (x, y, -0.145), s, 0.025, pad, bev=0)
+    for x, y in ((8.6, 3.0), (4.6, 3.1)):
+        for ring, (n, tilt, L) in enumerate(((7, 62, 0.17), (5, 32, 0.17))):
+            for k in range(n):
+                a = k * math.tau / n + ring * 0.4
+                d = Vector((math.cos(a) * math.sin(R(tilt)), math.sin(a) * math.sin(R(tilt)), math.cos(R(tilt))))
+                ball("Lotus petal", Vector((x, y, -0.1)) + d * L * 0.8, (0.06, 0.03, L), lotus, rot=d.to_track_quat("Z", "Y").to_euler(), seg=12)
+        ball("Lotus eye", (x, y, -0.04), 0.06, eye, seg=12)
+
+    # huts, trees, haystack, hills
+    wall = [mat("Hut wall a", (0.93, 0.6, 0.32), 0.9), mat("Hut wall b", (0.32, 0.62, 0.78), 0.9), mat("Hut wall c", (0.95, 0.78, 0.5), 0.9)]
+    thatch, thatch2, door, white = mat("Thatch", (0.72, 0.48, 0.17), 0.95), mat("Thatch dark", (0.52, 0.32, 0.1), 0.95), mat("Hut door", (0.1, 0.32, 0.3), 0.6), mat("Hut white", (0.97, 0.94, 0.88), 0.8)
+    for i, (x, y, s) in enumerate(((-4.6, 11.5, 1.25), (1.4, 13.5, 1.15), (7.4, 11.8, 1.3), (13.2, 13, 1.2), (-10.5, 14, 1.3))):
+        cyl("Hut wall", (x, y, 0.95 * s), 1.5 * s, 1.9 * s, wall[i % 3], bev=0.06)
+        cyl("Hut band", (x, y, 0.22 * s), 1.53 * s, 0.44 * s, white, bev=0.03)
+        cyl("Hut roof", (x, y, 2.5 * s), 2.15 * s, 1.5 * s, thatch, bev=0.05, r2=0.12 * s)
+        tor("Hut eave", (x, y, 1.78 * s), 2.08 * s, 0.1 * s, thatch2)
+        tor("Hut roof ring", (x, y, 2.45 * s), 1.18 * s, 0.05 * s, thatch2)
+        ball("Hut knot", (x, y, 3.28 * s), 0.2 * s, thatch2)
+        box("Hut door", (x, y - 1.47 * s, 0.68 * s), (0.62 * s, 0.14, 1.2 * s), door, bev=0.04)
+        for sx in (-1, 1):
+            box("Hut window", (x + sx * 0.92 * s, y - 1.16 * s, 1.1 * s), (0.34 * s, 0.14, 0.36 * s), door, rot=(0, 0, R(sx * 38)), bev=0.03)
+        for k in range(7):
+            ball("Hut dot", (x - 0.6 * s + k * 0.2 * s, y - 1.5 * s + abs(k - 3) * 0.028 * s, 1.52 * s), 0.05 * s, white, seg=12)
+    bark, leaf = mat("Bark", (0.3, 0.16, 0.08), 0.9), [mat("Leaves a", (0.08, 0.36, 0.07), 0.9), mat("Leaves b", (0.17, 0.47, 0.09), 0.9)]
+    for x, y, s in ((-7.6, 9.5, 1.1), (4.3, 15.5, 1.35), (10.8, 9.8, 1.0), (-1.9, 16, 1.4), (17, 10, 1.3)):
+        taper("Trunk", [(x, y, 0), (x + 0.1, y, 1.2 * s), (x - 0.05, y, 2.4 * s), (x, y, 3 * s)], [0.3 * s, 0.22 * s, 0.18 * s, 0.14 * s], bark, None)
+        clay("Crown", [((x + a * s, y + b * s, c * s), q * s) for a, b, c, q in ((0, 0, 4.0, 1.25), (-0.95, 0.1, 3.5, 0.9), (0.95, 0, 3.45, 0.95), (0.35, -0.3, 4.6, 0.85), (-0.5, -0.2, 4.5, 0.8))], leaf[int(x) % 2], None, 0.16, 0.6)
+    hay = mat("Hay", (0.86, 0.63, 0.2), 0.95)
+    for x, y, s in ((-2.9, 8.8, 0.85), (15, 8.6, 1)):
+        turned("Haystack", [(0, 1.0 * s, 1.0 * s, y), (0.5 * s, 1.18 * s, 1.18 * s, y), (1.3 * s, 0.9 * s, 0.9 * s, y), (1.9 * s, 0.35 * s, 0.35 * s, y), (2.1 * s, 0.05 * s, 0.05 * s, y)], hay, None).location.x = x
+        cyl("Hay pole", (x, y, 2.2 * s), 0.05, 0.6, bark)
+    hill = [mat("Hill a", (0.27, 0.52, 0.24), 1), mat("Hill b", (0.36, 0.6, 0.32), 1)]
+    for i, (x, w, h) in enumerate(((-22, 12, 5), (-9, 11, 4), (4, 13, 5.5), (17, 11, 4.2), (30, 13, 5.5))):
+        ball("Hill", (x, 40, -0.5), (w, 5, h), hill[i % 2])
+    clouds([(-5, 11), (6.5, 13.5), (0.5, 16.5), (14, 11), (21, 14)], 36, 1.15)
+    return under("VILLAGE_root", old)

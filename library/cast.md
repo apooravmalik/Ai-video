@@ -9,9 +9,11 @@ One voice per character, so they sound the same in every episode. The maker choo
 | Narrator | `narr` | Charon | curious, quick, like sharing a crazy fact with a friend |
 | Guttu | `guttu` | Algenib | smug, lazy, overconfident fake expert, slightly nasal |
 | Auto driver (model: `driver_v2`) | `driver` | Fenrir | panicking auto driver, high-pitched, shouting |
+| Auto driver as the desi farmer (Episode 6, "Gayi bhains paani mein!") | `driver` | Sadachbia | funny desi village farmer, thick rural Haryanvi accent, wailing loudly in comic despair, voice cracking, dragging out the last word |
 
 ## Words that needed a special spelling
 
 | Word | Type this | Avoid |
 |---|---|---|
 | Kaboot-er (should sound close to Uber) | `Kabooter`, with "stretching the oo in the brand name" in the style | `कबूट-अर` |
+| Mercedes Bhainzzz (should rhyme with Benz) | `मर्सिडीज़ भेंज़ज़ज़ज़ज़ज़ज़!!!`, style "screaming at the top of his lungs like a wild rock concert announcer, very fast", then stretch the last zzz | `मर्सिडीज़... भैंज़ज़ज़!` with a slow style |

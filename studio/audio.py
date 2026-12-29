@@ -110,6 +110,12 @@ def mix(ep):
         path = ep.dir / l["file"]
         if not path.exists():
             print(f"  missing voice: {path}")
+            # until it is recorded, move the mouth in time with the captions
+            row = talk[l["shot"]].setdefault(l["who"], [0] * (ep.length[l["shot"]] + 2))
+            for (t0, words), (t1, _) in zip(l["captions"], l["captions"][1:]):
+                for j in range(int(t0 * ep.fps), int((min(t1, t0 + 0.11 * len(words or "")) - 0.06) * ep.fps)):
+                    if words and round(l["at"]) + j < len(row):
+                        row[round(l["at"]) + j] = round(0.15 + 0.75 * abs(np.sin(j * 0.42)), 2)
             continue
         y = sosfilt(butter(2, 80, "high", fs=SR, output="sos"), load(path))
         if l.get("speed", 1) != 1:
@@ -169,7 +175,12 @@ def mix(ep):
     if m.get("sound"):
         own = ep.dir / "sounds" / f"{m['sound']}.wav"
         loop = load(own if own.exists() else SOUNDS / f"{m['sound']}.wav")
-        music = np.resize(loop, n) / np.sqrt(np.mean(loop**2)) * 0.03 * m.get("gain", 1)
+        level = 0.03 * m.get("gain", 1) / np.sqrt(np.mean(loop**2))
+        if "start" in m:  # plays from the loop's first beat at "start", and stops dead at "end"
+            i, j = int(ep.time(m["start"]) * SR), int(ep.time(m["end"]) * SR) if "end" in m else n
+            music[i:j] = np.resize(loop, j - i) * level
+        else:
+            music = np.resize(loop, n) * level
         gate, ramp = np.ones(n), int(0.06 * SR)
         for a, b in m.get("silent", []):
             gate[max(0, int(ep.time(a) * SR)) : int(ep.time(b) * SR)] = 0

@@ -382,6 +382,92 @@
    "FRIES_root"
   ]
  },
+ "bhains": {
+  "kind": "characters",
+  "about": "The bhains (water buffalo). Bored half-shut eyes, curled horns, bell. Jaw, neck, head, ears, tail and four legs move. Fits four tyres at x = +-0.62, y = -0.75 / 0.8.",
+  "root": "BHAINS_root",
+  "move_these": [
+   "BHAINS_body_pivot",
+   "BHAINS_ear_L_pivot",
+   "BHAINS_ear_R_pivot",
+   "BHAINS_head_pivot",
+   "BHAINS_leg_BL_pivot",
+   "BHAINS_leg_BR_pivot",
+   "BHAINS_leg_FL_pivot",
+   "BHAINS_leg_FR_pivot",
+   "BHAINS_lid0_pivot",
+   "BHAINS_lid1_pivot",
+   "BHAINS_mouth_pivot",
+   "BHAINS_neck_pivot",
+   "BHAINS_root",
+   "BHAINS_tail_pivot"
+  ]
+ },
+ "gaaye": {
+  "kind": "characters",
+  "about": "The gaaye (desi cow): cream and brown, hump, short horns, bell. Same moving parts as the bhains.",
+  "root": "GAAYE_root",
+  "move_these": [
+   "GAAYE_body_pivot",
+   "GAAYE_ear_L_pivot",
+   "GAAYE_ear_R_pivot",
+   "GAAYE_head_pivot",
+   "GAAYE_leg_BL_pivot",
+   "GAAYE_leg_BR_pivot",
+   "GAAYE_leg_FL_pivot",
+   "GAAYE_leg_FR_pivot",
+   "GAAYE_lid0_pivot",
+   "GAAYE_lid1_pivot",
+   "GAAYE_mouth_pivot",
+   "GAAYE_neck_pivot",
+   "GAAYE_root",
+   "GAAYE_tail_pivot"
+  ]
+ },
+ "tyre": {
+  "kind": "props",
+  "about": "Tyre with a shiny rim, radius 0.42, rolls about x.",
+  "root": "TYRE_root",
+  "move_these": [
+   "TYRE_root"
+  ]
+ },
+ "gajar": {
+  "kind": "props",
+  "about": "Fat gajar standing on its point, 1.5 tall with leaves.",
+  "root": "GAJAR_root",
+  "move_these": [
+   "GAJAR_root"
+  ]
+ },
+ "milk_glass": {
+  "kind": "props",
+  "about": "Glass of milk, 1.2 tall. Fill with MILK_level_pivot scale z 0.02 to 1; recolour the material 'Milk'.",
+  "root": "GLASS_root",
+  "move_these": [
+   "GLASS_root",
+   "MILK_level_pivot"
+  ]
+ },
+ "no_parking": {
+  "kind": "props",
+  "about": "Village NO PARKING board on a post, 2.3 tall.",
+  "root": "BOARD_root",
+  "move_these": [
+   "BOARD_plate_pivot",
+   "BOARD_root",
+   "Board text bottom",
+   "Board text top"
+  ]
+ },
+ "village_pond": {
+  "kind": "sets",
+  "about": "Village green with huts, trees and a real, deep pond on the right (water z = -0.16, x 2.6 to 10.6, y -1.8 to 4.2).",
+  "root": "VILLAGE_root",
+  "move_these": [
+   "VILLAGE_root"
+  ]
+ },
  "billi": {
   "kind": "characters",
   "about": "Bored cream cat with a charcoal patch. Blinks, licks, gulps (three throat lumps), balloons, and pops in a gold chain, shades, top hat and gold teeth with billi_bling().",

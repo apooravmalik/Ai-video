@@ -12,14 +12,14 @@
      0
     ],
     [
-     84,
-     84
+     72,
+     72
     ]
    ],
    "acting": {
     "blink": [
-     30,
-     62
+     34,
+     64
     ],
     "close": {
      "billi": 1.35
@@ -43,8 +43,8 @@
     "mood": "smug",
     "waving": 0.001,
     "blink": [
-     22,
-     58
+     30,
+     66
     ],
     "close": {
      "billi": 1.35
@@ -61,8 +61,12 @@
      0
     ],
     [
-     108,
-     108
+     61,
+     54
+    ],
+    [
+     88,
+     84
     ]
    ],
    "acting": {
@@ -85,14 +89,14 @@
      0
     ],
     [
-     78,
-     78
+     64,
+     64
     ]
    ],
    "acting": {
     "blink": [
-     36,
-     60
+     34,
+     52
     ],
     "close": {
      "billi": 1.35
@@ -108,7 +112,7 @@
      0
     ],
     [
-     98,
+     88,
      98
     ]
    ],
@@ -117,7 +121,7 @@
     "waving": 0.001,
     "blink": [
      10,
-     88
+     82
     ],
     "close": {
      "billi": 1.35,
@@ -178,7 +182,11 @@
      0
     ],
     [
-     48,
+     16,
+     16
+    ],
+    [
+     60,
      48
     ]
    ],
@@ -282,19 +290,19 @@
    "text": "Billi ko rasgulla meetha lagega?",
    "captions": [
     [
-     0,
+     0.12,
      "*Billi* ko"
     ],
     [
-     0.7,
+     0.78,
      "rasgulla"
     ],
     [
-     1.35,
+     1.4,
      "*meetha* lagega?"
     ],
     [
-     2.6,
+     2.4,
      null
     ]
    ]
@@ -316,11 +324,11 @@
      "Main..."
     ],
     [
-     1.45,
+     1.58,
      "*expert* hoon."
     ],
     [
-     2.35,
+     2.45,
      null
     ]
    ]
@@ -339,23 +347,23 @@
      "*Nahi!*"
     ],
     [
-     0.6,
+     0.55,
      "Uska meetha"
     ],
     [
-     1.2,
+     1.15,
      "pakadne wala"
     ],
     [
-     1.85,
+     1.88,
      "*gene* hi"
     ],
     [
-     2.35,
+     2.2,
      "*toota* hua hai."
     ],
     [
-     3.7,
+     2.95,
      null
     ]
    ]
@@ -374,15 +382,15 @@
      "Uske liye"
     ],
     [
-     0.65,
+     0.64,
      "ye bas"
     ],
     [
-     1.25,
+     0.97,
      "*geela paneer* hai."
     ],
     [
-     2.6,
+     2.0,
      null
     ]
    ]
@@ -401,23 +409,23 @@
      "Toh agar billi"
     ],
     [
-     0.85,
+     0.75,
      "*sau crore*"
     ],
     [
-     1.6,
+     1.3,
      "kha jaaye,"
     ],
     [
-     2.2,
+     2.08,
      "toh wo"
     ],
     [
-     2.65,
+     2.35,
      "ban jaayegi..."
     ],
     [
-     3.5,
+     3.1,
      null
     ]
    ]
@@ -426,7 +434,7 @@
    "file": "voice/06.wav",
    "who": "narr",
    "shot": "S6",
-   "at": 0,
+   "at": -7,
    "gain": 1.35,
    "text": "BILLI-ONAIREEEEE!",
    "captions": []
@@ -439,7 +447,7 @@
     0
    ],
    "text": "BILLI-",
-   "seconds": 1.6,
+   "seconds": 2.0,
    "height": 0.595,
    "size": 190,
    "tilt": 4,
@@ -451,7 +459,7 @@
     0
    ],
    "text": "ONAIRE!",
-   "seconds": 0.6,
+   "seconds": 0.625,
    "height": 0.68,
    "size": 190,
    "tilt": 4,
@@ -463,7 +471,7 @@
     18
    ],
    "text": "ONAIREE!",
-   "seconds": 0.16666666666666666,
+   "seconds": 0.22916666666666663,
    "height": 0.68,
    "size": 190,
    "tilt": 4,
@@ -475,7 +483,7 @@
     23
    ],
    "text": "ONAIREEE!",
-   "seconds": 0.16666666666666666,
+   "seconds": 0.22916666666666663,
    "height": 0.68,
    "size": 190,
    "tilt": 4,
@@ -487,7 +495,7 @@
     28
    ],
    "text": "ONAIREEEE!",
-   "seconds": 0.16666666666666666,
+   "seconds": 0.22916666666666674,
    "height": 0.68,
    "size": 190,
    "tilt": 4,
@@ -499,7 +507,7 @@
     33
    ],
    "text": "ONAIREEEEE!",
-   "seconds": 0.5,
+   "seconds": 0.6875,
    "height": 0.68,
    "size": 190,
    "tilt": 4,
@@ -578,7 +586,7 @@
      "S5",
      0
     ],
-    "gain": 0.9
+    "gain": 1.5
    },
    {
     "sound": "music_pop",

@@ -147,6 +147,29 @@ MODELS = {
         (0, 0, 0.28),
         72,
     ),
+    "gupta_uncle": (
+        "characters",
+        M.gupta_uncle,
+        "Gupta uncle, always sitting (hips at z 0.80): bald, white moustache, glasses, vest, checked lungi. Faces: uncle_expression(). Hands: reach().",
+        (-1.6, -11, 2.6),
+        (0, 0, 1.36),
+        96,
+    ),
+    "toilet": ("props", M.toilet, "Plain toilet, closed lid top at z 0.80. TOILET_lid_pivot, TOILET_seat_pivot, TOILET_button_pivot.", (-2.2, -6, 3.0), (0, 0.1, 0.75), 80),
+    "paper_stack": ("props", M.paper_stack, "Stack of folded paper, 1 x 1 x 1. Scale it to any height.", (-1.6, -5, 2.0), (0, 0, 0.5), 80),
+    "moon": ("props", M.moon, "Toy Moon, radius 1.", (0, -8, 0.6), (0, 0, 0), 100),
+    "stars": ("props", M.stars, "Star field at y = 60, for shots with a black sky.", (0, -10, 2), (0, 60, 5), 36),
+    "sarkari_counter": (
+        "props",
+        M.sarkari_counter,
+        "One-window government office, made up. COUNTER_shutter_pivot z: 1.42 shut, 3.14 open. COUNTER_bell_pivot squashes.",
+        (-2.0, -12, 3.0),
+        (0, 0, 2.0),
+        80,
+    ),
+    "bathroom": ("sets", M.bathroom, "Tiny tiled bathroom with a window ledge at (0.95, 1.35, 3.35).", (0, -9, 2.4), (0, 0, 2.3), 42),
+    "gali": ("sets", M.gali, "Narrow Delhi lane with GUPTA NIWAS (roof lifts off: GALI_roof_pivot) and five manhole lids.", (0, -17, 5.5), (0, 0, 2.6), 46),
+    "moon_ground": ("sets", M.moon_ground, "The Moon's surface with craters.", (0, -11, 2.6), (0, 0, 1.4), 40),
     "terrace": ("sets", M.set_terrace, "Rooftop with washing line, buildings and clouds.", (-0.75, -10, 2.6), (0, 0, 2.4), 36),
     "studio": ("sets", M.set_studio, "Grid studio for facts. Any two colours.", (0, -10, 2.4), (0, 0, 2.4), 36),
     "clinic": (
@@ -189,6 +212,8 @@ def build(name, spec=None):
     parts = list(col.objects)
     if name == "guttu":
         lib.expression(lib.Model(root, parts), "smug")
+    if name == "gupta_uncle":
+        lib.uncle_expression(lib.Model(root, parts), "worried")
     if name == "driver_v2":
         lib.driver_expression(lib.Model(root, parts), "panic")
     # a lit camera view, kept outside the model's collection, so the file opens looking right
@@ -202,7 +227,7 @@ def build(name, spec=None):
                 (
                     -1.7
                     if name == "weight"
-                    else -6 if name in ("cloud", "tower", "counter", "phone", "earth_brake", "speedometer", "express_banner") else -0.3 if name == "pigeon" else 0
+                    else -6 if name in ("cloud", "tower", "counter", "phone", "earth_brake", "speedometer", "express_banner", "moon", "stars") else -0.3 if name == "pigeon" else 0
                 ),
             ),
         )

@@ -434,5 +434,101 @@
    "CASH_root",
    "Rupee"
   ]
+ },
+ "gupta_uncle": {
+  "kind": "characters",
+  "about": "Gupta uncle, always sitting (hips at z 0.80): bald, white moustache, glasses, vest, checked lungi. Faces: uncle_expression(). Hands: reach().",
+  "root": "UNCLE_root",
+  "move_these": [
+   "UNCLE_arm_L_pivot",
+   "UNCLE_arm_R_pivot",
+   "UNCLE_body_pivot",
+   "UNCLE_brow0_pivot",
+   "UNCLE_brow1_pivot",
+   "UNCLE_elbow_L_pivot",
+   "UNCLE_elbow_R_pivot",
+   "UNCLE_head_pivot",
+   "UNCLE_lid0_pivot",
+   "UNCLE_lid1_pivot",
+   "UNCLE_mouth_pivot",
+   "UNCLE_root"
+  ]
+ },
+ "toilet": {
+  "kind": "props",
+  "about": "Plain toilet, closed lid top at z 0.80. TOILET_lid_pivot, TOILET_seat_pivot, TOILET_button_pivot.",
+  "root": "TOILET_root",
+  "move_these": [
+   "TOILET_button_pivot",
+   "TOILET_lid_pivot",
+   "TOILET_root",
+   "TOILET_seat_pivot"
+  ]
+ },
+ "paper_stack": {
+  "kind": "props",
+  "about": "Stack of folded paper, 1 x 1 x 1. Scale it to any height.",
+  "root": "STACK_root",
+  "move_these": [
+   "STACK_root"
+  ]
+ },
+ "moon": {
+  "kind": "props",
+  "about": "Toy Moon, radius 1.",
+  "root": "MOON_root",
+  "move_these": [
+   "MOON_root"
+  ]
+ },
+ "stars": {
+  "kind": "props",
+  "about": "Star field at y = 60, for shots with a black sky.",
+  "root": "STARS_root",
+  "move_these": [
+   "STARS_root"
+  ]
+ },
+ "sarkari_counter": {
+  "kind": "props",
+  "about": "One-window government office, made up. COUNTER_shutter_pivot z: 1.42 shut, 3.14 open. COUNTER_bell_pivot squashes.",
+  "root": "OFFICE_root",
+  "move_these": [
+   "COUNTER_bell_pivot",
+   "COUNTER_shutter_pivot",
+   "OFFICE_root",
+   "Sign text"
+  ]
+ },
+ "bathroom": {
+  "kind": "sets",
+  "about": "Tiny tiled bathroom with a window ledge at (0.95, 1.35, 3.35).",
+  "root": "BATHROOM_root",
+  "move_these": [
+   "BATHROOM_root"
+  ]
+ },
+ "gali": {
+  "kind": "sets",
+  "about": "Narrow Delhi lane with GUPTA NIWAS (roof lifts off: GALI_roof_pivot) and five manhole lids.",
+  "root": "GALI_root",
+  "move_these": [
+   "GALI_lid0_pivot",
+   "GALI_lid1_pivot",
+   "GALI_lid2_pivot",
+   "GALI_lid3_pivot",
+   "GALI_lid4_pivot",
+   "GALI_roof_pivot",
+   "GALI_root",
+   "Name"
+  ]
+ },
+ "moon_ground": {
+  "kind": "sets",
+  "about": "The Moon's surface with craters.",
+  "root": "MOONGROUND_root",
+  "move_these": [
+   "MOONGROUND_root"
+  ]
  }
 }

@@ -1,0 +1,255 @@
+[
+ {
+  "id": "n01",
+  "clip": "01",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.68,
+  "shot": "S1",
+  "at": 6,
+  "say": [
+   [
+    "Ek *kagaz* ko",
+    "*42 baar*",
+    "fold karo,"
+   ],
+   [
+    "toh kitna",
+    "mota hoga?"
+   ]
+  ]
+ },
+ {
+  "id": "g02",
+  "clip": "02",
+  "who": "guttu",
+  "height": 0.19,
+  "shot": "S2",
+  "at": 6,
+  "say": [
+   [
+    "Haan...",
+    "*jeb* mein",
+    "aa jaayega."
+   ],
+   [
+    "Main..."
+   ],
+   [
+    "*expert* hoon."
+   ]
+  ]
+ },
+ {
+  "id": "n03",
+  "clip": "03",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.16,
+  "shot": "S3",
+  "at": 4,
+  "say": [
+   [
+    "*Expert ji,*"
+   ],
+   [
+    "har fold par",
+    "motai *double*",
+    "hoti hai."
+   ],
+   [
+    "Ek ka do,"
+   ],
+   [
+    "do ka chaar,"
+   ],
+   [
+    "chaar ka *aath...*"
+   ]
+  ]
+ },
+ {
+  "id": "n04",
+  "clip": "04",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.16,
+  "shot": "S4",
+  "at": 4,
+  "say": [
+   [
+    "Das fold par,"
+   ],
+   [
+    "bas ek",
+    "*mutthi* jitna."
+   ]
+  ]
+ },
+ {
+  "id": "g05",
+  "clip": "05",
+  "who": "guttu",
+  "height": 0.16,
+  "shot": "S4",
+  "at": 80,
+  "say": [
+   [
+    "Dekha?"
+   ],
+   [
+    "*Jeb.*"
+   ]
+  ]
+ },
+ {
+  "id": "n06",
+  "clip": "06",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.66,
+  "shot": "S5",
+  "at": 4,
+  "say": [
+   [
+    "Par *sattaais*",
+    "fold par..."
+   ],
+   [
+    "*Mount Everest*",
+    "se bhi ooncha!"
+   ]
+  ],
+  "pause": 0.3
+ },
+ {
+  "id": "n07",
+  "clip": "07",
+  "who": "narr",
+  "speed": 1.22,
+  "height": 0.64,
+  "shot": "S6",
+  "at": 4,
+  "say": [
+   [
+    "Iktaalees fold par,"
+   ],
+   [
+    "chaand ka",
+    "*aadha raasta*",
+    "paar."
+   ],
+   [
+    "Aur bas",
+    "*ek fold* aur..."
+   ]
+  ],
+  "pause": 0.34
+ },
+ {
+  "id": "n08",
+  "clip": "08",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.18,
+  "shot": "S7",
+  "at": 11,
+  "say": [
+   [
+    "*DOUBLE!*"
+   ],
+   [
+    "Seedha *chaand*",
+    "ke bhi paar!"
+   ]
+  ]
+ },
+ {
+  "id": "n09",
+  "clip": "09",
+  "who": "narr",
+  "speed": 1.13,
+  "height": 0.19,
+  "shot": "S8",
+  "at": 6,
+  "say": [
+   [
+    "Ab rakho",
+    "*jeb* mein."
+   ]
+  ]
+ },
+ {
+  "id": "g10",
+  "clip": "10",
+  "who": "guttu",
+  "height": 0.19,
+  "shot": "S8",
+  "at": 50,
+  "say": [
+   [
+    "*Jeb* ki",
+    "galti hai."
+   ]
+  ]
+ },
+ {
+  "id": "d11",
+  "clip": "11",
+  "who": "driver",
+  "height": 0.19,
+  "shot": "S8B",
+  "at": 22,
+  "say": [
+   [
+    "*Bhaiya!*"
+   ],
+   [
+    "Wo mera",
+    "*permit* ka",
+    "*form* tha!"
+   ]
+  ]
+ },
+ {
+  "id": "g12",
+  "clip": "12",
+  "who": "guttu",
+  "height": 0.19,
+  "shot": "S8B",
+  "at": 98,
+  "say": [
+   [
+    "Toh *upar* jaake",
+    "jama kar do."
+   ]
+  ]
+ },
+ {
+  "id": "g13",
+  "clip": "13",
+  "who": "guttu",
+  "height": 0.19,
+  "shot": "S10",
+  "at": 62,
+  "say": [
+   [
+    "*Photocopy*",
+    "kahan hai?"
+   ]
+  ]
+ },
+ {
+  "id": "g14",
+  "clip": "14",
+  "who": "guttu",
+  "height": 0.19,
+  "shot": "S10C",
+  "at": 8,
+  "say": [
+   [
+    "*Kal* aana."
+   ]
+  ]
+ }
+]

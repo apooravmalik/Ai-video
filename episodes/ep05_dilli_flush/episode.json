@@ -1,0 +1,1164 @@
+{
+ "title": "Poori Dilli ek saath flush kare",
+ "fps": 30,
+ "reel_safe": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Hook",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     105
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     14,
+     44
+    ],
+    "close": {
+     "driver": 2.3
+    }
+   },
+   "shadow": 22
+  },
+  {
+   "id": "S2",
+   "name": "2. Expert",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     124,
+     120
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     30,
+     84
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. Flush",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     115,
+     74
+    ],
+    [
+     132,
+     89
+    ],
+    [
+     152,
+     104
+    ],
+    [
+     160,
+     118
+    ],
+    [
+     203,
+     165
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      118,
+      150,
+      0.1
+     ]
+    ],
+    "blink": [
+     30,
+     70
+    ],
+    "close": {
+     "driver": 2.3
+    }
+   },
+   "shadow": 13
+  },
+  {
+   "id": "S4",
+   "name": "4. Buckets",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     26,
+     30
+    ],
+    [
+     60,
+     74
+    ],
+    [
+     104,
+     112
+    ],
+    [
+     152,
+     150
+    ]
+   ],
+   "acting": {
+    "blink": [
+     22,
+     50
+    ],
+    "close": {
+     "driver": 2.3
+    }
+   },
+   "studio": true
+  },
+  {
+   "id": "S5",
+   "name": "5. Pools",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     52,
+     87
+    ],
+    [
+     92,
+     110
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "shake": [
+     [
+      6,
+      72,
+      0.03
+     ]
+    ]
+   },
+   "studio": true,
+   "shadow": 12
+  },
+  {
+   "id": "S6",
+   "name": "6. Pipes",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     36,
+     72
+    ],
+    [
+     54,
+     100
+    ],
+    [
+     150,
+     200
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      130,
+      200,
+      0.02
+     ]
+    ]
+   },
+   "shadow": 12
+  },
+  {
+   "id": "S7",
+   "name": "7. Gas",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     36,
+     46
+    ],
+    [
+     138,
+     112
+    ],
+    [
+     177,
+     130
+    ],
+    [
+     215,
+     185
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     40,
+     82,
+     110,
+     170
+    ],
+    "close": {
+     "uncle": 1.9
+    }
+   }
+  },
+  {
+   "id": "S8",
+   "name": "8. Boom",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     95
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "shake": [
+     [
+      4,
+      40,
+      0.14
+     ]
+    ]
+   },
+   "shadow": 12
+  },
+  {
+   "id": "S9",
+   "name": "9. Surf",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     30,
+     44
+    ],
+    [
+     80,
+     95
+    ],
+    [
+     128,
+     150
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     30,
+     88
+    ],
+    "close": {
+     "uncle": 1.3
+    }
+   },
+   "shadow": 10
+  }
+ ],
+ "lines": {
+  "n01": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.19,
+   "shot": "S1",
+   "at": 6,
+   "file": "voice/01.wav",
+   "text": "Agar poori Dilli ek saath flush kar de, toh kya hoga?",
+   "captions": [
+    [
+     0.0,
+     "Agar *poori Dilli*"
+    ],
+    [
+     1.14,
+     "ek saath"
+    ],
+    [
+     1.51,
+     "*flush* kar de,"
+    ],
+    [
+     2.02,
+     "toh kya hoga?"
+    ],
+    [
+     2.8,
+     null
+    ]
+   ]
+  },
+  "g02": {
+   "who": "guttu",
+   "height": 0.19,
+   "shot": "S2",
+   "at": 8,
+   "file": "voice/02.wav",
+   "text": "Paani neeche jaayega. Main... expert hoon.",
+   "captions": [
+    [
+     0.02,
+     "Paani *neeche*"
+    ],
+    [
+     1.09,
+     "jaayega."
+    ],
+    [
+     2.33,
+     "Main..."
+    ],
+    [
+     3.13,
+     "*expert* hoon."
+    ],
+    [
+     3.98,
+     null
+    ]
+   ]
+  },
+  "n03": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.19,
+   "shot": "S3",
+   "at": 4,
+   "file": "voice/03.wav",
+   "text": "Theek hai, expert. Do crore log, do crore flush. Teen... do... EK!",
+   "captions": [
+    [
+     0.0,
+     "Theek hai, *expert.*"
+    ],
+    [
+     1.51,
+     "Do crore log,"
+    ],
+    [
+     2.7,
+     "do crore *flush.*"
+    ],
+    [
+     4.27,
+     "*Teen...*"
+    ],
+    [
+     4.91,
+     "*do...*"
+    ],
+    [
+     5.64,
+     "*EK!*"
+    ],
+    [
+     6.12,
+     null
+    ]
+   ]
+  },
+  "n04": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.165,
+   "shot": "S4",
+   "at": 4,
+   "file": "voice/04.wav",
+   "text": "Ek flush mein chhe litre paani. Toh do crore flush matlab... baarah crore litre!",
+   "captions": [
+    [
+     0.02,
+     "Ek flush mein"
+    ],
+    [
+     0.75,
+     "*chhe litre* paani."
+    ],
+    [
+     2.13,
+     "Toh do crore flush"
+    ],
+    [
+     3.14,
+     "matlab..."
+    ],
+    [
+     3.82,
+     "*baarah crore* litre!"
+    ],
+    [
+     5.58,
+     null
+    ]
+   ]
+  },
+  "n05": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.19,
+   "shot": "S5",
+   "at": 4,
+   "file": "voice/05.wav",
+   "text": "Itne paani se pachaas Olympic swimming pool bhar jaayein!",
+   "captions": [
+    [
+     0.0,
+     "Itne paani se"
+    ],
+    [
+     0.99,
+     "*pachaas* Olympic"
+    ],
+    [
+     1.81,
+     "swimming pool"
+    ],
+    [
+     2.44,
+     "bhar jaayein!"
+    ],
+    [
+     3.19,
+     null
+    ]
+   ]
+  },
+  "n06": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.19,
+   "shot": "S6",
+   "at": 4,
+   "file": "voice/06.wav",
+   "text": "Badi pipe toh jhel legi. Par gali ki patli pipe? Jaise poora Rajiv Chowk ek hi gate se nikal raha ho!",
+   "captions": [
+    [
+     0.02,
+     "Badi pipe toh"
+    ],
+    [
+     0.71,
+     "*jhel legi.*"
+    ],
+    [
+     1.15,
+     "Par gali ki"
+    ],
+    [
+     1.72,
+     "*patli pipe?*"
+    ],
+    [
+     2.51,
+     "Jaise poora"
+    ],
+    [
+     2.93,
+     "*Rajiv Chowk*"
+    ],
+    [
+     3.25,
+     "ek hi gate se"
+    ],
+    [
+     3.76,
+     "nikal raha ho!"
+    ],
+    [
+     4.39,
+     null
+    ]
+   ]
+  },
+  "u07": {
+   "who": "uncle",
+   "height": 0.68,
+   "shot": "S7",
+   "at": 36,
+   "file": "voice/07.wav",
+   "text": "Guttu... neeche se awaaz aa rahi hai.",
+   "captions": [
+    [
+     0.04,
+     "Guttu..."
+    ],
+    [
+     0.88,
+     "neeche se"
+    ],
+    [
+     1.67,
+     "*awaaz* aa"
+    ],
+    [
+     2.45,
+     "rahi hai."
+    ],
+    [
+     3.36,
+     null
+    ]
+   ]
+  },
+  "g08": {
+   "who": "guttu",
+   "height": 0.68,
+   "shot": "S7",
+   "at": 140,
+   "file": "voice/08.wav",
+   "text": "Gas hogi.",
+   "captions": [
+    [
+     0.0,
+     "*Gas* hogi."
+    ],
+    [
+     1.35,
+     null
+    ]
+   ]
+  },
+  "u09": {
+   "who": "uncle",
+   "height": 0.66,
+   "shot": "S8",
+   "at": 10,
+   "file": "voice/09.wav",
+   "text": "YE GAS NAHI HAIII!",
+   "captions": [
+    [
+     0.03,
+     "YE GAS"
+    ],
+    [
+     1.22,
+     "*NAHI HAIII!*"
+    ],
+    [
+     3.0,
+     null
+    ]
+   ]
+  },
+  "g10": {
+   "who": "guttu",
+   "height": 0.19,
+   "shot": "S9",
+   "at": 30,
+   "file": "voice/10.wav",
+   "text": "Pressure bahut tha.",
+   "captions": [
+    [
+     0.0,
+     "*Pressure*"
+    ],
+    [
+     0.74,
+     "bahut tha."
+    ],
+    [
+     1.61,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "tracks": [
+   {
+    "sound": "music_loop",
+    "from": [
+     "S1",
+     0
+    ],
+    "to": [
+     "S3",
+     117
+    ],
+    "gain": 0.8
+   },
+   {
+    "sound": "music_loop",
+    "from": [
+     "S4",
+     0
+    ],
+    "to": [
+     "S6",
+     196
+    ],
+    "gain": 0.9
+   },
+   {
+    "sound": "music_pop",
+    "from": [
+     "S8",
+     3
+    ],
+    "to": [
+     "S9",
+     141
+    ],
+    "gain": 1.7,
+    "duck": 0.75
+   }
+  ]
+ },
+ "sounds": [
+  {
+   "sound": "whoosh_big",
+   "at": [
+    "S1",
+    28
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "coo",
+   "at": [
+    "S2",
+    2
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "beep",
+   "at": [
+    "S3",
+    74
+   ],
+   "gain": 0.45
+  },
+  {
+   "sound": "beep",
+   "at": [
+    "S3",
+    89
+   ],
+   "gain": 0.45
+  },
+  {
+   "sound": "beep",
+   "at": [
+    "S3",
+    104
+   ],
+   "gain": 0.45,
+   "pitch": 1.4
+  },
+  {
+   "sound": "button",
+   "at": [
+    "S3",
+    117
+   ],
+   "gain": 1.0
+  },
+  {
+   "sound": "flush",
+   "at": [
+    "S3",
+    118
+   ],
+   "gain": 1.5
+  },
+  {
+   "sound": "button",
+   "at": [
+    "S4",
+    6
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "flush",
+   "at": [
+    "S4",
+    8
+   ],
+   "gain": 0.45,
+   "pitch": 1.25
+  },
+  {
+   "sound": "pour",
+   "at": [
+    "S4",
+    10
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    30
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    74
+   ],
+   "gain": 0.4,
+   "pitch": 1.0
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    78
+   ],
+   "gain": 0.4,
+   "pitch": 1.09
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    82
+   ],
+   "gain": 0.4,
+   "pitch": 1.18
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    86
+   ],
+   "gain": 0.4,
+   "pitch": 1.27
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    90
+   ],
+   "gain": 0.4,
+   "pitch": 1.36
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    94
+   ],
+   "gain": 0.4,
+   "pitch": 1.45
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    98
+   ],
+   "gain": 0.4,
+   "pitch": 1.54
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    102
+   ],
+   "gain": 0.4,
+   "pitch": 1.63
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    106
+   ],
+   "gain": 0.4,
+   "pitch": 1.72
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S4",
+    112
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "plop",
+   "at": [
+    "S5",
+    90
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    6
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    17
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    26
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    33
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    38
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    43
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    47
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    52
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    56
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    60
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    65
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    70
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    75
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    80
+   ],
+   "gain": 0.28,
+   "pitch": 0.7
+  },
+  {
+   "sound": "clank",
+   "at": [
+    "S5",
+    87
+   ],
+   "gain": 0.5,
+   "pitch": 0.7
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S6",
+    8
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "plop",
+   "at": [
+    "S6",
+    6
+   ],
+   "gain": 0.25,
+   "every": [
+    3,
+    0.9
+   ]
+  },
+  {
+   "sound": "whoosh",
+   "at": [
+    "S6",
+    76
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S6",
+    98
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "creak",
+   "at": [
+    "S6",
+    112
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "rumble",
+   "at": [
+    "S6",
+    140
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "gutar_gu",
+   "at": [
+    "S7",
+    6
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "gurgle",
+   "at": [
+    "S7",
+    2
+   ],
+   "gain": 0.75
+  },
+  {
+   "sound": "burst",
+   "at": [
+    "S8",
+    3
+   ],
+   "gain": 1.5
+  },
+  {
+   "sound": "boom",
+   "at": [
+    "S8",
+    4
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S8",
+    16
+   ],
+   "gain": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S8",
+    23
+   ],
+   "gain": 0.8,
+   "pitch": 1.15
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S8",
+    30
+   ],
+   "gain": 0.8,
+   "pitch": 1.3
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S8",
+    37
+   ],
+   "gain": 0.8,
+   "pitch": 1.45
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S8",
+    44
+   ],
+   "gain": 0.8,
+   "pitch": 1.6
+  },
+  {
+   "sound": "pour",
+   "at": [
+    "S8",
+    18
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "pour",
+   "at": [
+    "S8",
+    32
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "pour",
+   "at": [
+    "S8",
+    46
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "wind",
+   "at": [
+    "S9",
+    1
+   ],
+   "gain": 0.3
+  },
+  {
+   "sound": "burst",
+   "at": [
+    "S9",
+    1
+   ],
+   "gain": 0.35,
+   "pitch": 0.8
+  },
+  {
+   "sound": "burst",
+   "at": [
+    "S9",
+    62
+   ],
+   "gain": 0.3,
+   "pitch": 0.75
+  },
+  {
+   "sound": "button",
+   "at": [
+    "S9",
+    140
+   ],
+   "gain": 1.2
+  }
+ ],
+ "hard_stop": [
+  "S9",
+  146
+ ]
+}

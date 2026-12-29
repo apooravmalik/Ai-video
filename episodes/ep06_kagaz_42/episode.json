@@ -1,0 +1,1231 @@
+{
+ "title": "Ek kagaz ko 42 baar fold karo",
+ "fps": 30,
+ "reel_safe": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Hook",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     98,
+     110
+    ]
+   ],
+   "acting": {},
+   "studio": true
+  },
+  {
+   "id": "S2",
+   "name": "2. Jeb",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     50
+    ],
+    [
+     56,
+     88
+    ],
+    [
+     118,
+     125
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     30,
+     104
+    ],
+    "close": {
+     "driver": 1.4
+    }
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. Double",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     78
+    ],
+    [
+     112,
+     104
+    ],
+    [
+     138,
+     132
+    ],
+    [
+     158,
+     180
+    ]
+   ],
+   "acting": {},
+   "studio": true
+  },
+  {
+   "id": "S4",
+   "name": "4. Mutthi",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     44,
+     26
+    ],
+    [
+     56,
+     36
+    ],
+    [
+     62,
+     62
+    ],
+    [
+     80,
+     82
+    ],
+    [
+     128,
+     110
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     100
+    ]
+   },
+   "studio": true
+  },
+  {
+   "id": "S5",
+   "name": "5. Everest",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     52,
+     34
+    ],
+    [
+     66,
+     50
+    ],
+    [
+     90,
+     105
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "shake": [
+     [
+      4,
+      30,
+      0.12
+     ]
+    ]
+   },
+   "shadow": 16
+  },
+  {
+   "id": "S6",
+   "name": "6. Aadha",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     62,
+     40
+    ],
+    [
+     178,
+     145
+    ]
+   ],
+   "acting": {},
+   "shadow": 14,
+   "sky": [
+    0.004,
+    0.006,
+    0.02
+   ]
+  },
+  {
+   "id": "S7",
+   "name": "7. Moon",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     50
+    ],
+    [
+     82,
+     95
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      10,
+      28,
+      0.12
+     ]
+    ]
+   },
+   "shadow": 14,
+   "sky": [
+    0.004,
+    0.006,
+    0.02
+   ]
+  },
+  {
+   "id": "S8",
+   "name": "8. Jeb ki galti",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     48
+    ],
+    [
+     50,
+     62
+    ],
+    [
+     106,
+     115
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     74,
+     104
+    ]
+   }
+  },
+  {
+   "id": "S8B",
+   "name": "8B. Form",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     22,
+     22
+    ],
+    [
+     98,
+     112
+    ],
+    [
+     166,
+     175
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     60,
+     150
+    ],
+    "close": {
+     "driver": 2.7
+    }
+   }
+  },
+  {
+   "id": "S9",
+   "name": "9. Climb",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     36,
+     36
+    ]
+   ],
+   "acting": {},
+   "shadow": 12
+  },
+  {
+   "id": "S9B",
+   "name": "9B. Tired",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     40
+    ]
+   ],
+   "acting": {},
+   "sky": [
+    0.004,
+    0.006,
+    0.02
+   ]
+  },
+  {
+   "id": "S9C",
+   "name": "9C. Land",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     50
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      13,
+      20,
+      0.06
+     ]
+    ]
+   },
+   "sky": [
+    0.004,
+    0.006,
+    0.02
+   ]
+  },
+  {
+   "id": "S10",
+   "name": "10. Window",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     62,
+     74
+    ],
+    [
+     112,
+     120
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     60,
+     100
+    ]
+   },
+   "sky": [
+    0.004,
+    0.006,
+    0.02
+   ]
+  },
+  {
+   "id": "S10B",
+   "name": "10B. Earth",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     52,
+     60
+    ]
+   ],
+   "acting": {
+    "blink": [
+     10,
+     50
+    ],
+    "close": {
+     "driver": 2.8
+    }
+   },
+   "sky": [
+    0.004,
+    0.006,
+    0.02
+   ]
+  },
+  {
+   "id": "S10C",
+   "name": "10C. Kal aana",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     44,
+     50
+    ],
+    [
+     92,
+     96
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [
+     12
+    ],
+    "shake": [
+     [
+      50,
+      58,
+      0.08
+     ]
+    ]
+   },
+   "sky": [
+    0.004,
+    0.006,
+    0.02
+   ]
+  }
+ ],
+ "lines": {
+  "n01": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.68,
+   "shot": "S1",
+   "at": 6,
+   "file": "voice/01.wav",
+   "text": "Ek kagaz ko 42 baar fold karo, toh kitna mota hoga?",
+   "captions": [
+    [
+     0.0,
+     "Ek *kagaz* ko"
+    ],
+    [
+     0.95,
+     "*42 baar*"
+    ],
+    [
+     1.26,
+     "fold karo,"
+    ],
+    [
+     2.22,
+     "toh kitna"
+    ],
+    [
+     2.67,
+     "mota hoga?"
+    ],
+    [
+     3.37,
+     null
+    ]
+   ]
+  },
+  "g02": {
+   "who": "guttu",
+   "height": 0.19,
+   "shot": "S2",
+   "at": 6,
+   "file": "voice/02.wav",
+   "text": "Haan... jeb mein aa jaayega. Main... expert hoon.",
+   "captions": [
+    [
+     0.02,
+     "Haan..."
+    ],
+    [
+     0.31,
+     "*jeb* mein"
+    ],
+    [
+     0.78,
+     "aa jaayega."
+    ],
+    [
+     1.98,
+     "Main..."
+    ],
+    [
+     2.73,
+     "*expert* hoon."
+    ],
+    [
+     3.63,
+     null
+    ]
+   ]
+  },
+  "n03": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.16,
+   "shot": "S3",
+   "at": 4,
+   "file": "voice/03.wav",
+   "text": "Expert ji, har fold par motai double hoti hai. Ek ka do, do ka chaar, chaar ka aath...",
+   "captions": [
+    [
+     0.05,
+     "*Expert ji,*"
+    ],
+    [
+     0.7,
+     "har fold par"
+    ],
+    [
+     1.27,
+     "motai *double*"
+    ],
+    [
+     2.01,
+     "hoti hai."
+    ],
+    [
+     2.8,
+     "Ek ka do,"
+    ],
+    [
+     3.61,
+     "do ka chaar,"
+    ],
+    [
+     4.56,
+     "chaar ka *aath...*"
+    ],
+    [
+     5.46,
+     null
+    ]
+   ]
+  },
+  "n04": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.16,
+   "shot": "S4",
+   "at": 4,
+   "file": "voice/04.wav",
+   "text": "Das fold par, bas ek mutthi jitna.",
+   "captions": [
+    [
+     0.01,
+     "Das fold par,"
+    ],
+    [
+     1.37,
+     "bas ek"
+    ],
+    [
+     1.75,
+     "*mutthi* jitna."
+    ],
+    [
+     2.56,
+     null
+    ]
+   ]
+  },
+  "g05": {
+   "who": "guttu",
+   "height": 0.16,
+   "shot": "S4",
+   "at": 80,
+   "file": "voice/05.wav",
+   "text": "Dekha? Jeb.",
+   "captions": [
+    [
+     0.01,
+     "Dekha?"
+    ],
+    [
+     0.85,
+     "*Jeb.*"
+    ],
+    [
+     1.59,
+     null
+    ]
+   ]
+  },
+  "n06": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.66,
+   "shot": "S5",
+   "at": 4,
+   "file": "voice/06.wav",
+   "text": "Par sattaais fold par... Mount Everest se bhi ooncha!",
+   "captions": [
+    [
+     0.01,
+     "Par *sattaais*"
+    ],
+    [
+     0.53,
+     "fold par..."
+    ],
+    [
+     1.2,
+     "*Mount Everest*"
+    ],
+    [
+     1.99,
+     "se bhi ooncha!"
+    ],
+    [
+     2.9,
+     null
+    ]
+   ]
+  },
+  "n07": {
+   "who": "narr",
+   "speed": 1.22,
+   "height": 0.64,
+   "shot": "S6",
+   "at": 4,
+   "file": "voice/07.wav",
+   "text": "Iktaalees fold par, chaand ka aadha raasta paar. Aur bas ek fold aur...",
+   "captions": [
+    [
+     0.0,
+     "Iktaalees fold par,"
+    ],
+    [
+     1.76,
+     "chaand ka"
+    ],
+    [
+     2.47,
+     "*aadha raasta*"
+    ],
+    [
+     3.75,
+     "paar."
+    ],
+    [
+     4.52,
+     "Aur bas"
+    ],
+    [
+     5.52,
+     "*ek fold* aur..."
+    ],
+    [
+     7.05,
+     null
+    ]
+   ]
+  },
+  "n08": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.18,
+   "shot": "S7",
+   "at": 11,
+   "file": "voice/08.wav",
+   "text": "DOUBLE! Seedha chaand ke bhi paar!",
+   "captions": [
+    [
+     0.0,
+     "*DOUBLE!*"
+    ],
+    [
+     0.78,
+     "Seedha *chaand*"
+    ],
+    [
+     1.38,
+     "ke bhi paar!"
+    ],
+    [
+     2.1,
+     null
+    ]
+   ]
+  },
+  "n09": {
+   "who": "narr",
+   "speed": 1.13,
+   "height": 0.19,
+   "shot": "S8",
+   "at": 6,
+   "file": "voice/09.wav",
+   "text": "Ab rakho jeb mein.",
+   "captions": [
+    [
+     0.04,
+     "Ab rakho"
+    ],
+    [
+     0.67,
+     "*jeb* mein."
+    ],
+    [
+     1.24,
+     null
+    ]
+   ]
+  },
+  "g10": {
+   "who": "guttu",
+   "height": 0.19,
+   "shot": "S8",
+   "at": 50,
+   "file": "voice/10.wav",
+   "text": "Jeb ki galti hai.",
+   "captions": [
+    [
+     0.05,
+     "*Jeb* ki"
+    ],
+    [
+     0.75,
+     "galti hai."
+    ],
+    [
+     1.84,
+     null
+    ]
+   ]
+  },
+  "d11": {
+   "who": "driver",
+   "height": 0.19,
+   "shot": "S8B",
+   "at": 22,
+   "file": "voice/11.wav",
+   "text": "Bhaiya! Wo mera permit ka form tha!",
+   "captions": [
+    [
+     0.05,
+     "*Bhaiya!*"
+    ],
+    [
+     0.83,
+     "Wo mera"
+    ],
+    [
+     1.4,
+     "*permit* ka"
+    ],
+    [
+     1.98,
+     "*form* tha!"
+    ],
+    [
+     2.51,
+     null
+    ]
+   ]
+  },
+  "g12": {
+   "who": "guttu",
+   "height": 0.19,
+   "shot": "S8B",
+   "at": 98,
+   "file": "voice/12.wav",
+   "text": "Toh upar jaake jama kar do.",
+   "captions": [
+    [
+     0.0,
+     "Toh *upar* jaake"
+    ],
+    [
+     1.15,
+     "jama kar do."
+    ],
+    [
+     2.21,
+     null
+    ]
+   ]
+  },
+  "g13": {
+   "who": "guttu",
+   "height": 0.19,
+   "shot": "S10",
+   "at": 62,
+   "file": "voice/13.wav",
+   "text": "Photocopy kahan hai?",
+   "captions": [
+    [
+     0.05,
+     "*Photocopy*"
+    ],
+    [
+     0.83,
+     "kahan hai?"
+    ],
+    [
+     1.73,
+     null
+    ]
+   ]
+  },
+  "g14": {
+   "who": "guttu",
+   "height": 0.19,
+   "shot": "S10C",
+   "at": 8,
+   "file": "voice/14.wav",
+   "text": "Kal aana.",
+   "captions": [
+    [
+     0.0,
+     "*Kal* aana."
+    ],
+    [
+     1.18,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "tracks": [
+   {
+    "sound": "music_loop",
+    "from": [
+     "S1",
+     0
+    ],
+    "to": [
+     "S5",
+     104
+    ],
+    "gain": 0.9
+   },
+   {
+    "sound": "music_loop",
+    "from": [
+     "S8",
+     2
+    ],
+    "to": [
+     "S9C",
+     44
+    ],
+    "gain": 0.75
+   }
+  ]
+ },
+ "sounds": [
+  {
+   "sound": "fold",
+   "at": [
+    "S1",
+    19
+   ],
+   "gain": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S1",
+    38
+   ],
+   "gain": 0.8,
+   "pitch": 1.07
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S1",
+    55
+   ],
+   "gain": 0.8,
+   "pitch": 1.14
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S1",
+    71
+   ],
+   "gain": 0.8,
+   "pitch": 1.21
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S1",
+    85
+   ],
+   "gain": 0.8,
+   "pitch": 1.28
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S3",
+    71
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S3",
+    97
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S3",
+    125
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "plop",
+   "at": [
+    "S3",
+    78
+   ],
+   "gain": 0.5,
+   "pitch": 1.0
+  },
+  {
+   "sound": "plop",
+   "at": [
+    "S3",
+    104
+   ],
+   "gain": 0.5,
+   "pitch": 1.15
+  },
+  {
+   "sound": "plop",
+   "at": [
+    "S3",
+    132
+   ],
+   "gain": 0.5,
+   "pitch": 1.3
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    14
+   ],
+   "gain": 0.5
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S4",
+    30
+   ],
+   "gain": 0.5,
+   "pitch": 1.2
+  },
+  {
+   "sound": "riffle",
+   "at": [
+    "S5",
+    4
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "whoosh_big",
+   "at": [
+    "S5",
+    5
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "whoosh_big",
+   "at": [
+    "S7",
+    10
+   ],
+   "gain": 1.3
+  },
+  {
+   "sound": "boom",
+   "at": [
+    "S7",
+    12
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "smash",
+   "at": [
+    "S8B",
+    27
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "tick",
+   "at": [
+    "S9",
+    1
+   ],
+   "gain": 0.6,
+   "every": [
+    8,
+    0.14
+   ]
+  },
+  {
+   "sound": "tick",
+   "at": [
+    "S9B",
+    2
+   ],
+   "gain": 0.6,
+   "every": [
+    3,
+    0.45
+   ],
+   "pitch": 0.8
+  },
+  {
+   "sound": "puff",
+   "at": [
+    "S9C",
+    14
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "bell",
+   "at": [
+    "S10",
+    12
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "shutter_up",
+   "at": [
+    "S10",
+    30
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "slam",
+   "at": [
+    "S10C",
+    50
+   ],
+   "gain": 1.3
+  },
+  {
+   "sound": "fold",
+   "at": [
+    "S10C",
+    74
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "coo",
+   "at": [
+    "S2",
+    2
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "puff",
+   "at": [
+    "S2",
+    51
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "puff",
+   "at": [
+    "S2",
+    84
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S4",
+    64
+   ],
+   "gain": 0.5
+  },
+  {
+   "sound": "boing",
+   "at": [
+    "S5",
+    6
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S5",
+    40
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "rumble",
+   "at": [
+    "S6",
+    2
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S6",
+    24
+   ],
+   "gain": 0.35
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S7",
+    26
+   ],
+   "gain": 0.45
+  },
+  {
+   "sound": "coo",
+   "at": [
+    "S8",
+    44
+   ],
+   "gain": 0.3
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S8B",
+    116
+   ],
+   "gain": 0.45
+  },
+  {
+   "sound": "wind",
+   "at": [
+    "S9",
+    1
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "wind",
+   "at": [
+    "S9B",
+    1
+   ],
+   "gain": 0.25
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S9C",
+    2
+   ],
+   "gain": 0.5
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S10",
+    44
+   ],
+   "gain": 0.3
+  },
+  {
+   "sound": "coo",
+   "at": [
+    "S10",
+    48
+   ],
+   "gain": 0.4
+  },
+  {
+   "sound": "sad",
+   "at": [
+    "S10C",
+    60
+   ],
+   "gain": 0.5
+  }
+ ]
+}

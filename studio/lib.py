@@ -211,6 +211,188 @@ def billi_bling(b, frames=None):
                 key(p, at, sc=s)
 
 
+# ---------- Gupta uncle ----------
+UNCLE_EXPRESSIONS = {  # lid: -1.5 wide open, 0.2 half shut. brow: (height, tilt). mouth: scale of the mouth pivot
+    "reading": dict(lid=-0.35, brow=(0, 0.05), mouth=(0.7, 1, 0.14), pupil=1.0, look=(0, -0.5)),
+    "worried": dict(lid=-1.0, brow=(0.03, 0.34), mouth=(0.65, 1, 0.35), pupil=0.8, look=(0, 0)),
+    "relieved": dict(lid=-0.25, brow=(0.02, 0.06), mouth=(1.1, 1, 0.22), pupil=1.1, look=(0, -0.1)),
+    "scream": dict(lid=-1.5, brow=(0.075, 0.30), mouth=(1.25, 1, 1.45), pupil=0.5, look=(0, 0)),
+}
+
+
+def uncle_expression(u, name, look=None):
+    """Set Gupta uncle's face: reading, worried, relieved or scream."""
+    e = UNCLE_EXPRESSIONS[name]
+    x, z = look or e["look"]
+    way = Vector((x, -1, z)).normalized()
+    for k, s in enumerate((-1, 1)):
+        u[f"UNCLE_lid{k}_pivot"].rotation_euler.x = e["lid"]
+        b = u[f"UNCLE_brow{k}_pivot"]
+        b.location.z, b.rotation_euler.y = 0.655 + e["brow"][0], s * e["brow"][1]
+        p = u[f"Uncle_pupil{k}"]
+        p.location = Vector((s * 0.15, -0.30, 0.45)) + way * 0.135 * 0.965
+        p.rotation_euler = way.to_track_quat("Z", "Y").to_euler()
+        p.scale = (0.042 * e["pupil"], 0.042 * e["pupil"], 0.008)
+    u["UNCLE_mouth_pivot"].scale = e["mouth"]
+    bpy.context.view_layer.update()
+
+
+def uncle_face(u, frame, name, look=None):
+    """Switch uncle's face in one frame. Set the first face with uncle_expression() before the first call."""
+    parts = [u[n] for n in ("UNCLE_lid0_pivot", "UNCLE_lid1_pivot", "UNCLE_brow0_pivot", "UNCLE_brow1_pivot", "UNCLE_mouth_pivot", "Uncle_pupil0", "Uncle_pupil1")]
+
+    def snap(at):
+        for p in parts:
+            key(p, at, tuple(p.location), tuple(p.rotation_euler), tuple(p.scale))
+
+    if not parts[0].animation_data:
+        snap(1)
+    snap(frame - 1)
+    uncle_expression(u, name, look)
+    snap(frame + 1)
+
+
+def reach(shoulder, elbow, hand, target, frame=None, bend=(0, 0, -1), down=-1):
+    """Two-bone arm: put the hand at `target`, given in the space of the shoulder's parent. down: -1 if the arm hangs along its own -z, 1 for +z.
+    `hand` is the distance from elbow to palm. `bend` is the way the elbow points."""
+    s, t = shoulder.location.copy(), Vector(target)
+    a, b = abs(elbow.location.z), hand
+    d = t - s
+    L = max(min(d.length, (a + b) * 0.999), abs(a - b) * 1.01)
+    n = d.normalized()
+    side = Vector(bend) - n * Vector(bend).dot(n)
+    side.normalize()
+    x = (a * a - b * b + L * L) / (2 * L)
+    e = s + n * x + side * math.sqrt(max(0, a * a - x * x))
+    end = s + n * L
+    ax = (e - s).cross(end - e).normalized()
+
+    def frame_of(v):
+        z = v.normalized() * down
+        y = z.cross(ax).normalized()
+        return Matrix((ax, y, z)).transposed()
+
+    A, B = frame_of(e - s), frame_of(end - e)
+    ra = A.to_euler("XYZ", shoulder.rotation_euler)
+    rb = (A.transposed() @ B).to_euler("XYZ", elbow.rotation_euler)
+    shoulder.rotation_euler, elbow.rotation_euler = ra, rb
+    if frame is not None:
+        shoulder.keyframe_insert("rotation_euler", frame=frame)
+        elbow.keyframe_insert("rotation_euler", frame=frame)
+
+
+def uncle_hands(u, left, right, frame=None):
+    """Hands of Gupta uncle, in the space of UNCLE_body_pivot. left is screen left."""
+    for side, t in (("L", left), ("R", right)):
+        if t:
+            reach(u[f"UNCLE_arm_{side}_pivot"], u[f"UNCLE_elbow_{side}_pivot"], 0.42, t, frame, (-1 if side == "L" else 1, 0.2, -0.9))
+
+
+# ---------- staging helpers ----------
+def view(*keys, lens):
+    """Camera keys: (frame, camera position, look-at point). Two keys one frame apart make a hard cut."""
+    c, t = tcam(keys[0][1], keys[0][2], lens)
+    for f, p, l in keys:
+        key(c, f, p)
+        key(t, f, l)
+    return c, t
+
+
+def drop(o):
+    """Remove an object and everything inside it."""
+    for q in list(o.children_recursive) + [o]:
+        bpy.data.objects.remove(q)
+
+
+def drop_part(model, name):
+    o = model[name]
+    gone = {o, *o.children_recursive}
+    model.parts = [q for q in model.parts if q not in gone]
+    drop(o)
+
+
+def shown(o, f0, f1=None):
+    """Visible only from f0 up to f1: the part and everything inside it."""
+    for q in [o, *o.children_recursive]:
+        if q.type == "EMPTY" and q is not o:
+            continue
+        hide(q, 1, f0 > 1)
+        if f0 > 1:
+            hide(q, f0, False)
+        if f1:
+            hide(q, f1, True)
+
+
+def steady(o, mode="LINEAR"):
+    """Straight-line motion between keys."""
+    for layer in o.animation_data.action.layers:
+        for strip in layer.strips:
+            for bag in strip.channelbags:
+                for fc in bag.fcurves:
+                    for k in fc.keyframe_points:
+                        k.interpolation = mode
+
+
+def make_guttu(at, sc, pose="stand", mood="smug", tiffin=True):
+    """Guttu in a rig, so the whole bird can move and squash. Specs always down. pose: stand, lie (on his side) or sit (feet dangling in front, seat at z = 0)."""
+    rig = empty("GUTTU_rig", at)
+    g = add("guttu", scale=sc, parent=rig)
+    expression(g, mood)
+    goggles_on(g)
+    for o in [o for o in g.parts if o.name.startswith("Label text")]:
+        g.parts.remove(o)
+        bpy.data.objects.remove(o)
+    tif = g["DABBA_sponsor_slot"]
+    tif.parent, tif.scale = rig, (sc,) * 3
+    tif.location = (-0.35 * sc, 1.35 * sc, 0) if pose == "lie" else (1.0 * sc, 0.5 * sc, 0)
+    if not tiffin:
+        drop_part(g, "DABBA_sponsor_slot")
+    if pose == "lie":
+        a = R(-60)
+        g.root.location = Vector((0, 0, 0.8 * sc)) - Vector((math.sin(a) * 1.2 * sc, 0, math.cos(a) * 1.2 * sc))
+        g.root.rotation_euler = (0, a, 0)
+        g["Head_pivot"].rotation_euler = (0, R(36), 0)
+    if pose == "sit":
+        g.root.location = (0, 0, -0.42 * sc)
+        for o in g.all("Foot"):
+            s = 1 if o.location.x > 0 else -1
+            o.location, o.rotation_euler = (s * 0.34, -0.86, 0.02), (R(-14), 0, R(s * 12))
+    return rig, g
+
+
+def chai(loc, s=1.0, par=None):
+    r = empty("CHAI", loc, par)
+    r.scale = (s,) * 3
+    glass, tea = mat("Chai glass", (0.92, 0.95, 0.96), 0.1, coat=1), mat("Chai tea", (0.55, 0.24, 0.07), 0.3)
+    cyl("Cup base", (0, 0, -0.045), 0.055, 0.035, glass, r, bev=0.006, r2=0.06)
+    cyl("Cup tea", (0, 0, 0.012), 0.062, 0.085, tea, r, bev=0.004, r2=0.07)
+    cyl("Cup rim", (0, 0, 0.068), 0.072, 0.028, glass, r, bev=0.006)
+    cyl("Cup top", (0, 0, 0.084), 0.062, 0.008, tea, r, bev=0)
+    return r
+
+
+def driver_face(d, frame, name, look=(0, 0)):
+    """Switch the driver's face in one frame. Set the first face with driver_expression() before the first call."""
+    parts = [d[n] for n in ("Driver_lid0_pivot", "Driver_lid1_pivot", "Driver_brow0_pivot", "Driver_brow1_pivot", "Driver_mouth_pivot", "Driver_pupil0", "Driver_pupil1")]
+
+    def snap(at):
+        for p in parts:
+            key(p, at, tuple(p.location), tuple(p.rotation_euler), tuple(p.scale))
+
+    if not parts[0].animation_data:
+        snap(1)
+    snap(frame - 1)
+    driver_expression(d, name, arms=False, look=look)
+    snap(frame + 1)
+
+
+def driver_hands(d, left, right, frame=None):
+    """The driver's hands, in the space of DRIVER_root (his chest). left is screen left."""
+    for side, t in (("L", left), ("R", right)):
+        if t:
+            reach(d[f"DRIVER_arm_{side}_pivot"], d[f"Driver_elbow_{side}_pivot"], 0.225, t, frame, (-1 if side == "L" else 1, 0.2, -0.8), 1)
+
+
 # ---------- small pigeons ----------
 _birds = {}
 

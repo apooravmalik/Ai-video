@@ -49,5 +49,6 @@ episodes/ep01_kabooter/ is the worked example. Open it only when you need one.
 - Run Python as `.venv\Scripts\python.exe` (Mac/Linux: `.venv/bin/python`).
 - In a workspace without a graphics card: `export SOFTWARE_GL=1`, and `export CHROME=/usr/bin/google-chrome` if Playwright has no browser. The film step can take over 10 minutes: run it in the background and wait. It resumes if stopped.
 - `scenes`, `web` and `film` accept shot ids (S3), so redo only what changed.
+- Every final video uses the export standard in PLAYBOOK.md (Reels and Shorts: 1080x1920, 30 FPS, H.264 High, 10 to 12 Mbps, 2-second keyframes, Rec.709, AAC 192 kbps 48 kHz, faststart). `finish` does this. Never film at a smaller size for a final video.
 - You cannot hear audio. Say so, and ask the maker to listen.
 - Commit new library models, new sounds in library/sfx/ and the episode folder at the end. build/ is not committed. Push only when asked.

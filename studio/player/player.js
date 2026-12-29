@@ -4,6 +4,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const $ = id => document.getElementById(id);
@@ -59,7 +60,7 @@ function addLights(scene, half = 9) {
   sun.castShadow = true; sun.shadow.mapSize.setScalar(matchMedia('(pointer:coarse)').matches ? 2048 : 4096);
   Object.assign(sun.shadow.camera, {left:-half, right:half, top:half, bottom:-half, near:1, far:70});
   sun.shadow.camera.up.set(0, 0, 1);
-  sun.shadow.radius = 5; sun.shadow.normalBias = .03; sun.shadow.bias = -.0003;
+  sun.shadow.radius = 2.2; sun.shadow.normalBias = .03; sun.shadow.bias = -.0003;
   scene.add(sun, sun.target);
   const rim = new THREE.PointLight(new THREE.Color(1, .75, .5), 70); rim.position.set(3, 4, 4);
   const fill = new THREE.PointLight(new THREE.Color(.75, .88, 1), 34); fill.position.set(-4, -4, 3);
@@ -78,6 +79,7 @@ async function build(s) {
   const [gltf, meta] = await Promise.all([loader.loadAsync(`m/${s.id}.glb`), fetch(`m/${s.id}.json`).then(r => r.json())]);
   const scene = new THREE.Scene(), root = gltf.scene;
   scene.background = s.studio ? C(.56,.64,.75) : C(.262,.465,.75);
+  if (s.sky) scene.background = C(...s.sky);   // "sky": [r, g, b] in a shot, such as [.004, .006, .02] for space
   scene.environment = s.studio ? ENV.studio : ENV.sky; scene.environmentIntensity = .95;
   addLights(scene, s.shadow); scene.add(root);
   const by = {}; root.traverse(o => { if (o.userData.name) by[o.userData.name] = o; });
@@ -212,8 +214,8 @@ function resize(w = stage.clientWidth, h = stage.clientHeight, r = dpr) {
   passR = new RenderPass(new THREE.Scene(), camera); composer.addPass(passR);
   passAO = new GTAOPass(passR.scene, camera, w * r, h * r);
   passAO.updateGtaoMaterial({radius:.45, distanceExponent:1.6, thickness:1.2, scale:1.15, samples:16});
-  passAO.blendIntensity = .85; passAO.enabled = useAO; composer.addPass(passAO);
-  passF = new RenderPass(FX, fxCam); passF.clear = false; passF.enabled = false; composer.addPass(passF); composer.addPass(new OutputPass());
+  passAO.blendIntensity = .7; passAO.enabled = useAO; composer.addPass(passAO);
+  passF = new RenderPass(FX, fxCam); passF.clear = false; passF.enabled = false; composer.addPass(passF); composer.addPass(new OutputPass()); composer.addPass(new SMAAPass());   // smooth edges: the soft-shadow pass leaves them jagged
 }
 function draw(S, f, t = f) { pose(S, f, t); passF.enabled = flashes(S, f); passR.scene = passAO.scene = S.scene; composer.render(); }
 

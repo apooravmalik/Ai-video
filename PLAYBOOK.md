@@ -290,6 +290,8 @@ While a character talks, keep that part of `timing` at normal speed, or the mout
 - Two pieces of music: `"music": {"tracks": [{"sound": "a", "from": ["S1", 0], "to": ["S5", 0], "gain": 0.9}, ...]}`. Each starts at its first beat and stops dead. `"hard_stop": ["S7", 40]` cuts every sound there.
 - Camera flashes: `"flash": [[frame, x, y, size, light]]` in `acting`, x and y from 0 to 1 across the picture. Keep bright ones (light above 0) to 3 a second at most.
 - Words that grow: give each later sound word `"pop": false`.
+- Black space or another background: `"sky": [0.004, 0.006, 0.02]` in a shot.
+- Captions can time themselves: write `lines.json` (phrases grouped by pause) and run `python studio/lines.py episodes/<name>` after recording.
 - `sounds`, `sound_words` and `music` hold only what the maker asked for.
 
 ---
@@ -394,6 +396,18 @@ If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Cur
 | `WORKERS` | More or fewer export windows (default 2) | `$env:WORKERS=3` | `export WORKERS=3` |
 
 If an export stops, run the same command again and it carries on.
+
+**Export standard, for every episode:** `finish` writes one MP4 that suits Instagram Reels and YouTube Shorts. The settings are `EXPORT` in studio/captions.py.
+
+| Part | Setting |
+|---|---|
+| Picture | 1080 x 1920 (9:16), 30 FPS, H.264 High Profile, yuv420p, Rec.709 SDR |
+| Bitrate | 10 to 12 Mbps |
+| Keyframes | every 2 seconds |
+| Sound | AAC stereo, 192 kbps, 48 kHz |
+| File | faststart on |
+
+Always export from the filmed 1080p frames, never from an older MP4, so animation and captions stay sharp and the sound stays in sync.
 
 ---
 

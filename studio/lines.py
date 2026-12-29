@@ -17,7 +17,7 @@ from audio import SR, load, speech
 INNER = 0.16  # silence allowed inside a group
 ep = Path(sys.argv[1])
 book = json.loads((ep / "episode.json").read_text(encoding="utf8"))
-weight = lambda s: len(re.findall(r"[aeiou]+", s.lower())) + 0.5
+weight = lambda s: len(re.findall(r"[aeiou]+", s.lower())) + 1.3 * len(re.findall(r"\d", s)) + 0.5  # numbers are long when spoken
 
 
 def trim(y, spans, groups, pause):
@@ -82,7 +82,7 @@ for l in json.loads((ep / "lines.json").read_text(encoding="utf8")):
     l["text"] = " ".join(re.sub(r"[*+]", "", c) for g in say for c in g)
     print(f"  {l['shot']:5s}{clip} {'recorded' if raw.exists() else 'estimated'}  frames:", " ".join(f"{l['at'] + t / k * 30:.0f}={re.sub('[*+]', '', c).split()[0] if c.strip() else '-'}" for t, c in caps), f"end={l['at'] + end / k * 30:.0f}")
     caps.append([round(end + 0.12, 2), None])
-    l["captions"] = caps
+    l["captions"] = [[at, None if w and w.startswith("-") else w] for at, w in caps]  # "-words" are spoken but not shown (already written on screen)
     out[l.pop("id")] = l
 book["lines"] = out
 (ep / "episode.json").write_text(json.dumps(book, indent=1, ensure_ascii=False) + "\n", encoding="utf8")

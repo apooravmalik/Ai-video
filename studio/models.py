@@ -3160,6 +3160,16 @@ def form_picture():
 
 
 # ---------- Gupta uncle ----------
+def lungi_cloth():
+    """Gupta uncle's blue check. Place it with box_uv(o, 0.30)."""
+    im = Image.new("RGB", (128, 128), (43, 78, 168))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 127, 26), fill=(30, 52, 120)); d.rectangle((0, 0, 26, 127), fill=(30, 52, 120)); d.rectangle((0, 0, 26, 26), fill=(18, 32, 80))
+    for q in (62, 92):
+        d.rectangle((0, q, 127, q + 5), fill=(236, 236, 240)); d.rectangle((q, 0, q + 5, 127), fill=(236, 236, 240))
+    return picmat("Unc lungi", im, 0.85)
+
+
 def gupta_uncle():
     """Ground-floor uncle, always sitting. Hips rest at z = 0.80 (a toilet lid or chair), feet at z = 0, faces -y. About 2.75 tall seated.
 
@@ -3172,13 +3182,7 @@ def gupta_uncle():
     bk, gold = mat("Unc black", (0.015, 0.012, 0.012), 0.25), mat("Unc frame", (0.05, 0.03, 0.025), 0.25, coat=0.6)
     mo, tn, tt = mat("Unc mouth", (0.25, 0.01, 0.02), 0.5), mat("Unc tongue", (0.9, 0.25, 0.25), 0.4), mat("Unc teeth", (0.95, 0.93, 0.86), 0.4)
     sole, strap = mat("Unc slipper", (0.85, 0.12, 0.10), 0.5), mat("Unc strap", (0.95, 0.85, 0.3), 0.4)
-    # checked lungi
-    im = Image.new("RGB", (128, 128), (43, 78, 168))
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, 127, 26), fill=(30, 52, 120)); d.rectangle((0, 0, 26, 127), fill=(30, 52, 120)); d.rectangle((0, 0, 26, 26), fill=(18, 32, 80))
-    for q in (62, 92):
-        d.rectangle((0, q, 127, q + 5), fill=(236, 236, 240)); d.rectangle((q, 0, q + 5, 127), fill=(236, 236, 240))
-    lungi = picmat("Unc lungi", im, 0.85)
+    lungi = lungi_cloth()
 
     root = empty("UNCLE_root", (0, 0, 0))
     # lungi: one soft shape over hips, lap and knees, hanging to the shins
@@ -3264,6 +3268,294 @@ def gupta_uncle():
     ball("Teeth", (0, -0.222, -0.012), (0.09, 0.03, 0.022), tt, j)
     tor("Lip", (0, -0.205, -0.075), 0.117, 0.015, sk2, j, (R(84), 0, 0), (1.05, 0.88, 1))
     j.scale = (0.8, 1, 0.3)
+    return root
+
+
+def gupta_boy():
+    """Gupta uncle at 8, standing. About 1.7 tall, feet at z = 0, faces -y. L is screen left (-x), R is screen right (+x).
+
+    Built from uncle's own numbers: head x K, body x B, arms x A. Everything turns the same way as on uncle.
+    Arms and legs hang along their own -z: legs lift forward with NEGATIVE x, knees bend with POSITIVE x. Arms: lib.boy_hands(). Faces: lib.boy_expression().
+    BOY_moustache_pivot: scale 0 is the child, scale 1 gives him a thin teenage moustache.
+    "close": {"boy": 2.45} is a full blink when excited, 1.5 when bored, 2.95 in shock.
+    """
+    K, B, A = 0.80, 0.62, 0.58
+    sk, sk2 = mat("Unc skin", (0.60, 0.33, 0.18), 0.5), mat("Unc skin shade", (0.47, 0.235, 0.125), 0.55)
+    vest, hair = mat("Unc vest", (0.94, 0.94, 0.92), 0.85), mat("Boy hair", (0.018, 0.013, 0.012), 0.42, coat=0.25)
+    wh, bk = mat("Unc eye", (0.96, 0.96, 0.94), 0.15), mat("Unc black", (0.015, 0.012, 0.012), 0.25)
+    mo, tn, tt = mat("Unc mouth", (0.25, 0.01, 0.02), 0.5), mat("Unc tongue", (0.9, 0.25, 0.25), 0.4), mat("Unc teeth", (0.95, 0.93, 0.86), 0.4)
+    sole, strap = mat("Unc slipper", (0.85, 0.12, 0.10), 0.5), mat("Unc strap", (0.95, 0.85, 0.3), 0.4)
+    cloth = lungi_cloth()
+
+    def V(*q):
+        return tuple(K * c for c in q)
+
+    root = empty("BOY_root", (0, 0, 0))
+    hz = 0.49
+    # body: the same round belly, in the same vest
+    p = empty("BOY_body_pivot", (0, 0, hz), root)
+    rings = [(0.0, 0.40, 0.36, 0), (0.05, 0.46, 0.43, -0.03), (0.18, 0.50, 0.48, -0.07), (0.34, 0.48, 0.45, -0.06), (0.50, 0.42, 0.36, -0.03), (0.64, 0.37, 0.29, 0), (0.70, 0.33, 0.27, 0), (0.735, 0.23, 0.21, 0)]
+    turned("Boy vest", [(z * 0.56 + 0.02, x * B, y * B, d * B) for z, x, y, d in rings], vest, p, 40)
+    turned("Boy chest", [(z * 0.56 + 0.02, x * B, y * B, d * B) for z, x, y, d in ((0.62, 0.32, 0.24, 0), (0.70, 0.345, 0.255, 0), (0.80, 0.32, 0.23, 0.01), (0.88, 0.22, 0.17, 0.01), (0.93, 0.14, 0.13, 0), (1.0, 0.13, 0.12, 0))], sk, p, 40)
+    for q in (-1, 1):
+        path = [(0.20, -0.20, 0.58), (0.205, -0.235, 0.69), (0.215, -0.17, 0.82), (0.215, -0.02, 0.87), (0.215, 0.145, 0.82), (0.20, 0.17, 0.66)]
+        taper("Boy vest strap", [(q * x * B, y * B, z * 0.56 + 0.02) for x, y, z in path], [0.048] * 6, vest, p)
+    hips = turned("Boy shorts", [(-0.115, 0.13, 0.11, 0), (-0.10, 0.23, 0.18, 0), (-0.03, 0.285, 0.245, -0.005), (0.05, 0.292, 0.268, -0.015), (0.085, 0.27, 0.25, -0.015)], cloth, p, 40)
+    box_uv(hips, 0.30)
+
+    # legs: shorts to the knee, bare shins, small chappals
+    for q in (-1, 1):
+        side = "L" if q < 0 else "R"
+        g = empty(f"BOY_leg_{side}_pivot", (q * 0.135, 0, hz - 0.05), root)
+        o = turned(f"Boy shorts leg {side}", [(0.06, 0.07, 0.08, 0), (0.03, 0.12, 0.14, 0), (-0.05, 0.138, 0.158, 0), (-0.175, 0.150, 0.158, 0), (-0.195, 0.146, 0.154, 0), (-0.19, 0.12, 0.13, 0)], cloth, g, 32)
+        box_uv(o, 0.30)
+        cyl("Boy thigh", (0, 0, -0.14), 0.066, 0.16, sk, g, bev=0, r2=0.08)
+        k = empty(f"BOY_knee_{side}_pivot", (0, 0, -0.215), g)
+        ball("Boy knee", (0, 0, 0), 0.068, sk, k, seg=24)
+        cyl("Boy shin", (0, 0, -0.085), 0.053, 0.17, sk, k, bev=0, r2=0.064)
+        ball("Boy foot", (0, -0.045, -0.170), (0.072, 0.128, 0.047), sk, k, seg=32)
+        c = cyl("Boy chappal", (0, -0.045, -0.208), 0.085, 0.034, sole, k, bev=0.01)
+        c.scale = (1, 1.68, 1)
+        tor("Boy chappal strap", (0, -0.085, -0.168), 0.074, 0.017, strap, k, (R(90), 0, 0), (1, 0.75, 1.5))
+
+    # arms
+    for q in (-1, 1):
+        side = "L" if q < 0 else "R"
+        a = empty(f"BOY_arm_{side}_pivot", (q * 0.225, 0, 0.445), p, (0, R(-q * 24), 0))
+        ball("Boy shoulder", (0, 0, 0), 0.071, sk, a, seg=32)
+        cyl("Boy upper arm", (0, 0, -0.20 * A), 0.052, 0.40 * A, sk, a, bev=0, r2=0.066)
+        e = empty(f"BOY_elbow_{side}_pivot", (0, 0, -0.40 * A), a)
+        ball("Boy elbow", (0, 0, 0), 0.053, sk, e, seg=32)
+        cyl("Boy forearm", (0, 0, -0.18 * A), 0.044, 0.36 * A, sk, e, bev=0, r2=0.052)
+        ball("Boy palm", (0, 0, -0.42 * A), (0.050, 0.060, 0.058), sk, e, seg=32)
+        for x, ln in ((0.062, 0.10), (0, 0.115), (-0.062, 0.095)):
+            taper("Boy finger", [(0, x * A, -0.45 * A), (0, x * 1.1 * A, (-0.45 - ln * 0.6) * A), (0, x * 1.1 * A, (-0.45 - ln) * A), (0, x * 1.05 * A, (-0.465 - ln) * A)], [0.022, 0.022, 0.020, 0.008], sk, e)
+        taper("Boy thumb", [(0, y * A, z * A) for y, z in ((-0.06, -0.38), (-0.13, -0.42), (-0.145, -0.485), (-0.143, -0.50))], [0.023, 0.023, 0.019, 0.008], sk, e)
+        if q > 0:
+            empty("BOY_hold", (-0.052, -0.01, -0.45 * A), e)
+
+    # head: uncle's skull, ears, nose and eyes, with rounder cheeks
+    h = empty("BOY_head_pivot", (0, -0.02, 0.565), p)
+    ball("Boy head", V(0, 0, 0.40), V(0.41, 0.385, 0.43), sk, h, seg=64)
+    ball("Boy jaw", V(0, -0.05, 0.21), V(0.405, 0.345, 0.245), sk, h, seg=64)
+    for q in (-1, 1):
+        k = 0 if q < 0 else 1
+        ball("Boy ear", V(q * 0.425, -0.02, 0.33), V(0.065, 0.085, 0.115), sk, h, (0, R(q * 12), 0))
+        ball("Boy ear inner", V(q * 0.455, -0.05, 0.33), V(0.036, 0.05, 0.072), sk2, h, (0, R(q * 12), 0))
+        c, r = Vector(V(q * 0.155, -0.295, 0.435)), 0.145 * K
+        ball("Boy eye", c, r, wh, h)
+        ball(f"Boy_pupil{k}", c + Vector((0, -r * 0.965, 0)), (0.045, 0.045, 0.007), bk, h, (R(90), 0, 0))
+        lid = empty(f"BOY_lid{k}_pivot", c, h, (-1.25, 0, 0))
+        hemi(f"Boy eyelid{k}", (0, 0, 0), r * 1.09, sk2, lid, (0, 0, 0), 0.014)
+        b = empty(f"BOY_brow{k}_pivot", V(q * 0.165, -0.372, 0.645), h)
+        taper("Boy brow", [V(*c) for c in ((-q * 0.09, -0.012, -0.006), (-q * 0.03, -0.022, 0.014), (q * 0.05, 0.0, 0.012), (q * 0.115, 0.045, -0.016))], [0.017, 0.025, 0.022, 0.007], hair, b)
+        ball("Boy cheek", V(q * 0.245, -0.235, 0.215), V(0.155, 0.135, 0.13), sk, h)
+    ball("Boy nose", V(0, -0.435, 0.29), V(0.085, 0.085, 0.075), sk, h)
+
+    # hair: a thick cap, then locks lying over it and sticking out
+    ball("Boy hair cap", V(0, 0.075, 0.50), V(0.445, 0.405, 0.405), hair, h, seg=48)
+    locks = [  # root, middle, tip, thickness
+        ((-0.06, -0.16, 0.86), (-0.17, -0.31, 0.86), (-0.28, -0.35, 0.735), 0.085),
+        ((0.02, -0.17, 0.87), (-0.02, -0.34, 0.87), (-0.12, -0.39, 0.755), 0.085),
+        ((0.06, -0.15, 0.87), (0.14, -0.32, 0.87), (0.05, -0.39, 0.77), 0.080),
+        ((0.13, -0.12, 0.85), (0.26, -0.28, 0.84), (0.23, -0.36, 0.735), 0.085),
+        ((0.20, -0.06, 0.82), (0.36, -0.20, 0.70), (0.375, -0.245, 0.575), 0.080),
+        ((-0.18, -0.08, 0.83), (-0.34, -0.22, 0.70), (-0.385, -0.225, 0.56), 0.080),
+        ((-0.05, 0.02, 0.86), (-0.10, 0.02, 1.00), (-0.21, -0.02, 1.055), 0.075),
+        ((0.03, 0.08, 0.86), (0.06, 0.09, 1.03), (0.00, 0.06, 1.125), 0.075),
+        ((0.12, 0.03, 0.85), (0.20, 0.02, 0.98), (0.31, -0.03, 1.02), 0.075),
+        ((-0.20, 0.06, 0.78), (-0.35, 0.06, 0.86), (-0.46, 0.02, 0.84), 0.075),
+        ((0.24, 0.08, 0.76), (0.39, 0.08, 0.81), (0.49, 0.04, 0.76), 0.075),
+        ((-0.34, 0.12, 0.60), (-0.46, 0.14, 0.60), (-0.53, 0.12, 0.53), 0.070),
+        ((0.34, 0.12, 0.58), (0.46, 0.14, 0.56), (0.52, 0.12, 0.48), 0.070),
+        ((0.0, 0.36, 0.60), (-0.06, 0.49, 0.50), (-0.05, 0.54, 0.38), 0.085),
+        ((-0.20, 0.30, 0.45), (-0.27, 0.40, 0.30), (-0.30, 0.42, 0.18), 0.085),
+        ((0.20, 0.30, 0.45), (0.25, 0.41, 0.30), (0.24, 0.43, 0.17), 0.085),
+        ((0.0, 0.38, 0.40), (0.02, 0.44, 0.25), (-0.03, 0.44, 0.13), 0.085),
+    ]
+    for z, n, turn in ((0.74, 5, 0.0), (0.60, 7, 0.4), (0.44, 8, 0.1)):  # tufts lying down the back
+        for i in range(n):
+            g = R(12 + 156 * (i + 0.5 + 0.3 * math.sin(3 * i + z * 20)) / n)
+            w = math.sqrt(1 - ((z - 0.50) / 0.405) ** 2)
+            c = Vector((0.445 * w * math.cos(g), 0.075 + 0.405 * w * math.sin(g), z))
+            o = Vector((math.cos(g), math.sin(g), 0))
+            locks.append((c + o * -0.05 + Vector((0, 0, 0.06)), c + o * 0.035 + Vector((turn * 0.05, 0, -0.06)), c + o * 0.06 + Vector((0.05 * math.sin(5 * i), 0, -0.20)), 0.085))
+    for a, m, t, w in locks:
+        a, m, t = Vector(V(*a)), Vector(V(*m)), Vector(V(*t))
+        taper("Boy lock", [a, a.lerp(m, 0.6), m, m.lerp(t, 0.6), t], [w * K * f for f in (0.8, 1.05, 1.0, 0.62, 0.08)], hair, h)
+
+    # the moustache he will have at 16
+    u = empty("BOY_moustache_pivot", V(0, -0.405, 0.175), h)
+    for q in (-1, 1):
+        taper("Boy moustache", [V(*c) for c in ((q * 0.012, -0.012, 0.012), (q * 0.07, -0.022, 0.018), (q * 0.14, 0.004, -0.002), (q * 0.20, 0.045, -0.028))], [0.010, 0.017, 0.013, 0.003], hair, u)
+    u.scale = (0, 0, 0)
+
+    # big grin on the curve of the jaw, one front tooth gone (screen right)
+    hinge = Vector(V(0, -0.17, 0.135))
+    j = empty("BOY_mouth_pivot", hinge, h)
+
+    def face(x, z, out=0.0):  # a point on the jaw, given from the hinge
+        q = max(z, -0.045) + hinge.z
+        y = -0.05 * K - 0.345 * K * math.sqrt(max(0.05, 1 - (x / (0.405 * K)) ** 2 - ((q - 0.21 * K) / (0.245 * K)) ** 2))
+        return Vector((x, y - out - hinge.y, z))
+
+    W, n = 0.108, 20
+    top = [(W * (2 * i / n - 1), 0.012 + 0.024 * (2 * i / n - 1) ** 2) for i in range(n + 1)]
+    low = [(x, z - 0.098 * math.sqrt(max(0, 1 - (x / W) ** 2)) ** 1.15) for x, z in top]
+    v, rows = [], 8
+    for (x, z0), (_, z1) in zip(top, low):
+        v += [face(x, z0 + (z1 - z0) * r / rows, 0.012) for r in range(rows + 1)]
+    m = len(v)
+    v += [Vector((p.x, p.y + 0.09, p.z)) for p in v]
+    e = rows + 1
+    f = [(i * e + r, i * e + r + 1, (i + 1) * e + r + 1, (i + 1) * e + r) for i in range(n) for r in range(rows)]
+    f += [(i * e + r, (i + 1) * e + r, m + (i + 1) * e + r, m + i * e + r) for i in range(n) for r in (0, rows)]
+    me = bpy.data.meshes.new("Boy mouth")
+    me.from_pydata(v, [], f)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("Boy mouth", me)
+    bpy.context.collection.objects.link(o)
+    fin(o, "Boy mouth", mo, j)
+    taper("Boy lip", [face(x, z, 0.012) for x, z in top + low[-2:0:-1] + top[:2]], [0.0085] * (2 * n + 2), sk2, j)
+    ball("Boy tongue", face(0, -0.064, 0.008), (0.050, 0.014, 0.018), tn, j)
+    for x, w, t in ((-0.066, 0.033, 0.026), (-0.0235, 0.046, 0.042), (0.064, 0.034, 0.028)):
+        c = face(x, 0.012 + 0.024 * (x / W) ** 2 - t / 2, 0.014)
+        box("Boy tooth", c, (w, 0.020, t), tt, j, (0, 0, x * 2.2), bev=0.006)
+    return root
+
+
+def samosa():
+    """One fat samosa on its base, 0.8 wide, 0.66 tall, faces -y. SAMOSA_whole_pivot (scale 1) and SAMOSA_bite_pivot (scale 0) swap: whole or bitten."""
+    import random
+
+    rng = random.Random(4)
+    im = Image.new("RGB", (256, 256), (186, 112, 42))
+    d = ImageDraw.Draw(im)
+    for _ in range(150):  # fried patches, tiling
+        x, y, r = rng.randrange(256), rng.randrange(256), rng.randrange(6, 24)
+        c = rng.choice(((158, 86, 28), (204, 134, 56), (142, 74, 24), (212, 146, 68)))
+        for ax in (-256, 0, 256):
+            for ay in (-256, 0, 256):
+                d.ellipse((x + ax - r, y + ay - r * 0.8, x + ax + r, y + ay + r * 0.8), fill=c)
+    from PIL import ImageFilter
+
+    big = Image.new("RGB", (768, 768))
+    for i in range(9):
+        big.paste(im, (i % 3 * 256, i // 3 * 256))
+    crust = picmat("Samosa crust", big.filter(ImageFilter.GaussianBlur(7)).crop((256, 256, 512, 512)), 0.42, coat=0.25)
+    rimm, bub = mat("Samosa rim", (0.46, 0.19, 0.04), 0.42, coat=0.25), mat("Samosa bubble", (0.58, 0.28, 0.075), 0.36, coat=0.4)
+    pale, fill = mat("Samosa pastry", (0.86, 0.60, 0.28), 0.7), mat("Samosa potato", (0.66, 0.50, 0.07), 0.7)
+    pea, chilli = mat("Samosa pea", (0.17, 0.42, 0.05), 0.4, coat=0.3), mat("Samosa masala", (0.62, 0.10, 0.03), 0.5)
+    H, a0, seg = 0.66, 0.250, 96
+
+    def edge(th, p=7):  # a rounded triangle: flat side to the front, corners left, right and back
+        return a0 * sum(max(0, math.cos(th - R(q))) ** p for q in (-90, 30, 150)) ** (-1 / p)
+
+    def skin(th, t):
+        k = (1 - t ** 1.45) ** 0.86 * (1 - 0.14 * max(0, 1 - t / 0.07) ** 2)
+        r = edge(th, 7 - 2.5 * t) * k * (1 + 0.012 * math.sin(5 * th + 9 * t) + 0.010 * math.sin(11 * th - 14 * t))
+        return Vector((r * math.cos(th) + 0.035 * t * t, r * math.sin(th), H * t))
+
+    def mesh(name, v, f, m, par):
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(v, [], f)
+        o = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(o)
+        return fin(o, name, m, par)
+
+    def body(name, m, par, k=1.0):
+        T = [0, 0.02, 0.05, 0.1] + [0.1 + 0.8 * i / 22 for i in range(1, 23)] + [0.93, 0.955, 0.975, 0.99, 0.997]
+        v = [skin(i * math.tau / seg, t) for t in T for i in range(seg)] + [Vector((0, 0, 0)), Vector((0.035, 0, H))]
+        v = [Vector((q.x * k, q.y * k, q.z * k + (1 - k) * 0.3)) for q in v]
+        n = len(T)
+        f = [(r * seg + i, r * seg + (i + 1) % seg, (r + 1) * seg + (i + 1) % seg, (r + 1) * seg + i) for r in range(n - 1) for i in range(seg)]
+        f += [((i + 1) % seg, i, n * seg) for i in range(seg)] + [((n - 1) * seg + i, (n - 1) * seg + (i + 1) % seg, n * seg + 1) for i in range(seg)]
+        return mesh(name, v, f, m, par)
+
+    def rim(par):  # the pinched edge around the base
+        fine = [skin(i * math.tau / 2000, 0.05) for i in range(2001)]
+        run = [0]
+        for q, w in zip(fine, fine[1:]):
+            run.append(run[-1] + (w - q).length)
+        N, M, v, i = 34 * 8, 10, [], 0
+        for s in range(N):
+            while run[i + 1] < run[-1] * s / N:
+                i += 1
+            c = fine[i]
+            out = Vector((c.x, c.y, 0)).normalized()
+            for j in range(M):
+                g = j * math.tau / M
+                wave = math.cos(s * math.tau / 8 - g)  # leaning pinches, like a twisted rope
+                v.append(Vector((c.x, c.y, 0.045)) + out * (0.012 + (0.036 + 0.008 * wave) * math.cos(g)) + Vector((0, 0, (0.027 + 0.007 * wave) * math.sin(g))))
+        f = [(s * M + j, ((s + 1) % N) * M + j, ((s + 1) % N) * M + (j + 1) % M, s * M + (j + 1) % M) for s in range(N) for j in range(M)]
+        return mesh("Samosa crimp", v, f, rimm, par)
+
+    def cut(o, balls, m):
+        """Bite balls out of a shape; the cut face gets material m."""
+        for c, r in balls:
+            b = ball("Bite", c, r, m, seg=40)
+            k = o.modifiers.new("b", "BOOLEAN")
+            k.operation, k.object, k.solver = "DIFFERENCE", b, "EXACT"
+            k.material_mode = "TRANSFER"
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier="b")
+            bpy.data.objects.remove(b)
+
+    spots = []
+    while len(spots) < 40:
+        th, t, r = rng.uniform(0, math.tau), rng.uniform(0.14, 0.86), rng.choice((0.010, 0.013, 0.017, 0.023))
+        c = skin(th, t)
+        if all((c - q).length > r + w + 0.02 for q, w in spots):
+            spots.append((c * (1 - 0.35 * r / c.length), r))
+
+    def bubbles(par, skip=()):
+        obs = [ball("Bubble", c, (r, r, r), bub, seg=12) for c, r in spots if all((c - Vector(q)).length > w + r for q, w in skip)]
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in obs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = obs[0]
+        bpy.ops.object.join()
+        o = bpy.context.object
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        fin(o, "Samosa bubbles", bub, par)
+
+    root = empty("SAMOSA_root", (0, 0, 0))
+    w = empty("SAMOSA_whole_pivot", (0, 0, 0), root)
+    box_uv(body("Samosa", crust, w), 0.55)
+    rim(w)
+    bubbles(w)
+
+    b = empty("SAMOSA_bite_pivot", (0, 0, 0), root)
+    bites = [((-0.13, -0.19, 0.60), 0.16), ((0.05, -0.23, 0.52), 0.17), ((0.21, -0.15, 0.57), 0.17), ((0.05, 0.0, 0.69), 0.20)]
+    o = body("Samosa bitten", crust, b)
+    box_uv(o, 0.55)
+    cut(o, bites, pale)
+    o = body("Samosa filling", fill, b, 0.90)
+    cut(o, [((x, y - 0.012, z + 0.012), r - 0.012) for (x, y, z), r in bites], fill)
+    rim(b)
+    bubbles(b, bites)
+    # lumps of potato, peas and masala sitting on the bitten face
+    bpy.context.view_layer.update()
+    tree = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    n, used = 0, []
+    for _ in range(400):
+        x, z = rng.uniform(-0.18, 0.22), rng.uniform(0.32, 0.60)
+        hit, at, no, _i = tree.ray_cast(Vector((x, -1, z + 0.5)), Vector((0, 1, -0.5)).normalized())
+        if not hit or not any(abs((at - Vector((c[0], c[1] - 0.012, c[2] + 0.012))).length - (r - 0.012)) < 0.004 for c, r in bites):
+            continue
+        if any((at - q).length < 0.052 for q in used):
+            continue
+        used.append(at)
+        m, r = ((pea, 0.030), (fill, 0.034), (chilli, 0.011), (fill, 0.028), (pea, 0.027), (chilli, 0.012))[n % 6]
+        ball("Samosa bit", at, (r, r, r * 0.9), m, b, seg=16)
+        n += 1
+        if n == 16:
+            break
+    b.scale = (0, 0, 0)
     return root
 
 
@@ -3821,3 +4113,427 @@ def village_pond():
         ball("Hill", (x, 40, -0.5), (w, 5, h), hill[i % 2])
     clouds([(-5, 11), (6.5, 13.5), (0.5, 16.5), (14, 11), (21, 14)], 36, 1.15)
     return under("VILLAGE_root", old)
+
+
+def fur_mat(name, c):
+    """A warm plush coat: soft sheen and fine streaks running down the fur."""
+    m = mat(name, c, 0.7, sheen=0.3)
+    N, L = m.node_tree.nodes, m.node_tree.links
+    g, k, n, b = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeMapping"), N.new("ShaderNodeTexNoise"), N.new("ShaderNodeBump")
+    k.inputs["Scale"].default_value = (1, 1, 0.22)
+    n.inputs["Scale"].default_value = 16
+    b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = 0.35, 0.03
+    L.new(g.outputs["Object"], k.inputs[0])
+    L.new(k.outputs[0], n.inputs["Vector"])
+    L.new(n.outputs[0], b.inputs["Height"])
+    L.new(b.outputs[0], N["Principled BSDF"].inputs["Normal"])
+    return m
+
+
+def sloth():
+    """The delivery sloth. 2.6 tall, faces -y, feet at z = 0. L is screen left (-x), R is screen right (+x). Faces: sloth_expression() in lib.py.
+
+    Arms and legs hang along their own -z, so reach() works (hand = 0.60). On x: shoulder and hip negative = forward and up;
+    elbow negative = forearm forward; knee positive = shin back. On y: outwards is positive for L, negative for R (arms rest at 13 degrees).
+    SLOTH_hand_*_pivot: turn z 180 degrees for palm up when the arm is forward. SLOTH_foot_*_pivot: x 90 degrees points the toes along the leg.
+    Closed mouths are three lines (SLOTH_smile_pivot, SLOTH_grin_pivot, SLOTH_press_pivot): only one is at scale 1.
+    """
+    fur, lt = fur_mat("Sloth fur", (0.30, 0.185, 0.115)), fur_mat("Sloth belly", (0.54, 0.385, 0.25))
+    cream, dark = mat("Sloth face", (0.90, 0.75, 0.55), 0.6, sheen=0.2), mat("Sloth patch", (0.10, 0.045, 0.025), 0.6, sheen=0.2)
+    lidm, claw = mat("Sloth lid", (0.25, 0.13, 0.075), 0.5), mat("Sloth claw", (0.97, 0.89, 0.72), 0.25, coat=0.6)
+    white, black = mat("Sloth eye", (0.97, 0.97, 0.94), 0.12, coat=1), mat("Sloth black", (0.02, 0.012, 0.012), 0.22, coat=1)
+    maw, tongue, blush = mat("Sloth mouth", (0.25, 0.015, 0.025), 0.6), mat("Sloth tongue", (0.93, 0.35, 0.36), 0.4), mat("Sloth cheek", (0.93, 0.62, 0.43), 0.6)
+    glint = mat("Sloth glint", (1, 1, 1), 0.2, emit=1)
+    root = empty("SLOTH_root", (0, 0, 0))
+
+    def tuft(a, b, r, par, bend=(0, 0, 0)):
+        a, b = Vector(a), Vector(b)
+        taper("Sloth tuft", [a, a.lerp(b, 0.4) + Vector(bend), a.lerp(b, 0.8) + Vector(bend) * 0.6, b], [r, r * 0.95, r * 0.5, r * 0.08], fur, par)
+
+    def furball(n, l, sz, m, par):
+        o = ball(n, l, sz, None, None)  # scale applied, so the fur streaks have one size everywhere
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        return fin(o, n, m, par)
+
+    # ---- body
+    hz = 0.72
+    b = empty("SLOTH_body_pivot", (0, 0, hz), root)
+    rings = [(0.50, 0.20, 0.16, 0.02), (0.54, 0.30, 0.25, 0.02), (0.66, 0.395, 0.33, 0.01), (0.85, 0.43, 0.365, 0), (1.10, 0.42, 0.35, 0),
+             (1.35, 0.37, 0.30, 0), (1.55, 0.31, 0.25, 0), (1.70, 0.22, 0.19, 0), (1.80, 0.12, 0.10, 0)]  # fmt: skip
+    turned("Sloth body", [(z - hz, x, y, o) for z, x, y, o in rings], fur, b, 48)
+    furball("Sloth belly", (0, -0.13, 0.93 - hz), (0.32, 0.285, 0.36), lt, b)
+    furball("Sloth tail", (0, 0.36, 0.72 - hz), (0.11, 0.12, 0.10), fur, b)
+
+    for x, z, tx in ((-0.09, 1.50, -0.12), (0.09, 1.50, 0.12), (0, 1.44, 0.01)):
+        tuft((x, -0.20, z - hz), (tx, -0.35, z - hz - 0.17), 0.075, b, (0, -0.03, 0.02))
+
+    # ---- long arms, short legs, three claws each
+    for s in (-1, 1):
+        side = "L" if s < 0 else "R"
+        a = empty(f"SLOTH_arm_{side}_pivot", (s * 0.37, 0, 1.50 - hz), b, (0, R(-s * 13), 0))
+        furball("Sloth shoulder", (0, 0, 0), (0.14, 0.145, 0.145), fur, a)
+        taper("Sloth upper arm", [(0, 0, 0.02), (0, 0, -0.18), (0, 0, -0.36), (0, 0, -0.54)], [0.142, 0.13, 0.112, 0.107], fur, a)
+        e = empty(f"SLOTH_elbow_{side}_pivot", (0, 0, -0.54), a)
+        furball("Sloth elbow", (0, 0, 0), 0.107, fur, e)
+        taper("Sloth forearm", [(0, 0, 0), (0, 0, -0.18), (0, 0, -0.36), (0, 0, -0.50), (0, 0, -0.60)], [0.107, 0.122, 0.13, 0.126, 0.08], fur, e)
+        tuft((s * 0.03, 0.05, 0.03), (s * 0.13, 0.19, -0.12), 0.075, e, (s * 0.02, 0.03, 0.02))
+        tuft((s * 0.05, 0.03, -0.10), (s * 0.18, 0.10, -0.25), 0.065, e, (s * 0.02, 0.02, 0.02))
+        tuft((s * 0.06, 0.0, -0.32), (s * 0.19, 0.03, -0.47), 0.065, e, (s * 0.02, 0, 0.02))
+        tuft((s * 0.045, 0.02, 0.0), (s * 0.20, 0.03, -0.12), 0.08, a, (s * 0.03, 0, 0.02))
+        w = empty(f"SLOTH_hand_{side}_pivot", (0, 0, -0.52), e)
+        furball("Sloth palm", (0, 0, -0.05), (0.126, 0.112, 0.135), fur, w)
+        for q in (-1, 0, 1):
+            x, n = q * 0.074, 0.24 - abs(q) * 0.02
+            taper("Sloth claw", [(x, -0.01, -0.13), (x * 1.12, -0.015, -0.13 - n * 0.5), (x * 1.18, 0.03, -0.13 - n * 0.95), (x * 1.18, 0.085, -0.13 - n * 1.02)], [0.036, 0.038, 0.032, 0.014], claw, w)
+        if s > 0:
+            empty("SLOTH_hold", (0, 0.10, -0.12), w)
+
+        g = empty(f"SLOTH_leg_{side}_pivot", (s * 0.21, -0.03, hz - 0.02), root)
+        furball("Sloth hip", (0, 0, 0), (0.165, 0.175, 0.165), fur, g)
+        taper("Sloth thigh", [(0, 0, 0), (0, 0, -0.10), (0, 0, -0.20), (0, 0, -0.30)], [0.16, 0.155, 0.145, 0.135], fur, g)
+        k = empty(f"SLOTH_knee_{side}_pivot", (0, 0, -0.30), g)
+        furball("Sloth knee", (0, 0, 0), 0.137, fur, k)
+        taper("Sloth shin", [(0, 0, 0), (0, 0, -0.09), (0, 0, -0.18), (0, 0, -0.27)], [0.135, 0.132, 0.13, 0.12], fur, k)
+        f = empty(f"SLOTH_foot_{side}_pivot", (0, 0, -0.29), k)
+        furball("Sloth foot", (0, -0.05, -0.02), (0.14, 0.185, 0.092), fur, f)
+        for q in (-1, 0, 1):
+            x, n = q * 0.08, 0.19 - abs(q) * 0.02
+            taper("Sloth claw", [(x, -0.17, -0.035), (x * 1.12, -0.17 - n * 0.5, -0.02), (x * 1.18, -0.17 - n * 0.95, -0.045), (x * 1.18, -0.17 - n * 1.05, -0.085)], [0.036, 0.038, 0.032, 0.014], claw, f)
+
+    # ---- head: every flat feature is laid on the front of these three shapes
+    h = empty("SLOTH_head_pivot", (0, -0.04, 1.66), b)
+    h.location.z -= hz
+    skull, mask, muzzle = ((0, 0, 0.36), (0.57, 0.50, 0.48)), ((0, -0.16, 0.33), (0.475, 0.40, 0.41)), ((0, -0.42, 0.205), (0.25, 0.205, 0.125))
+    ball("Sloth head", *skull, fur, h, seg=64)
+    ball("Sloth mask", *mask, cream, h, seg=64)
+    ball("Sloth muzzle", *muzzle, cream, h, seg=64)
+
+    def face(x, z, out=0.0):
+        y = 0
+        for c, r in (skull, mask, muzzle):
+            t = 1 - ((x - c[0]) / r[0]) ** 2 - ((z - c[2]) / r[2]) ** 2
+            if t > 0:
+                y = min(y, c[1] - r[1] * math.sqrt(t))
+        return Vector((x, y - out, z))
+
+    def patch(s):
+        """The dark tear shape round an eye, sloping down and out."""
+        v, f, seg, n = [], [], 40, 10
+        for i in range(n + 1):
+            for j in range(seg):
+                t, q = j * math.tau / seg, i / n
+                u, w = 0.232 * q * math.cos(t), 0.168 * q * math.sin(t) * (1 - 0.38 * math.cos(t))
+                x, z = 0.252 + u * math.cos(R(42)) + w * math.sin(R(42)), 0.375 - u * math.sin(R(42)) + w * math.cos(R(42))
+                p = face(min(x, 0.5), z, 0.03 * math.sqrt(1 - q * q) - 0.006)
+                v.append((s * p.x, p.y, p.z))
+        for i in range(n):
+            for j in range(seg):
+                c = (i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j)
+                f.append(c if s < 0 else c[::-1])
+        me = bpy.data.meshes.new("Sloth patch")
+        me.from_pydata(v, [], f)
+        o = bpy.data.objects.new("Sloth patch", me)
+        bpy.context.collection.objects.link(o)
+        fin(o, "Sloth patch", dark, h)
+
+    for i, (x, tx, tz) in enumerate(((-0.10, -0.24, 0.93), (0.02, -0.05, 1.0), (0.11, 0.17, 0.96), (0.19, 0.33, 0.87))):
+        tuft((x, -0.05 + 0.03 * (i % 2), 0.76), (tx, -0.10, tz), 0.1, h, (0.02, 0, 0.03))
+    for k, s in enumerate((-1, 1)):
+        tuft((s * 0.48, 0.0, 0.26), (s * 0.67, -0.03, 0.10), 0.10, h, (s * 0.03, 0, 0.02))
+        tuft((s * 0.42, 0.0, 0.13), (s * 0.55, -0.03, -0.06), 0.09, h, (s * 0.03, 0, 0.01))
+        patch(s)
+        c, r = Vector((s * 0.205, -0.455, 0.42)), 0.148
+        g = empty(f"SLOTH_gaze{k}", c, h)
+        ball(f"Sloth eyeball{k}", (0, 0, 0), r, white, g, seg=64)
+        ball(f"Sloth pupil{k}", (0, -r * 0.965, 0), (0.05, 0.05, 0.0085), black, g, (R(90), 0, 0))
+        ball(f"Sloth glint{k}", (-0.018, -r * 1.025, 0.018), (0.014, 0.005, 0.014), glint, g, seg=16)
+        lid_ = empty(f"SLOTH_lid{k}_pivot", c, h)
+        hemi(f"Sloth eyelid{k}", (0, 0, 0), r * 1.07, lidm, lid_, (0, 0, 0), 0.014)
+        br = empty(f"SLOTH_brow{k}_pivot", face(s * 0.2, 0.635, 0.012), h)
+        taper("Sloth brow", [(-s * 0.09, 0, -0.005), (-s * 0.03, -0.012, 0.012), (s * 0.04, -0.005, 0.012), (s * 0.1, 0.035, -0.01)], [0.012, 0.031, 0.028, 0.01], dark, br)
+        ck = empty(f"SLOTH_cheek_{'LR'[k]}_pivot", (s * 0.295, -0.335, 0.165), h)
+        ball("Sloth cheek", (0, 0, 0), (0.175, 0.18, 0.15), blush, ck)
+        ck.scale = (0.2,) * 3
+    ball("Sloth nose", face(0, 0.285, -0.015), (0.115, 0.055, 0.062), black, h)
+    ball("Sloth nose shine", face(-0.035, 0.32, 0.026), (0.03, 0.008, 0.011), glint, h, seg=16)
+
+    # ---- mouth: a jaw on a hinge under the muzzle, and the closed-mouth lines
+    j = empty("SLOTH_mouth_pivot", (0, -0.22, 0.15), h)
+    ball("Sloth jaw", (0, -0.165, -0.068), (0.185, 0.185, 0.075), cream, j)
+    ball("Sloth mouth in", (0, -0.165, -0.041), (0.165, 0.172, 0.062), maw, j)
+    ball("Sloth mouth tongue", (0, -0.195, -0.013), (0.09, 0.125, 0.045), tongue, j)
+    for n, half, z0, up, th in (("smile", 0.24, 0.132, 0.068, 0.0125), ("grin", 0.275, 0.126, 0.092, 0.0145), ("press", 0.12, 0.134, -0.014, 0.015)):
+        g = empty(f"SLOTH_{n}_pivot", face(0, z0), h)
+        pts = [face(half * i / 8, z0 + up * abs(i / 8) ** 2, 0.004) - g.location for i in range(-8, 9)]
+        taper(f"Sloth {n}", pts, [th * (0.6 + 0.4 * (1 - abs(i / 8) ** 3)) for i in range(-8, 9)], black, g)
+        g.scale = (1 if n == "smile" else 0.001,) * 3
+    return root
+
+
+def crow():
+    """The gangster crow. 1.5 tall (crest to 1.65), faces -y, feet at z = 0. L is screen left (-x), R is screen right (+x). Faces: crow_expression() in lib.py.
+
+    Wings hang along their own -z with the feathers fanning to +y (back), so reach() works (hand = 0.42).
+    CROW_wing_*_pivot: x negative = forward and up (-90 degrees points at the camera), then z swings it sideways (out is + for R, - for L).
+    On y alone the wing opens flat like a flying bird: out is + for L, - for R. CROW_wingtip_*_pivot (elbow): x negative = tip forward.
+    CROW_head_pivot: x positive = beak down, z positive = beak to screen right. CROW_tail_pivot: x positive = tail up.
+    One mesh per moving part and colour, because up to 30 of them share a shot.
+    """
+    blue, wingm = mat("Crow feathers", (0.006, 0.009, 0.024), 0.34, coat=0.5, sheen=0.15), mat("Crow wing", (0.010, 0.017, 0.052), 0.32, coat=0.5, sheen=0.15)
+    tipm, neck = mat("Crow highlight", (0.025, 0.042, 0.125), 0.34, coat=0.5), mat("Crow neck", (0.36, 0.37, 0.41), 0.6, sheen=0.3)
+    beak, leg = mat("Crow beak", (0.13, 0.13, 0.15), 0.26, coat=0.7), mat("Crow leg", (0.07, 0.07, 0.085), 0.4, coat=0.3)
+    white, black = mat("Crow eye", (0.97, 0.97, 0.94), 0.12, coat=1), mat("Crow black", (0.01, 0.01, 0.012), 0.2, coat=1)
+    lidm, browm = mat("Crow lid", (0.055, 0.072, 0.15), 0.45), mat("Crow brow", (0.20, 0.235, 0.36), 0.5)
+    maw, tongue, glint = mat("Crow mouth", (0.30, 0.015, 0.03), 0.6), mat("Crow tongue", (0.92, 0.32, 0.36), 0.4), mat("Crow glint", (1, 1, 1), 0.2, emit=1)
+
+    # ---- three shapes, each returns (points, faces)
+    def egg(c, r, seg=20, half=False):
+        r = r if hasattr(r, "__len__") else (r,) * 3
+        n = seg // 4 if half else seg // 2
+        v, f = [(c[0], c[1], c[2] + r[2])], []
+        for i in range(1, n + 1 if half else n):
+            a = i * (math.pi / 2 if half else math.pi) / n
+            v += [(c[0] + r[0] * math.sin(a) * math.cos(j * math.tau / seg), c[1] + r[1] * math.sin(a) * math.sin(j * math.tau / seg), c[2] + r[2] * math.cos(a)) for j in range(seg)]
+        rows = n if half else n - 1
+        f += [(0, 1 + j, 1 + (j + 1) % seg) for j in range(seg)]
+        f += [(1 + i * seg + j, 1 + (i + 1) * seg + j, 1 + (i + 1) * seg + (j + 1) % seg, 1 + i * seg + (j + 1) % seg) for i in range(rows - 1) for j in range(seg)]
+        e = 1 + (rows - 1) * seg
+        v.append((c[0], c[1], c[2] if half else c[2] - r[2]))
+        f += [(e + (j + 1) % seg, e + j, len(v) - 1) for j in range(seg)]
+        return v, f
+
+    def loft(pts, sizes, side, seg=8, up=1.0, down=1.0):
+        """Tube through pts; sizes = (half width along `side`, half thickness). up / down flatten one half."""
+        pts, v, f = [Vector(p) for p in pts], [], []
+        for i, (p, (a, b)) in enumerate(zip(pts, sizes)):
+            t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+            u = Vector(side)
+            u = (u - t * u.dot(t)).normalized()
+            n = t.cross(u)
+            for j in range(seg):
+                c, s = math.cos(j * math.tau / seg), math.sin(j * math.tau / seg)
+                v.append(p + u * a * c + n * b * s * (up if s > 0 else down))
+        for i in range(len(pts) - 1):
+            f += [(i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j) for j in range(seg)]
+        for ring, p in ((0, pts[0]), (len(pts) - 1, pts[-1])):
+            v.append(p)
+            f += [(ring * seg + j, ring * seg + (j + 1) % seg, len(v) - 1) for j in range(seg)]
+        return v, f
+
+    def feather(a, d, L, w, side, bend=(0, 0, 0), th=0.018):
+        a, d, bend = Vector(a), Vector(d).normalized(), Vector(bend)
+        T = ((0, 0.45), (0.2, 0.8), (0.5, 1), (0.75, 0.92), (0.9, 0.62), (0.98, 0.25))
+        return loft([a + d * L * t + bend * t * t for t, _ in T], [(w * q, th * (0.4 + 0.6 * q)) for _, q in T], side)
+
+    def mesh(n, shapes, m, par, loc=(0, 0, 0)):
+        v, f = [], []
+        for a, b in shapes:
+            f += [tuple(i + len(v) for i in q) for q in b]
+            v += [tuple(p) for p in a]
+        me = bpy.data.meshes.new(n)
+        me.from_pydata(v, [], f)
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(n, me)
+        bpy.context.collection.objects.link(o)
+        o.location = loc
+        return fin(o, n, m, par)
+
+    root = empty("CROW_root", (0, 0, 0))
+    hz = 0.36
+    b = empty("CROW_body_pivot", (0, 0, hz), root)
+    mesh("Crow body", [egg((0, 0.01, 0.23), (0.30, 0.275, 0.33), 24)], blue, b)
+
+    # ---- neck and chest collar: a shaggy ruff, all in "Crow neck"
+    ruff = [egg((0, -0.015, 0.45), (0.275, 0.255, 0.20), 18)]
+    for row, (n, z, L, tuck) in enumerate(((12, 0.42, 0.25, 0.9), (10, 0.53, 0.22, 1.0))):
+        for i in range(n):
+            t = (i + 0.5 * row) * math.tau / n
+            c, s = math.cos(t), math.sin(t)
+            front = max(0, -s)
+            ruff.append(feather((0.243 * c, 0.226 * s - 0.015, z), (0.30 * c * tuck, 0.30 * s * tuck, -1), L + 0.08 * front, 0.085, (-s, c, 0), (-0.015 * c, -0.015 * s, 0), 0.026))
+    mesh("Crow collar", ruff, neck, b)
+
+    t = empty("CROW_tail_pivot", (0, 0.22, 0.10), b)
+    mesh("Crow tail", [feather((0.03 * i, 0, 0.012 * (2 - abs(i))), (0.24 * i, 1, -0.55), 0.36 - 0.025 * abs(i), 0.062, (1, 0, 0), (0, 0, 0.04)) for i in range(-2, 3)], wingm, t)
+
+    # ---- wings used like arms: the front feather is the pointing finger
+    for s, side in ((-1, "L"), (1, "R")):
+        w = empty(f"CROW_wing_{side}_pivot", (s * 0.275, 0.01, 0.42), b, (R(16), R(-s * 12), R(-s * 28)))
+        up = [egg((0, 0.01, -0.03), (0.085, 0.13, 0.12), 14), egg((0, 0.02, -0.15), (0.07, 0.145, 0.20), 14)]
+        mesh(f"Crow wing {side}", up, wingm, w)
+        mesh(f"Crow wing {side} back", [feather((-s * 0.012 * i, 0.02 + 0.035 * i, -0.06 + 0.01 * i), (0, 0.30 + 0.2 * i, -1), 0.40 - 0.04 * i, 0.068, (0, 1, 0)) for i in range(4)], blue, w)
+        mesh(f"Crow wing {side} scallops", [feather((s * 0.045, -0.045 + 0.055 * i, -0.02 - 0.015 * (i % 2)), (s * 0.05, 0.05 + 0.12 * i, -1), 0.19, 0.052, (0, 1, 0), (-s * 0.02, 0, 0), 0.02) for i in range(3)], tipm, w)
+        e = empty(f"CROW_wingtip_{side}_pivot", (0, 0, -0.26), w)
+        mesh(f"Crow wingtip {side}", [egg((0, 0.012, -0.05), (0.06, 0.125, 0.15), 14)], wingm, e)
+        fan = [feather((-s * 0.008 * i, -0.055 + 0.032 * i, -0.08), (0, -0.02 + 0.20 * i, -1), q, 0.056, (0, 1, 0), (0, 0.02, 0), 0.02) for i, q in enumerate((0.37, 0.35, 0.32, 0.28, 0.23))]
+        mesh(f"Crow wingtip {side} feathers", fan[::2], wingm, e)
+        mesh(f"Crow wingtip {side} feathers 2", fan[1::2], tipm, e)
+        if s > 0:
+            empty("CROW_hold", (0, -0.05, -0.42), e)
+
+        g = empty(f"CROW_leg_{side}_pivot", (s * 0.125, 0.0, hz - 0.02), root)
+        mesh(f"Crow thigh {side}", [egg((0, 0, -0.05), (0.095, 0.105, 0.115), 14)], blue, g)
+        foot = [loft([(0, 0, -0.10), (0, 0.012, -0.20), (0, 0, -0.315)], [(0.027, 0.027), (0.023, 0.023), (0.03, 0.03)], (1, 0, 0), 10)]
+        for q in (-1, 0, 1):
+            d = Vector((q * 0.62, -1, 0)).normalized()
+            n = 0.17 if q == 0 else 0.15
+            foot.append(loft([Vector((0, 0.012, -0.312))] + [d * n * k + Vector((0, 0, z - 0.34)) for k, z in ((0.35, 0.032), (0.7, 0.03), (0.92, 0.022), (1.08, 0.008))], [(0.026, 0.024), (0.024, 0.022), (0.026, 0.022), (0.017, 0.015), (0.004, 0.004)], (-d.y, d.x, 0), 6))
+        mesh(f"Crow foot {side}", foot, leg, g)
+
+    # ---- head
+    h = empty("CROW_head_pivot", (0, -0.02, 0.56), b)
+    mesh("Crow head", [egg((0, 0, 0.25), (0.355, 0.32, 0.30), 28)], blue, h)
+    mesh("Crow crest", [feather((0.045, 0.0, 0.52), (0.42, -0.05, 1), 0.23, 0.042, (1, 0, -0.3), (0.05, 0, -0.01), 0.017)], tipm, h)
+    f = empty("CROW_bent_feather", (-0.035, -0.02, 0.52), h)
+    p = [(0, 0, 0), (-0.018, 0, 0.07), (-0.035, 0, 0.135), (-0.047, 0, 0.17), (-0.085, 0, 0.18), (-0.15, -0.005, 0.145), (-0.205, -0.01, 0.105), (-0.235, -0.01, 0.078)]
+    mesh("Crow bent feather", [loft(p, [(0.02, 0.012), (0.032, 0.015), (0.034, 0.015), (0.024, 0.015), (0.028, 0.015), (0.044, 0.015), (0.03, 0.012), (0.006, 0.006)], (0.75, 0, 0.66))], tipm, f)
+
+    for k, s in enumerate((-1, 1)):
+        c, r = Vector((s * 0.150, -0.225, 0.325)), 0.142
+        g = empty(f"CROW_gaze{k}", c, h)
+        mesh(f"Crow eyeball{k}", [egg((0, 0, 0), r, 24)], white, g)
+        ball(f"Crow pupil{k}", (0, -r * 0.965, 0), (0.042, 0.042, 0.0085), black, g, (R(90), 0, 0), seg=16)
+        ball(f"Crow glint{k}", (-0.015, -r * 1.025, 0.016), (0.012, 0.004, 0.012), glint, g, seg=8)
+        l = empty(f"CROW_lid{k}_pivot", c, h)
+        mesh(f"Crow eyelid{k}", [egg((0, 0, 0), r * 1.09, 24, half=True)], lidm, l)
+        br = empty(f"CROW_brow{k}_pivot", (s * 0.155, -0.312, 0.485), h)
+        mesh(f"Crow brow{k}", [loft([(-s * 0.135, -0.03, -0.012), (-s * 0.105, -0.035, 0), (-s * 0.03, -0.03, 0.01), (s * 0.05, -0.005, 0.01), (s * 0.105, 0.035, 0), (s * 0.135, 0.06, -0.012)], [(0.022, 0.018), (0.040, 0.034), (0.043, 0.036), (0.036, 0.032), (0.022, 0.022), (0.004, 0.004)], (0, 0, 1), 10)], browm, br)
+
+    # ---- beak: the top half is fixed, the lower half hangs on the hinge
+    top = [(0, -0.20, 0.185), (0, -0.33, 0.188), (0, -0.46, 0.182), (0, -0.58, 0.165), (0, -0.68, 0.135), (0, -0.735, 0.10), (0, -0.755, 0.072)]
+    mesh("Crow beak", [loft(top, [(0.165, 0.13), (0.158, 0.13), (0.135, 0.115), (0.10, 0.092), (0.062, 0.062), (0.03, 0.034), (0.006, 0.006)], (1, 0, 0), 20, down=0.22)], beak, h)
+    mesh("Crow nostrils", [egg((s * 0.088, -0.435, 0.262), (0.012, 0.028, 0.013), 8) for s in (-1, 1)], black, h)
+    mesh("Crow mouth in", [egg((0, -0.27, 0.135), (0.125, 0.11, 0.075), 16), loft([(0, y, z - 0.012) for _, y, z in top[1:5]], [(0.13, 0.018), (0.112, 0.018), (0.08, 0.017), (0.045, 0.014)], (1, 0, 0), 10)], maw, h)
+    j = empty("CROW_mouth_pivot", (0, -0.24, 0.145), h)
+    low = [(0, 0.03, 0.0), (0, -0.10, 0.003), (0, -0.22, 0.002), (0, -0.33, -0.004), (0, -0.41, -0.012), (0, -0.45, -0.018)]
+    mesh("Crow lower beak", [loft(low, [(0.145, 0.085), (0.138, 0.085), (0.112, 0.072), (0.076, 0.052), (0.038, 0.028), (0.006, 0.006)], (1, 0, 0), 20, up=0.15)], beak, j)
+    mesh("Crow lower mouth", [loft([(0, y, z + 0.011) for _, y, z in low[:5]], [(0.115, 0.012), (0.112, 0.012), (0.088, 0.012), (0.054, 0.01), (0.02, 0.006)], (1, 0, 0), 12)], maw, j)
+    mesh("Crow tongue", [loft([(0, 0.0, 0.015), (0, -0.10, 0.026), (0, -0.20, 0.028), (0, -0.265, 0.032), (0, -0.285, 0.034)], [(0.05, 0.015), (0.062, 0.02), (0.056, 0.018), (0.034, 0.013), (0.008, 0.005)], (1, 0, 0), 12)], tongue, j)
+    return root
+
+
+def pillow(name, hw, hh, d, m, par, loc, curve=0.0, p=0.55):
+    """A soft panel facing -y with round corners, 2*hw wide, 2*hh tall, 2*d thick. curve bends its sides back (y = curve * x * x)."""
+    v, f, seg, n = [], [], 64, 12
+
+    def out(c, k):
+        return math.copysign(abs(c) ** p, c) * k
+
+    for s in (-1, 1):
+        for i in range(n + 1):
+            q = math.sin(i / n * math.pi / 2)
+            for j in range(seg):
+                t = j * math.tau / seg
+                x, z = out(math.cos(t), hw * q), out(math.sin(t), hh * q)
+                v.append((x, curve * x * x + s * d * math.sqrt(max(0, 1 - q**4)), z))
+    for s in (0, 1):
+        o = s * (n + 1) * seg
+        for i in range(n):
+            for j in range(seg):
+                k = (j + 1) % seg
+                f.append((o + i * seg + j, o + i * seg + k, o + (i + 1) * seg + k, o + (i + 1) * seg + j))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0002)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    return fin(o, name, m, par)
+
+
+def scooter():
+    """Round retro delivery scooter, 2.7 long, faces -y, wheels on z = 0 (radius 0.34), seat top z = 1.0. L is -x, R is +x, as on the sloth.
+
+    SCOOTER_lift_pivot carries everything: NEGATIVE x raises the front. Its wheel is round, so also lift it by 0.34 * (1 - cos(angle)).
+    Wheels roll forward (towards -y) with positive x. SCOOTER_box_lid_pivot opens with negative x. Rider: ride() in lib.py.
+    The two "Box text" objects are found with model.all("Box text").
+    """
+    teal, yel = mat("Scooter teal", (0.0, 0.40, 0.40), 0.25, coat=0.8), mat("Scooter yellow", (1, 0.60, 0.03), 0.3, coat=0.6)
+    rub, chrome = mat("Scooter rubber", (0.022, 0.022, 0.026), 0.75), mat("Scooter chrome", (0.85, 0.86, 0.9), 0.14, 1)
+    seatm, matm = mat("Scooter seat", (0.27, 0.105, 0.045), 0.45, coat=0.2), mat("Scooter board mat", (0.05, 0.055, 0.065), 0.8)
+    lamp, tail = mat("Scooter lamp", (1, 0.95, 0.75), 0.1, emit=0.6), mat("Scooter tail light", (0.8, 0.03, 0.03), 0.2, coat=1)
+    cream, ink = mat("Scooter label", (0.98, 0.93, 0.80), 0.5), mat("Scooter label ink", (0.0, 0.16, 0.17), 0.5)
+    q, fy, ry, rad = (0, R(90), 0), -1.02, 0.74, 0.34
+    root = empty("SCOOTER_root", (0, 0, 0))
+    lift = empty("SCOOTER_lift_pivot", (0, ry, 0), root)
+    b = empty("SCOOTER_body", (0, -ry, 0), lift)  # so everything below is in plain scooter coordinates
+
+    def wheel(name, loc, par):
+        w = empty(name, loc, par)
+        tor("Scooter tyre", (0, 0, 0), rad - 0.11, 0.11, rub, w, q)
+        cyl("Scooter rim", (0, 0, 0), 0.165, 0.17, yel, w, q, 0.03)
+        cyl("Scooter hub", (0, 0, 0), 0.055, 0.215, chrome, w, q, 0.015)
+        for i in range(5):
+            a = i * math.tau / 5
+            cyl("Scooter rim hole", (0, 0.108 * math.cos(a), 0.108 * math.sin(a)), 0.027, 0.174, rub, w, q, 0)
+
+    # ---- body: fat footboard, round tail, curved leg shield with the front stripe
+    wheel("SCOOTER_wheel_rear_pivot", (0, ry, rad), b)
+    box("Scooter footboard", (0, -0.30, 0.55), (0.88, 0.84, 0.28), teal, b, bev=0.12)
+    box("Scooter board mat", (0, -0.36, 0.69), (0.70, 0.52, 0.03), matm, b, bev=0.014)
+    box("Scooter tail body", (0, 0.50, 0.66), (0.60, 1.20, 0.50), teal, b, bev=0.17)
+    for s in (-1, 1):
+        ball("Scooter side bulge", (s * 0.27, 0.56, 0.62), (0.15, 0.55, 0.25), teal, b)
+    pillow("Scooter leg shield", 0.46, 0.38, 0.055, teal, b, (0, -0.90, 0.98), 0.75)
+    pillow("Scooter front stripe", 0.075, 0.345, 0.03, yel, b, (0, -0.945, 0.98), 0.75)
+    box("Scooter seat pad", (0, 0.14, 0.925), (0.66, 0.86, 0.15), seatm, b, bev=0.07)
+    ball("Scooter tail light", (0, 1.09, 0.74), (0.09, 0.05, 0.06), tail, b)
+    tube("Scooter exhaust pipe", [(0.12, 0.45, 0.33), (0.28, 0.48, 0.31), (0.40, 0.55, 0.32), (0.42, 0.68, 0.34)], 0.035, chrome, b)
+    cyl("Scooter muffler", (0.42, 0.86, 0.385), 0.078, 0.44, chrome, b, (R(-82), 0, 0), 0.035)
+    cyl("Scooter muffler tip", (0.42, 1.085, 0.417), 0.042, 0.07, rub, b, (R(-82), 0, 0), 0.008)
+    empty("SCOOTER_exhaust", (0.42, 1.125, 0.422), b)
+
+    # ---- everything that steers
+    hy, hz = -0.80, 1.50
+    h = empty("SCOOTER_handle_pivot", (0, hy, 0), b)
+    wheel("SCOOTER_wheel_front_pivot", (0, fy - hy, rad), h)
+    hemi("Scooter mudguard", (0, fy - hy, 0.37), (0.175, 0.40, 0.38), teal, h, (R(-10), 0, 0))
+    for s in (-1, 1):
+        tube("Scooter fork", [(s * 0.13, fy - hy, rad), (s * 0.15, -0.17, 0.5), (s * 0.10, -0.08, 0.72), (0, -0.02, 0.85)], 0.032, chrome, h)
+        tube("Scooter handlebar", [(0, 0, hz), (s * 0.12, -0.01, hz + 0.01), (s * 0.24, 0.0, hz + 0.02), (s * 0.34, 0.02, hz), (s * 0.44, 0.02, hz), (s * 0.68, 0.02, hz)], 0.034, chrome, h)
+        cyl("Scooter grip", (s * 0.56, 0.02, hz), 0.05, 0.27, rub, h, q, 0.02)
+        empty(f"SCOOTER_grip_{'L' if s < 0 else 'R'}", (s * 0.55, 0.02, hz), h)
+        tube("Scooter mirror stem", [(s * 0.33, 0.01, hz), (s * 0.36, -0.02, hz + 0.14), (s * 0.52, -0.05, hz + 0.26), (s * 0.70, -0.05, hz + 0.33)], 0.016, chrome, h)
+        cyl("Scooter mirror back", (s * 0.74, -0.06, hz + 0.40), 0.12, 0.05, teal, h, (R(90), 0, 0), 0.02)
+        cyl("Scooter mirror glass", (s * 0.74, -0.034, hz + 0.40), 0.10, 0.012, chrome, h, (R(90), 0, 0), 0.004)
+    cyl("Scooter column", (0, 0, 1.10), 0.06, 0.76, teal, h)
+    ball("Scooter headlight shell", (0, -0.07, hz), (0.19, 0.20, 0.17), teal, h)
+    cyl("Scooter headlight ring", (0, -0.235, hz), 0.155, 0.08, chrome, h, (R(90), 0, 0), 0.03)
+    ball("Scooter headlight", (0, -0.265, hz), (0.125, 0.05, 0.125), lamp, h)
+
+    # ---- delivery box, hollow, with a lid hinged at the back
+    bw, y0, y1, z0, z1 = 0.80, 0.63, 1.29, 0.96, 1.60
+    for s in (-1, 1):
+        box("Scooter box rack", (s * 0.2, 0.92, 0.93), (0.07, 0.56, 0.08), chrome, b, bev=0.02)
+    o = box("Scooter box", (0, (y0 + y1) / 2, (z0 + z1) / 2), (bw, y1 - y0, z1 - z0), teal, b, bev=0)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z > 0.9], context="FACES_ONLY")
+    bm.to_mesh(o.data)
+    bm.free()
+    k = o.modifiers.new("s", "SOLIDIFY")
+    k.thickness, k.offset, k.use_even_offset = 0.05, -1, True
+    k = o.modifiers.new("b", "BEVEL")
+    k.width, k.segments = 0.022, 4
+    li = empty("SCOOTER_box_lid_pivot", (0, y1, z1 + 0.005), b)
+    box("Scooter box lid", (0, (y0 - y1) / 2, 0.055), (bw + 0.05, y1 - y0 + 0.05, 0.11), yel, li, bev=0.045)
+    box("Scooter lid latch", (0, y0 - y1 - 0.035, 0.0), (0.14, 0.03, 0.10), chrome, li, bev=0.012)
+    yc, zc = (y0 + y1) / 2, (z0 + z1) / 2
+    for loc, rot, w in (((-bw / 2, yc, zc), (R(90), 0, R(-90)), y1 - y0), ((0, y1, zc), (R(90), 0, R(180)), bw)):
+        out = Vector((-1, 0, 0)) if loc[0] else Vector((0, 1, 0))
+        box("Scooter box label", Vector(loc) + out * 0.004, (w - 0.05, 0.02, 0.30), cream, b, (0, 0, rot[2]), 0.009)
+        t = txt("Box text", "SLOWMATO", Vector(loc) + out * 0.016, 0.2, ink, b, rot, ex=0.003, bev=0)
+        bpy.context.view_layer.update()
+        t.data.size *= (w - 0.12) / t.dimensions.x
+
+    empty("SCOOTER_seat", (0, 0.10, 0.47), b)
+    return root

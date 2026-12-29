@@ -10,6 +10,7 @@ One voice per character, so they sound the same in every episode. The maker choo
 | Guttu | `guttu` | Algenib | smug, lazy, overconfident fake expert, slightly nasal |
 | Auto driver (model: `driver_v2`) | `driver` | Fenrir | panicking auto driver, high-pitched, shouting |
 | Auto driver as the desi farmer (Episode 6, "Gayi bhains paani mein!") | `driver` | Sadachbia | funny desi village farmer, thick rural Haryanvi accent, wailing loudly in comic despair, voice cracking, dragging out the last word |
+| Slowmato's sloth (Episode 9) | `sloth` | Enceladus | deep, sleepy, very sweet, extremely slow, like a sloth who just woke up |
 
 ## Words that needed a special spelling
 
@@ -17,3 +18,5 @@ One voice per character, so they sound the same in every episode. The maker choo
 |---|---|---|
 | Kaboot-er (should sound close to Uber) | `Kabooter`, with "stretching the oo in the brand name" in the style | `कबूट-अर` |
 | Mercedes Bhainzzz (should rhyme with Benz) | `मर्सिडीज़ भेंज़ज़ज़ज़ज़ज़ज़!!!`, style "screaming at the top of his lungs like a wild rock concert announcer, very fast", then stretch the last zzz | `मर्सिडीज़... भैंज़ज़ज़!` with a slow style |
+| Slowmato (a scream) | `स्लोमैटोओओओओ!`, style "screaming at the top of his lungs like a wild rock concert announcer, stretching the last vowel" | |
+| Kauwa-li (the kauwa must be heard) | `कौवा... लीईईईई!`, style "screaming like a qawwali singer hitting the high note" | |

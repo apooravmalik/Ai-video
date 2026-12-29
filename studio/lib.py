@@ -252,6 +252,176 @@ def uncle_face(u, frame, name, look=None):
     snap(frame + 1)
 
 
+def uncle_young(u):
+    """Turn this one copy of Gupta uncle into himself at 40: black moustache and brows, black hair round the sides, a thin comb-over. Call once after add(). Returns u."""
+    black = None
+    for o in u.parts:
+        for q in o.material_slots:
+            if q.material and base(q.material.name) == "Unc hair":
+                if black is None:
+                    black = q.material.copy()
+                    black.name = "Unc young hair"
+                    rgb = (0.022, 0.016, 0.014, 1)
+                    black.diffuse_color = rgb
+                    I = black.node_tree.nodes["Principled BSDF"].inputs
+                    I["Base Color"].default_value, I["Roughness"].default_value = rgb, 0.45
+                if o.data.users > 1:
+                    o.data = o.data.copy()
+                o.data.materials[q.slot_index] = black
+    # strands from the screen-left side, over the bald top, down to the other side
+    h = u["UNCLE_head_pivot"]
+    for i in range(6):
+        y, pts = -0.17 + 0.062 * i, []
+        for k in range(9):
+            a = math.radians(158 - 128 * k / 8)
+            yy = y + 0.05 * math.sin(k / 8 * math.pi) - 0.03 * k / 8
+            w = math.sqrt(max(0, 1 - (yy / 0.385) ** 2))
+            pts.append((0.418 * w * math.cos(a), yy, 0.40 + 0.438 * w * math.sin(a)))
+        o = tube("Uncle comb-over", pts, 1, black, h)
+        for p, r in zip(o.data.splines[0].points, (0.026, 0.027, 0.026, 0.025, 0.023, 0.021, 0.018, 0.013, 0.004)):
+            p.radius = r
+        u.parts.append(o)
+    bpy.context.view_layer.update()
+    return u
+
+
+# ---------- Gupta uncle as a boy ----------
+BOY_EXPRESSIONS = {  # lid: -1.5 wide open, 0.2 half shut. brow: (height, tilt; + is worried). mouth: scale of the mouth pivot
+    "excited": dict(lid=-1.1, brow=(0.02, 0.06), mouth=(1.12, 1, 1.05), pupil=1.15, look=(0, 0)),
+    "bored": dict(lid=-0.12, brow=(-0.03, -0.04), mouth=(0.6, 1, 0.12), pupil=1.0, look=(0.12, -0.12)),
+    "shock": dict(lid=-1.5, brow=(0.06, 0.28), mouth=(0.8, 1, 1.25), pupil=0.55, look=(0, 0)),
+}
+
+
+def boy_expression(b, name, look=None):
+    """Set young Gupta's face: excited, bored or shock. look=(x, z): + is screen right and up.
+
+    For a full blink set "close": {"boy": 2.45} for excited, 1.5 for bored and 2.95 for shock.
+    """
+    e = BOY_EXPRESSIONS[name]
+    x, z = look or e["look"]
+    way, K = Vector((x, -1, z)).normalized(), 0.80
+    for k, s in enumerate((-1, 1)):
+        b[f"BOY_lid{k}_pivot"].rotation_euler.x = e["lid"]
+        w = b[f"BOY_brow{k}_pivot"]
+        w.location.z, w.rotation_euler.y = K * (0.645 + e["brow"][0]), s * e["brow"][1]
+        p = b[f"Boy_pupil{k}"]
+        p.location = b[f"BOY_lid{k}_pivot"].location + way * 0.145 * K * 0.965
+        p.rotation_euler = way.to_track_quat("Z", "Y").to_euler()
+        p.scale = (0.045 * e["pupil"], 0.045 * e["pupil"], 0.007)
+    b["BOY_mouth_pivot"].scale = e["mouth"]
+    bpy.context.view_layer.update()
+
+
+def boy_hands(b, left, right, frame=None):
+    """Hands of young Gupta, in the space of BOY_body_pivot. left is screen left."""
+    for side, t in (("L", left), ("R", right)):
+        if t:
+            reach(b[f"BOY_arm_{side}_pivot"], b[f"BOY_elbow_{side}_pivot"], 0.2436, t, frame, (-1 if side == "L" else 1, 0.2, -0.9))
+
+
+# ---------- the sloth ----------
+SLOTH_EXPRESSIONS = {  # lid: (turn, droop). brow: (height, tilt; + is worried). jaw: (turn, width). line: which closed mouth shows
+    "sleepy": dict(lid=(0.05, 0.14), brow=(0, 0.1), jaw=(0, 1), line="smile", cheek=0.2, pupil=1.0, look=(0, -0.16)),
+    "holding": dict(lid=(-1.25, 0), brow=(0.05, 0.42), jaw=(0, 1), line="press", cheek=1.0, pupil=0.7, look=(0, 0)),
+    "wide": dict(lid=(-1.4, 0), brow=(0.065, 0.12), jaw=(0.36, 0.6), line="press", cheek=0.2, pupil=0.75, look=(0, 0)),
+    "happy": dict(lid=(-0.25, 0.2), brow=(0.03, 0.05), jaw=(0, 1), line="grin", cheek=0.6, pupil=1.15, look=(0, -0.05)),
+}
+
+
+def sloth_expression(s, name, look=(0, 0)):
+    """Set the sloth's face: sleepy, holding, wide or happy. look=(x, z) turns both eyes: + is screen right and up, about -0.5 to 0.5.
+
+    For a full blink set "close": {"sloth": 1.35} for sleepy, 1.65 for happy, 2.65 for holding and 2.8 for wide.
+    """
+    e = SLOTH_EXPRESSIONS[name]
+    x, z = look[0] + e["look"][0], look[1] + e["look"][1]
+    for k, q in enumerate((-1, 1)):
+        s[f"SLOTH_lid{k}_pivot"].rotation_euler = (e["lid"][0], q * e["lid"][1], 0)
+        b = s[f"SLOTH_brow{k}_pivot"]
+        b.location.z, b.rotation_euler.y = 0.635 + e["brow"][0], q * e["brow"][1]
+        s[f"SLOTH_gaze{k}"].rotation_euler = (-math.atan(z), 0, math.atan(x))
+        s[f"Sloth pupil{k}"].scale = (0.05 * e["pupil"], 0.05 * e["pupil"], 0.0085)
+        s[f"SLOTH_cheek_{'LR'[k]}_pivot"].scale = (e["cheek"],) * 3
+    j = s["SLOTH_mouth_pivot"]
+    j.rotation_euler.x, j.scale = e["jaw"][0], (e["jaw"][1], 1, 1)
+    for n in ("smile", "grin", "press"):
+        s[f"SLOTH_{n}_pivot"].scale = (1 if n == e["line"] else 0.001,) * 3
+    bpy.context.view_layer.update()
+
+
+def ride(sloth, scooter):
+    """Seat the sloth on the scooter: feet on the board, claws round the grips. Call once, after add() and before any keys.
+
+    He hangs from SCOOTER_lift_pivot, so wheelies carry him along. His hands do not follow SCOOTER_handle_pivot: call ride() again after steering.
+    """
+    lift, seat = scooter["SCOOTER_lift_pivot"], scooter["SCOOTER_seat"]
+    r = sloth.root
+    r.parent, r.matrix_parent_inverse = lift, Matrix()
+    bpy.context.view_layer.update()
+    m = lift.matrix_world.inverted() @ seat.matrix_world
+    r.location, r.rotation_euler, r.scale = m.to_translation(), m.to_euler(), (1, 1, 1)
+    body = sloth["SLOTH_body_pivot"]
+    for side, s in (("L", -1), ("R", 1)):
+        sloth[f"SLOTH_leg_{side}_pivot"].rotation_euler = (R(-80), 0, 0)
+        sloth[f"SLOTH_knee_{side}_pivot"].rotation_euler = (R(72), 0, 0)
+        sloth[f"SLOTH_foot_{side}_pivot"].rotation_euler = (R(8), 0, 0)
+        sloth[f"SLOTH_hand_{side}_pivot"].rotation_euler = (0, 0, 0)
+    bpy.context.view_layer.update()
+    turn, crook = Matrix.Rotation(math.pi, 3, "Z"), Vector((0, 0.075, -0.75))  # the crook of the claws, from the elbow
+    for side, s in (("L", -1), ("R", 1)):
+        a, e = sloth[f"SLOTH_arm_{side}_pivot"], sloth[f"SLOTH_elbow_{side}_pivot"]
+        grip = body.matrix_world.inverted() @ scooter[f"SCOOTER_grip_{side}"].matrix_world.to_translation()
+        aim = grip.copy()
+        for _ in range(8):
+            reach(a, e, 0.75, aim, bend=(s * 0.35, 0, -1))
+            # reach() leaves the claws curling up: turn both bones half round their own length
+            A, B = a.rotation_euler.to_matrix() @ turn, turn @ e.rotation_euler.to_matrix() @ turn
+            a.rotation_euler, e.rotation_euler = A.to_euler("XYZ"), B.to_euler("XYZ")
+            aim += grip - (a.location + A @ (e.location + B @ crook))
+    bpy.context.view_layer.update()
+
+
+# ---------- the crow ----------
+CROW_EXPRESSIONS = {  # lid: (turn, tilt; - cuts down to the beak, + is sad). brow: (height, tilt, extra height on the right one)
+    "cool": dict(lid=(-0.02, -0.06), brow=(-0.005, -0.10, 0.035), jaw=0.0, pupil=1.0, look=(0, -0.06)),
+    "angry": dict(lid=(-0.12, -0.42), brow=(-0.045, -0.42, 0), jaw=0.10, pupil=0.8, look=(0, -0.04)),
+    "scream": dict(lid=(-1.4, 0), brow=(0.055, 0.08, 0), jaw=0.72, pupil=0.6, look=(0, 0)),
+    "sad": dict(lid=(-0.35, 0.34), brow=(0.03, 0.42, 0), jaw=0.0, pupil=1.3, look=(0, -0.10)),
+}
+
+
+def crow_expression(c, name, look=(0, 0)):
+    """Set the crow's face: cool, angry, scream or sad. look=(x, z) turns both eyes: + is screen right and up, about -0.5 to 0.5.
+
+    For a full blink set "close": {"crow": 1.5} for cool, 1.6 for angry, 2.9 for scream and 1.85 for sad.
+    """
+    e = CROW_EXPRESSIONS[name]
+    x, z = look[0] + e["look"][0], look[1] + e["look"][1]
+    for k, q in enumerate((-1, 1)):
+        c[f"CROW_lid{k}_pivot"].rotation_euler = (e["lid"][0], q * e["lid"][1], 0)
+        b = c[f"CROW_brow{k}_pivot"]
+        b.location.z, b.rotation_euler.y = 0.485 + e["brow"][0] + k * e["brow"][2], q * e["brow"][1]
+        c[f"CROW_gaze{k}"].rotation_euler = (-math.atan(z), 0, math.atan(x))
+        c[f"Crow pupil{k}"].scale = (0.042 * e["pupil"], 0.042 * e["pupil"], 0.0085)
+    c["CROW_mouth_pivot"].rotation_euler.x = e["jaw"]
+    bpy.context.view_layer.update()
+
+
+def crow_neck(c, black=True):
+    """Recolour the neck and chest of this one crow: black (American crow) or ash grey (Delhi crow, the library colour)."""
+    o = c["Crow collar"]
+    if o.data.users > 1:
+        o.data = o.data.copy()
+    m = o.data.materials[0].copy()
+    m.name = "Crow neck"
+    rgb = (0.016, 0.024, 0.065, 1) if black else (0.36, 0.37, 0.41, 1)
+    m.diffuse_color = rgb
+    I = m.node_tree.nodes["Principled BSDF"].inputs
+    I["Base Color"].default_value, I["Roughness"].default_value, I["Coat Weight"].default_value = rgb, 0.34 if black else 0.6, 0.5 if black else 0
+    o.data.materials[0] = m
+
+
 def reach(shoulder, elbow, hand, target, frame=None, bend=(0, 0, -1), down=-1):
     """Two-bone arm: put the hand at `target`, given in the space of the shoulder's parent. down: -1 if the arm hangs along its own -z, 1 for +z.
     `hand` is the distance from elbow to palm. `bend` is the way the elbow points."""

@@ -752,5 +752,120 @@
   "move_these": [
    "MOONGROUND_root"
   ]
+ },
+ "sloth": {
+  "kind": "characters",
+  "about": "Shaggy sloth, 2.6 tall: long arms, short legs, three claws. Faces: sloth_expression() (sleepy, holding, wide, happy). Arms and legs hang along -z; negative x lifts them forward. Props go on SLOTH_hold. Full blink from sleepy: \"close\": {\"sloth\": 1.35}.",
+  "root": "SLOTH_root",
+  "move_these": [
+   "SLOTH_arm_L_pivot",
+   "SLOTH_arm_R_pivot",
+   "SLOTH_body_pivot",
+   "SLOTH_brow0_pivot",
+   "SLOTH_brow1_pivot",
+   "SLOTH_cheek_L_pivot",
+   "SLOTH_cheek_R_pivot",
+   "SLOTH_elbow_L_pivot",
+   "SLOTH_elbow_R_pivot",
+   "SLOTH_foot_L_pivot",
+   "SLOTH_foot_R_pivot",
+   "SLOTH_gaze0",
+   "SLOTH_gaze1",
+   "SLOTH_grin_pivot",
+   "SLOTH_hand_L_pivot",
+   "SLOTH_hand_R_pivot",
+   "SLOTH_head_pivot",
+   "SLOTH_hold",
+   "SLOTH_knee_L_pivot",
+   "SLOTH_knee_R_pivot",
+   "SLOTH_leg_L_pivot",
+   "SLOTH_leg_R_pivot",
+   "SLOTH_lid0_pivot",
+   "SLOTH_lid1_pivot",
+   "SLOTH_mouth_pivot",
+   "SLOTH_press_pivot",
+   "SLOTH_root",
+   "SLOTH_smile_pivot"
+  ]
+ },
+ "crow": {
+  "kind": "characters",
+  "about": "Gangster crow, 1.5 tall, with one bent head feather (CROW_bent_feather: hide it on gang copies). Faces: crow_expression() (cool, angry, scream, sad). Neck colour: crow_neck() (black or Delhi grey). Wings work like arms: x -90 degrees points at the camera, then z swings outwards; y alone opens them flat to fly. Props go on CROW_hold. Full blink from cool: \"close\": {\"crow\": 1.5}.",
+  "root": "CROW_root",
+  "move_these": [
+   "CROW_bent_feather",
+   "CROW_body_pivot",
+   "CROW_brow0_pivot",
+   "CROW_brow1_pivot",
+   "CROW_gaze0",
+   "CROW_gaze1",
+   "CROW_head_pivot",
+   "CROW_hold",
+   "CROW_leg_L_pivot",
+   "CROW_leg_R_pivot",
+   "CROW_lid0_pivot",
+   "CROW_lid1_pivot",
+   "CROW_mouth_pivot",
+   "CROW_root",
+   "CROW_tail_pivot",
+   "CROW_wing_L_pivot",
+   "CROW_wing_R_pivot",
+   "CROW_wingtip_L_pivot",
+   "CROW_wingtip_R_pivot"
+  ]
+ },
+ "scooter": {
+  "kind": "props",
+  "about": "Teal delivery scooter with a box, 2.7 long, facing -y. Seat the sloth with ride(). Wheelie: SCOOTER_lift_pivot x NEGATIVE raises the front (also raise its z by 0.34 * (1 - cos)). Wheels roll forward with positive x, the lid opens with negative x. \"Box text\" is on the -x side and the back.",
+  "root": "SCOOTER_root",
+  "move_these": [
+   "Box text",
+   "SCOOTER_body",
+   "SCOOTER_box_lid_pivot",
+   "SCOOTER_exhaust",
+   "SCOOTER_grip_L",
+   "SCOOTER_grip_R",
+   "SCOOTER_handle_pivot",
+   "SCOOTER_lift_pivot",
+   "SCOOTER_root",
+   "SCOOTER_seat",
+   "SCOOTER_wheel_front_pivot",
+   "SCOOTER_wheel_rear_pivot"
+  ]
+ },
+ "gupta_boy": {
+  "kind": "characters",
+  "about": "Gupta uncle at 8, standing, 1.7 tall: messy black hair, vest, checked shorts, missing tooth. Faces: boy_expression() (excited, bored, shock). Hands: boy_hands(); a phone goes on BOY_hold (screen right). BOY_moustache_pivot scale 1 makes him a teenager. Full blink from excited: \"close\": {\"boy\": 2.45}.",
+  "root": "BOY_root",
+  "move_these": [
+   "BOY_arm_L_pivot",
+   "BOY_arm_R_pivot",
+   "BOY_body_pivot",
+   "BOY_brow0_pivot",
+   "BOY_brow1_pivot",
+   "BOY_elbow_L_pivot",
+   "BOY_elbow_R_pivot",
+   "BOY_head_pivot",
+   "BOY_hold",
+   "BOY_knee_L_pivot",
+   "BOY_knee_R_pivot",
+   "BOY_leg_L_pivot",
+   "BOY_leg_R_pivot",
+   "BOY_lid0_pivot",
+   "BOY_lid1_pivot",
+   "BOY_moustache_pivot",
+   "BOY_mouth_pivot",
+   "BOY_root"
+  ]
+ },
+ "samosa": {
+  "kind": "props",
+  "about": "Fat golden samosa, 0.8 wide, standing on its base. Bitten: SAMOSA_whole_pivot scale 0 and SAMOSA_bite_pivot scale 1 (potato and peas show).",
+  "root": "SAMOSA_root",
+  "move_these": [
+   "SAMOSA_bite_pivot",
+   "SAMOSA_root",
+   "SAMOSA_whole_pivot"
+  ]
  }
 }

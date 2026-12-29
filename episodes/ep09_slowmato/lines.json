@@ -1,0 +1,188 @@
+[
+ {
+  "id": "n01",
+  "clip": "01",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S1",
+  "at": 4,
+  "say": [
+   [
+    "*Sloth* hafte mein",
+    "sirf *ek baar*",
+    "*potty* kyun",
+    "karta hai?"
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "g02",
+  "clip": "02",
+  "who": "guttu",
+  "height": 0.66,
+  "shot": "S2",
+  "at": 8,
+  "say": [
+   [
+    "*Weekly off* hai."
+   ],
+   [
+    "Main ek..."
+   ],
+   [
+    "*expert* hoon."
+   ]
+  ],
+  "pause": 0.22
+ },
+ {
+  "id": "n03",
+  "clip": "03",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S3",
+  "at": 3,
+  "say": [
+   [
+    "*NAHI!*"
+   ],
+   [
+    "Asli +science+ suno."
+   ],
+   [
+    "Sloth ka",
+    "*metabolism*",
+    "normal se",
+    "*aadha bhi* nahi hota."
+   ],
+   [
+    "Yaani uska pet",
+    "*Dilli ke traffic*",
+    "se bhi slow!"
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "n04",
+  "clip": "04",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S4",
+  "at": 3,
+  "say": [
+   [
+    "Khaana bhi *patte,*",
+    "jo bahut dheere",
+    "pachte hain."
+   ],
+   [
+    "Isliye *potty*",
+    "hafte mein lagbhag",
+    "*ek hi baar.*"
+   ],
+   [
+    "Aur *ek tihaayi*",
+    "wazan tak..."
+   ],
+   [
+    "*GAYAB!*"
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "n05",
+  "clip": "05",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S5",
+  "at": 3,
+  "say": [
+   [
+    "Toh agar *Guttu*",
+    "isse *delivery boy*",
+    "bana de,"
+   ],
+   [
+    "toh khulega..."
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "n06",
+  "clip": "06",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S6",
+  "at": 3,
+  "say": [
+   [
+    "-*SLOWMATOOOOO!*"
+   ]
+  ],
+  "speed": 1.13,
+  "size": 150
+ },
+ {
+  "id": "g07",
+  "clip": "07",
+  "who": "guttu",
+  "height": 0.17,
+  "shot": "S7",
+  "at": 14,
+  "say": [
+   [
+    "*Das minute*",
+    "mein delivery."
+   ]
+  ]
+ },
+ {
+  "id": "n08",
+  "clip": "08",
+  "who": "narr",
+  "height": 0.68,
+  "shot": "S8",
+  "at": 46,
+  "say": [
+   [
+    "Guttu, *order*",
+    "kahan hai?"
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "g09",
+  "clip": "09",
+  "who": "guttu",
+  "height": 0.68,
+  "shot": "S8",
+  "at": 100,
+  "say": [
+   [
+    "*Raaste* mein hai."
+   ]
+  ]
+ },
+ {
+  "id": "s10",
+  "clip": "10",
+  "who": "sloth",
+  "height": 0.66,
+  "shot": "S9",
+  "at": 76,
+  "say": [
+   [
+    "Sir..."
+   ],
+   [
+    "*rating* de dena."
+   ]
+  ],
+  "pause": 0.6
+ }
+]

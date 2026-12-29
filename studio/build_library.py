@@ -190,6 +190,46 @@ MODELS = {
         (0, 0, 1.36),
         96,
     ),
+    "gupta_boy": (
+        "characters",
+        M.gupta_boy,
+        'Gupta uncle at 8, standing, 1.7 tall: messy black hair, vest, checked shorts, missing tooth. Faces: boy_expression() (excited, bored, shock). Hands: boy_hands(); a phone goes on BOY_hold (screen right). BOY_moustache_pivot scale 1 makes him a teenager. Full blink from excited: "close": {"boy": 2.45}.',
+        (-1.2, -8, 1.7),
+        (0, 0, 0.87),
+        108,
+    ),
+    "sloth": (
+        "characters",
+        M.sloth,
+        'Shaggy sloth, 2.6 tall: long arms, short legs, three claws. Faces: sloth_expression() (sleepy, holding, wide, happy). Arms and legs hang along -z; negative x lifts them forward. Props go on SLOTH_hold. Full blink from sleepy: "close": {"sloth": 1.35}.',
+        (-1.6, -11, 2.2),
+        (0, 0, 1.3),
+        112,
+    ),
+    "crow": (
+        "characters",
+        M.crow,
+        'Gangster crow, 1.5 tall, with one bent head feather (CROW_bent_feather: hide it on gang copies). Faces: crow_expression() (cool, angry, scream, sad). Neck colour: crow_neck() (black or Delhi grey). Wings work like arms: x -90 degrees points at the camera, then z swings outwards; y alone opens them flat to fly. Props go on CROW_hold. Full blink from cool: "close": {"crow": 1.5}.',
+        (-1.4, -8, 1.5),
+        (0, 0, 0.8),
+        122,
+    ),
+    "samosa": (
+        "props",
+        M.samosa,
+        "Fat golden samosa, 0.8 wide, standing on its base. Bitten: SAMOSA_whole_pivot scale 0 and SAMOSA_bite_pivot scale 1 (potato and peas show).",
+        (-0.6, -4, 1.5),
+        (0, 0, 0.34),
+        110,
+    ),
+    "scooter": (
+        "props",
+        M.scooter,
+        'Teal delivery scooter with a box, 2.7 long, facing -y. Seat the sloth with ride(). Wheelie: SCOOTER_lift_pivot x NEGATIVE raises the front (also raise its z by 0.34 * (1 - cos)). Wheels roll forward with positive x, the lid opens with negative x. "Box text" is on the -x side and the back.',
+        (-5.2, -7.2, 3.0),
+        (0, 0, 0.92),
+        82,
+    ),
     "toilet": ("props", M.toilet, "Plain toilet, closed lid top at z 0.80. TOILET_lid_pivot, TOILET_seat_pivot, TOILET_button_pivot.", (-2.2, -6, 3.0), (0, 0.1, 0.75), 80),
     "paper_stack": ("props", M.paper_stack, "Stack of folded paper, 1 x 1 x 1. Scale it to any height.", (-1.6, -5, 2.0), (0, 0, 0.5), 80),
     "moon": ("props", M.moon, "Toy Moon, radius 1.", (0, -8, 0.6), (0, 0, 0), 100),
@@ -262,6 +302,12 @@ def build(name, spec=None):
         lib.expression(lib.Model(root, parts), "smug")
     if name == "gupta_uncle":
         lib.uncle_expression(lib.Model(root, parts), "worried")
+    if name == "gupta_boy":
+        lib.boy_expression(lib.Model(root, parts), "excited")
+    if name == "sloth":
+        lib.sloth_expression(lib.Model(root, parts), "sleepy")
+    if name == "crow":
+        lib.crow_expression(lib.Model(root, parts), "cool")
     if name == "driver_v2":
         lib.driver_expression(lib.Model(root, parts), "panic")
     # a lit camera view, kept outside the model's collection, so the file opens looking right

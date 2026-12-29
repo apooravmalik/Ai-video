@@ -1,0 +1,821 @@
+{
+ "title": "KAUWA-LI",
+ "fps": 30,
+ "reel_safe": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Tug of war",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     126,
+     126
+    ]
+   ],
+   "acting": {
+    "close": {
+     "driver": 2.9
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "name": "2. Do second",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     168
+    ]
+   ],
+   "acting": {
+    "blink": [
+     34,
+     96,
+     150
+    ],
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. The mask",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     156,
+     156
+    ]
+   ],
+   "acting": {
+    "close": {
+     "crow": 1.6
+    }
+   },
+   "studio": true
+  },
+  {
+   "id": "S4",
+   "name": "4. Hungama",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     59,
+     52
+    ],
+    [
+     150,
+     125
+    ]
+   ],
+   "acting": {
+    "shake": [
+     [
+      52,
+      100,
+      0.1
+     ]
+    ],
+    "close": {
+     "crow": 2.9
+    }
+   },
+   "studio": true
+  },
+  {
+   "id": "S4B",
+   "name": "4B. Sikha diya",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     42,
+     31
+    ],
+    [
+     105,
+     85
+    ]
+   ],
+   "acting": {},
+   "studio": true
+  },
+  {
+   "id": "S5",
+   "name": "5. Mera samosa",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     92
+    ]
+   ],
+   "acting": {
+    "close": {
+     "driver": 2.9,
+     "crow": 1.6
+    }
+   }
+  },
+  {
+   "id": "S6",
+   "name": "6. Teen saal baad",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     44,
+     18
+    ],
+    [
+     100,
+     56
+    ],
+    [
+     132,
+     84
+    ],
+    [
+     168,
+     118
+    ]
+   ],
+   "acting": {
+    "close": {
+     "driver": 2.9,
+     "crow": 1.5
+    },
+    "blink": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "name": "7. KAUWA-LI",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     112,
+     88
+    ]
+   ],
+   "acting": {
+    "close": {
+     "crow": 1.6
+    },
+    "shake": [
+     [
+      2,
+      30,
+      0.1
+     ],
+     [
+      37,
+      60,
+      0.08
+     ]
+    ]
+   },
+   "sky": [
+    0.006,
+    0.008,
+    0.035
+   ]
+  },
+  {
+   "id": "S8",
+   "name": "8. Kaaw kaaw kaaw",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     75,
+     75
+    ]
+   ],
+   "acting": {
+    "close": {
+     "driver": 2.9,
+     "crow": 2.9
+    },
+    "shake": [
+     [
+      1,
+      6,
+      0.09
+     ],
+     [
+      26,
+      31,
+      0.11
+     ],
+     [
+      51,
+      56,
+      0.13
+     ]
+    ]
+   },
+   "sky": [
+    0.006,
+    0.008,
+    0.035
+   ]
+  },
+  {
+   "id": "S9",
+   "name": "9. Aap kaun",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     62,
+     62
+    ],
+    [
+     112,
+     100
+    ]
+   ],
+   "acting": {
+    "blink": [
+     58,
+     84
+    ],
+    "close": {
+     "driver": 2.9
+    },
+    "mood": "smug",
+    "waving": 0.001
+   },
+   "sky": [
+    0.006,
+    0.008,
+    0.035
+   ]
+  },
+  {
+   "id": "S10",
+   "name": "10. The photo",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     105,
+     105
+    ]
+   ],
+   "acting": {
+    "blink": [
+     78
+    ],
+    "close": {
+     "crow": 1.85
+    }
+   },
+   "sky": [
+    0.006,
+    0.008,
+    0.035
+   ]
+  }
+ ],
+ "lines": {
+  "n01": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S1",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/01.wav",
+   "text": "Agar tumne kauwe se panga liya, toh kya woh tumhe saalon baad bhi pehchaan lega?",
+   "captions": [
+    [
+     0.01,
+     "Agar tumne *kauwe*"
+    ],
+    [
+     0.94,
+     "se *panga* liya,"
+    ],
+    [
+     1.95,
+     "toh kya woh tumhe"
+    ],
+    [
+     2.93,
+     "*saalon baad* bhi"
+    ],
+    [
+     3.73,
+     "pehchaan lega?"
+    ],
+    [
+     4.65,
+     null
+    ]
+   ]
+  },
+  "g02": {
+   "who": "guttu",
+   "height": 0.66,
+   "shot": "S2",
+   "at": 6,
+   "file": "voice/02.wav",
+   "text": "Birds ki memory do second ki hoti hai. Main ek... expert hoon.",
+   "captions": [
+    [
+     0.01,
+     "*Birds* ki memory"
+    ],
+    [
+     0.94,
+     "*do second* ki"
+    ],
+    [
+     1.87,
+     "hoti hai."
+    ],
+    [
+     2.99,
+     "Main ek..."
+    ],
+    [
+     3.68,
+     "*expert* hoon."
+    ],
+    [
+     4.61,
+     null
+    ]
+   ]
+  },
+  "n03": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S3",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/03.wav",
+   "text": "NAHI! 2006, University of Washington. Scientists ne mask pehen kar saat American crows pakde.",
+   "captions": [
+    [
+     0.02,
+     "*NAHI!*"
+    ],
+    [
+     0.54,
+     "*2006,*"
+    ],
+    [
+     1.33,
+     "+University of+"
+    ],
+    [
+     2.09,
+     "+Washington.+"
+    ],
+    [
+     2.8,
+     "Scientists ne"
+    ],
+    [
+     3.35,
+     "*mask* pehen kar"
+    ],
+    [
+     4.06,
+     "*saat* American crows"
+    ],
+    [
+     5.08,
+     "pakde."
+    ],
+    [
+     5.59,
+     null
+    ]
+   ]
+  },
+  "n04": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S4",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/04.wav",
+   "text": "Saalon baad wahi mask dikha, toh... HUNGAMA! 53 mein se 47 kauwe chillaaye. Par pakde toh saat the! Baakiyon ko bhi... sikha diya!",
+   "captions": [
+    [
+     0.05,
+     "Saalon baad"
+    ],
+    [
+     0.67,
+     "wahi *mask* dikha,"
+    ],
+    [
+     1.65,
+     "toh..."
+    ],
+    [
+     2.14,
+     "*HUNGAMA!*"
+    ],
+    [
+     3.56,
+     "*53* mein se *47*"
+    ],
+    [
+     4.58,
+     "kauwe chillaaye."
+    ],
+    [
+     5.69,
+     "Par pakde toh"
+    ],
+    [
+     6.56,
+     "*saat* the!"
+    ],
+    [
+     7.27,
+     "Baakiyon ko bhi..."
+    ],
+    [
+     8.36,
+     "*sikha diya!*"
+    ],
+    [
+     9.38,
+     null
+    ]
+   ]
+  },
+  "d05": {
+   "who": "driver",
+   "height": 0.66,
+   "shot": "S5",
+   "at": 14,
+   "file": "voice/05.wav",
+   "text": "Hatt! Mera samosa!",
+   "captions": [
+    [
+     0.02,
+     "*Hatt!*"
+    ],
+    [
+     0.66,
+     "Mera *samosa!*"
+    ],
+    [
+     1.7,
+     null
+    ]
+   ]
+  },
+  "n06": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S6",
+   "at": 4,
+   "speed": 1.13,
+   "file": "voice/06.wav",
+   "text": "-Teen saal baad, poora gang badla lene aaya. Aur shuru hui...",
+   "captions": [
+    [
+     0.0,
+     null
+    ],
+    [
+     1.89,
+     "poora *gang*"
+    ],
+    [
+     3.3,
+     "*badla* lene aaya."
+    ],
+    [
+     4.81,
+     "Aur shuru hui..."
+    ],
+    [
+     6.19,
+     null
+    ]
+   ]
+  },
+  "n07": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S7",
+   "at": 0,
+   "speed": 1.13,
+   "size": 150,
+   "file": "voice/07.wav",
+   "text": "-KAUWA-LIIIII!",
+   "captions": [
+    [
+     0.0,
+     null
+    ],
+    [
+     4.45,
+     null
+    ]
+   ]
+  },
+  "d08": {
+   "who": "driver",
+   "height": 0.66,
+   "shot": "S9",
+   "at": 6,
+   "file": "voice/08.wav",
+   "text": "Guttu bhai, bachao!",
+   "captions": [
+    [
+     0.0,
+     "Guttu bhai,"
+    ],
+    [
+     0.6,
+     "*bachao!*"
+    ],
+    [
+     1.15,
+     null
+    ]
+   ]
+  },
+  "g09": {
+   "who": "guttu",
+   "height": 0.66,
+   "shot": "S9",
+   "at": 62,
+   "file": "voice/09.wav",
+   "text": "Aap... kaun?",
+   "captions": [
+    [
+     0.01,
+     "Aap..."
+    ],
+    [
+     0.98,
+     "*kaun?*"
+    ],
+    [
+     1.63,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [
+  {
+   "text": "KAAW!",
+   "at": [
+    "S8",
+    1
+   ],
+   "seconds": 0.62,
+   "height": 0.2,
+   "size": 170,
+   "tilt": -6
+  },
+  {
+   "text": "KAAW!",
+   "at": [
+    "S8",
+    26
+   ],
+   "seconds": 0.62,
+   "height": 0.2,
+   "size": 190,
+   "tilt": 6
+  },
+  {
+   "text": "KAAW!",
+   "at": [
+    "S8",
+    51
+   ],
+   "seconds": 0.62,
+   "height": 0.2,
+   "size": 210,
+   "tilt": -6
+  }
+ ],
+ "music": {
+  "tracks": [
+   {
+    "sound": "music_loop",
+    "from": [
+     "S1",
+     0
+    ],
+    "to": [
+     "S5",
+     0
+    ],
+    "gain": 0.8
+   },
+   {
+    "sound": "qawwali",
+    "from": [
+     "S7",
+     0
+    ],
+    "to": [
+     "S10",
+     0
+    ],
+    "gain": 2.6
+   }
+  ]
+ },
+ "sounds": [
+  {
+   "sound": "crunch",
+   "at": [
+    "S1",
+    10
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "tiffin",
+   "at": [
+    "S2",
+    20
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "tiffin",
+   "at": [
+    "S2",
+    50
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "tiffin",
+   "at": [
+    "S2",
+    80
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "tiffin",
+   "at": [
+    "S2",
+    110
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "tiffin",
+   "at": [
+    "S2",
+    140
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "stamp",
+   "at": [
+    "S3",
+    6
+   ],
+   "gain": 1.0
+  },
+  {
+   "sound": "net",
+   "at": [
+    "S3",
+    108
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "record_scratch",
+   "at": [
+    "S3",
+    118
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "caw_gang",
+   "at": [
+    "S4",
+    52
+   ],
+   "gain": 1.0
+  },
+  {
+   "sound": "phone_ding",
+   "at": [
+    "S4B",
+    36
+   ],
+   "gain": 0.5,
+   "every": [
+    6,
+    0.19
+   ]
+  },
+  {
+   "sound": "camera_click",
+   "at": [
+    "S5",
+    52
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "birds",
+   "at": [
+    "S6",
+    18
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "stamp",
+   "at": [
+    "S7",
+    2
+   ],
+   "gain": 1.2
+  },
+  {
+   "sound": "caw_clap",
+   "at": [
+    "S8",
+    1
+   ],
+   "gain": 1.0
+  },
+  {
+   "sound": "caw_clap",
+   "at": [
+    "S8",
+    26
+   ],
+   "gain": 1.15
+  },
+  {
+   "sound": "caw_clap",
+   "at": [
+    "S8",
+    51
+   ],
+   "gain": 1.3
+  },
+  {
+   "sound": "caw_low",
+   "at": [
+    "S10",
+    90
+   ],
+   "gain": 1.0
+  }
+ ]
+}

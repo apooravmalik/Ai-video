@@ -1,0 +1,187 @@
+[
+ {
+  "id": "n01",
+  "clip": "01",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S1",
+  "at": 3,
+  "say": [
+   [
+    "Agar tumne *kauwe*",
+    "se *panga* liya,"
+   ],
+   [
+    "toh kya woh tumhe",
+    "*saalon baad* bhi",
+    "pehchaan lega?"
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "g02",
+  "clip": "02",
+  "who": "guttu",
+  "height": 0.66,
+  "shot": "S2",
+  "at": 6,
+  "say": [
+   [
+    "*Birds* ki memory",
+    "*do second* ki",
+    "hoti hai."
+   ],
+   [
+    "Main ek..."
+   ],
+   [
+    "*expert* hoon."
+   ]
+  ],
+  "pause": 0.4
+ },
+ {
+  "id": "n03",
+  "clip": "03",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S3",
+  "at": 3,
+  "say": [
+   [
+    "*NAHI!*"
+   ],
+   [
+    "*2006,*",
+    "+University of+",
+    "+Washington.+"
+   ],
+   [
+    "Scientists ne",
+    "*mask* pehen kar",
+    "*saat* American crows",
+    "pakde."
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "n04",
+  "clip": "04",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S4",
+  "at": 3,
+  "say": [
+   [
+    "Saalon baad",
+    "wahi *mask* dikha,",
+    "toh..."
+   ],
+   [
+    "*HUNGAMA!*"
+   ],
+   [
+    "*53* mein se *47*"
+   ],
+   [
+    "kauwe chillaaye."
+   ],
+   [
+    "Par pakde toh",
+    "*saat* the!"
+   ],
+   [
+    "Baakiyon ko bhi...",
+    "*sikha diya!*"
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "d05",
+  "clip": "05",
+  "who": "driver",
+  "height": 0.66,
+  "shot": "S5",
+  "at": 14,
+  "say": [
+   [
+    "*Hatt!*"
+   ],
+   [
+    "Mera *samosa!*"
+   ]
+  ]
+ },
+ {
+  "id": "n06",
+  "clip": "06",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S6",
+  "at": 4,
+  "say": [
+   [
+    "-*Teen saal* baad,"
+   ],
+   [
+    "poora *gang*"
+   ],
+   [
+    "*badla* lene aaya."
+   ],
+   [
+    "Aur shuru hui..."
+   ]
+  ],
+  "speed": 1.13
+ },
+ {
+  "id": "n07",
+  "clip": "07",
+  "who": "narr",
+  "height": 0.66,
+  "shot": "S7",
+  "at": 0,
+  "say": [
+   [
+    "-*KAUWA-LIIIII!*"
+   ]
+  ],
+  "speed": 1.13,
+  "size": 150
+ },
+ {
+  "id": "d08",
+  "clip": "08",
+  "who": "driver",
+  "height": 0.66,
+  "shot": "S9",
+  "at": 6,
+  "say": [
+   [
+    "Guttu bhai,",
+    "*bachao!*"
+   ]
+  ]
+ },
+ {
+  "id": "g09",
+  "clip": "09",
+  "who": "guttu",
+  "height": 0.66,
+  "shot": "S9",
+  "at": 62,
+  "say": [
+   [
+    "Aap..."
+   ],
+   [
+    "*kaun?*"
+   ]
+  ],
+  "pause": 0.45
+ }
+]

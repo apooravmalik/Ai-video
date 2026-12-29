@@ -1,0 +1,822 @@
+{
+ "title": "SLOWMATO",
+ "fps": 30,
+ "reel_safe": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Holding it",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     78,
+     78
+    ]
+   ],
+   "acting": {
+    "close": {
+     "sloth": 2.65
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "name": "2. Weekly off",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     140,
+     96
+    ]
+   ],
+   "acting": {
+    "blink": [
+     40,
+     96
+    ],
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. Metabolism",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     81,
+     117
+    ],
+    [
+     113,
+     150
+    ]
+   ],
+   "acting": {
+    "blink": [
+     30,
+     90
+    ],
+    "close": {
+     "sloth": 1.35
+    }
+   },
+   "studio": true
+  },
+  {
+   "id": "S3B",
+   "name": "3B. Traffic jam",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     68,
+     68
+    ]
+   ],
+   "acting": {},
+   "studio": true
+  },
+  {
+   "id": "S4",
+   "name": "4. Leaves",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     72,
+     72
+    ]
+   ],
+   "acting": {
+    "close": {
+     "sloth": 1.35
+    },
+    "blink": [
+     40
+    ]
+   }
+  },
+  {
+   "id": "S4B",
+   "name": "4B. Once a week",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     68,
+     68
+    ]
+   ],
+   "acting": {
+    "close": {
+     "sloth": 1.65
+    },
+    "blink": [
+     30
+    ]
+   },
+   "studio": true
+  },
+  {
+   "id": "S4C",
+   "name": "4C. Gayab",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     75,
+     75
+    ]
+   ],
+   "acting": {
+    "close": {
+     "sloth": 1.65
+    },
+    "blink": [
+     58
+    ],
+    "shake": [
+     [
+      44,
+      52,
+      0.08
+     ]
+    ]
+   },
+   "studio": true
+  },
+  {
+   "id": "S5",
+   "name": "5. Delivery boy",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     42,
+     28
+    ],
+    [
+     44,
+     30
+    ],
+    [
+     58,
+     45
+    ],
+    [
+     72,
+     60
+    ],
+    [
+     88,
+     78
+    ]
+   ],
+   "acting": {
+    "blink": [
+     16
+    ],
+    "close": {
+     "sloth": 1.35
+    },
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S6",
+   "name": "6. SLOWMATO",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     75,
+     75
+    ]
+   ],
+   "acting": {
+    "close": {
+     "sloth": 1.35
+    },
+    "shake": [
+     [
+      4,
+      72,
+      0.09
+     ]
+    ],
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S7",
+   "name": "7. Das minute",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     86,
+     82
+    ]
+   ],
+   "acting": {
+    "blink": [
+     50
+    ],
+    "close": {
+     "sloth": 1.35
+    },
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S8",
+   "name": "8. Growing old",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     126,
+     126
+    ],
+    [
+     160,
+     150
+    ]
+   ],
+   "acting": {
+    "blink": [
+     30
+    ],
+    "mood": "smug",
+    "waving": 0.001
+   }
+  },
+  {
+   "id": "S9",
+   "name": "9. Rating",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     52,
+     64
+    ],
+    [
+     157,
+     105
+    ],
+    [
+     180,
+     135
+    ],
+    [
+     194,
+     150
+    ],
+    [
+     222,
+     180
+    ]
+   ],
+   "acting": {
+    "blink": [
+     30,
+     96,
+     140
+    ],
+    "close": {
+     "sloth": 1.35,
+     "uncle": 1.9
+    }
+   }
+  }
+ ],
+ "lines": {
+  "n01": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S1",
+   "at": 4,
+   "speed": 1.13,
+   "file": "voice/01.wav",
+   "text": "Sloth hafte mein sirf ek baar potty kyun karta hai?",
+   "captions": [
+    [
+     0.03,
+     "*Sloth* hafte mein"
+    ],
+    [
+     0.8,
+     "sirf *ek baar*"
+    ],
+    [
+     1.39,
+     "*potty* kyun"
+    ],
+    [
+     1.82,
+     "karta hai?"
+    ],
+    [
+     2.53,
+     null
+    ]
+   ]
+  },
+  "g02": {
+   "who": "guttu",
+   "height": 0.66,
+   "shot": "S2",
+   "at": 8,
+   "file": "voice/02.wav",
+   "text": "Weekly off hai. Main ek... expert hoon.",
+   "captions": [
+    [
+     0.0,
+     "*Weekly off* hai."
+    ],
+    [
+     1.96,
+     "Main ek..."
+    ],
+    [
+     3.26,
+     "*expert* hoon."
+    ],
+    [
+     4.44,
+     null
+    ]
+   ]
+  },
+  "n03": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S3",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/03.wav",
+   "text": "NAHI! Asli science suno. Sloth ka metabolism normal se aadha bhi nahi hota. Yaani uska pet Dilli ke traffic se bhi slow!",
+   "captions": [
+    [
+     0.0,
+     "*NAHI!*"
+    ],
+    [
+     0.58,
+     "Asli +science+ suno."
+    ],
+    [
+     1.52,
+     "Sloth ka"
+    ],
+    [
+     1.86,
+     "*metabolism*"
+    ],
+    [
+     2.48,
+     "normal se"
+    ],
+    [
+     2.95,
+     "*aadha bhi* nahi hota."
+    ],
+    [
+     4.2,
+     "Yaani uska pet"
+    ],
+    [
+     5.06,
+     "*Dilli ke traffic*"
+    ],
+    [
+     5.92,
+     "se bhi slow!"
+    ],
+    [
+     6.59,
+     null
+    ]
+   ]
+  },
+  "n04": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S4",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/04.wav",
+   "text": "Khaana bhi patte, jo bahut dheere pachte hain. Isliye potty hafte mein lagbhag ek hi baar. Aur ek tihaayi wazan tak... GAYAB!",
+   "captions": [
+    [
+     0.01,
+     "Khaana bhi *patte,*"
+    ],
+    [
+     0.93,
+     "jo bahut dheere"
+    ],
+    [
+     1.85,
+     "pachte hain."
+    ],
+    [
+     2.66,
+     "Isliye *potty*"
+    ],
+    [
+     3.42,
+     "hafte mein lagbhag"
+    ],
+    [
+     4.34,
+     "*ek hi baar.*"
+    ],
+    [
+     5.15,
+     "Aur *ek tihaayi*"
+    ],
+    [
+     6.03,
+     "wazan tak..."
+    ],
+    [
+     6.81,
+     "*GAYAB!*"
+    ],
+    [
+     7.43,
+     null
+    ]
+   ]
+  },
+  "n05": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S5",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/05.wav",
+   "text": "Toh agar Guttu isse delivery boy bana de, toh khulega...",
+   "captions": [
+    [
+     0.01,
+     "Toh agar *Guttu*"
+    ],
+    [
+     0.61,
+     "isse *delivery boy*"
+    ],
+    [
+     1.32,
+     "bana de,"
+    ],
+    [
+     1.82,
+     "toh khulega..."
+    ],
+    [
+     2.53,
+     null
+    ]
+   ]
+  },
+  "n06": {
+   "who": "narr",
+   "height": 0.66,
+   "shot": "S6",
+   "at": 3,
+   "speed": 1.13,
+   "size": 150,
+   "file": "voice/06.wav",
+   "text": "SLOWMATOOOOO!",
+   "captions": [
+    [
+     0.05,
+     null
+    ],
+    [
+     2.14,
+     null
+    ]
+   ]
+  },
+  "g07": {
+   "who": "guttu",
+   "height": 0.17,
+   "shot": "S7",
+   "at": 14,
+   "file": "voice/07.wav",
+   "text": "Das minute mein delivery.",
+   "captions": [
+    [
+     0.04,
+     "*Das minute*"
+    ],
+    [
+     1.11,
+     "mein delivery."
+    ],
+    [
+     2.3,
+     null
+    ]
+   ]
+  },
+  "n08": {
+   "who": "narr",
+   "height": 0.68,
+   "shot": "S8",
+   "at": 46,
+   "speed": 1.13,
+   "file": "voice/08.wav",
+   "text": "Guttu, order kahan hai?",
+   "captions": [
+    [
+     0.01,
+     "Guttu, *order*"
+    ],
+    [
+     0.6,
+     "kahan hai?"
+    ],
+    [
+     1.18,
+     null
+    ]
+   ]
+  },
+  "g09": {
+   "who": "guttu",
+   "height": 0.68,
+   "shot": "S8",
+   "at": 100,
+   "file": "voice/09.wav",
+   "text": "Raaste mein hai.",
+   "captions": [
+    [
+     0.0,
+     "*Raaste* mein hai."
+    ],
+    [
+     1.83,
+     null
+    ]
+   ]
+  },
+  "s10": {
+   "who": "sloth",
+   "height": 0.66,
+   "shot": "S9",
+   "at": 76,
+   "file": "voice/10.wav",
+   "text": "Sir... rating de dena.",
+   "captions": [
+    [
+     0.05,
+     "Sir..."
+    ],
+    [
+     1.25,
+     "*rating* de dena."
+    ],
+    [
+     2.68,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "tracks": [
+   {
+    "sound": "music_loop",
+    "from": [
+     "S1",
+     0
+    ],
+    "to": [
+     "S5",
+     0
+    ],
+    "gain": 0.8
+   },
+   {
+    "sound": "drumroll",
+    "from": [
+     "S5",
+     0
+    ],
+    "to": [
+     "S6",
+     0
+    ],
+    "gain": 2.2,
+    "duck": 0.4
+   },
+   {
+    "sound": "rock",
+    "from": [
+     "S6",
+     4
+    ],
+    "to": [
+     "S7",
+     0
+    ],
+    "gain": 3.0
+   },
+   {
+    "sound": "rock",
+    "from": [
+     "S8",
+     14
+    ],
+    "to": [
+     "S9",
+     0
+    ],
+    "gain": 2.2
+   }
+  ]
+ },
+ "sounds": [
+  {
+   "sound": "stomach",
+   "at": [
+    "S1",
+    4
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "stamp",
+   "at": [
+    "S3",
+    6
+   ],
+   "gain": 1.0
+  },
+  {
+   "sound": "jam",
+   "at": [
+    "S3B",
+    2
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "ding_real",
+   "at": [
+    "S4B",
+    48
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "balloon",
+   "at": [
+    "S4C",
+    44
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "click",
+   "at": [
+    "S5",
+    30
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "click",
+   "at": [
+    "S5",
+    45
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "click",
+   "at": [
+    "S5",
+    60
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "stamp",
+   "at": [
+    "S6",
+    4
+   ],
+   "gain": 1.2
+  },
+  {
+   "sound": "rev_off",
+   "at": [
+    "S6",
+    8
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "putt",
+   "at": [
+    "S7",
+    10
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "camera_click",
+   "at": [
+    "S8",
+    48
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "camera_click",
+   "at": [
+    "S8",
+    78
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "camera_click",
+   "at": [
+    "S8",
+    126
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "footstep",
+   "at": [
+    "S9",
+    10
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "teeth",
+   "at": [
+    "S9",
+    105
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "stomach",
+   "at": [
+    "S9",
+    135
+   ],
+   "gain": 1.0
+  }
+ ]
+}

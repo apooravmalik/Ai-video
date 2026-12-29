@@ -120,7 +120,25 @@ def make_guttu(at, sc, pose="lie"):
         g.root.location = Vector((0, 0, 0.8 * sc)) - Vector((math.sin(a) * 1.2 * sc, 0, math.cos(a) * 1.2 * sc))
         g.root.rotation_euler = (0, a, 0)
         g["Head_pivot"].rotation_euler = (0, R(36), 0)
+    if pose == "sit":  # leaning back with his feet out, as on a sofa. The rig stands on the seat
+        g.root.location = (0, 0, -0.36 * sc)
+        g.root.rotation_euler = (R(-12), 0, 0)
+        for f, sx in zip(sorted(g.all("Foot"), key=lambda o: o.location.x), (-1, 1)):
+            f.location, f.rotation_euler = (sx * 0.36, -1.02, 0.4), (R(-74), 0, sx * R(12))
+        tif.location = (-1.25 * sc, 0.2 * sc, 0)
+    bpy.context.view_layer.update()
     return rig, g
+
+
+def wing_dir(g, wing, way):
+    """Rotation that points a wing along a direction in the shot."""
+    m = g.root.matrix_world.to_3x3().normalized().inverted()
+    return tuple(Vector((0, 0, 1)).rotation_difference((m @ Vector(way)).normalized()).to_euler())
+
+
+def wing_tip(g, wing, way, reach=0.95):
+    k = g.root.matrix_world.to_scale().x
+    return g[wing].matrix_world.translation + Vector(way).normalized() * reach * k
 
 
 def chai(loc, s=1.0, par=None):
@@ -200,16 +218,22 @@ def S1_hook():
 def S2_expert():
     begin(80)
     terrace()
-    rig, g = make_guttu((0.0, -0.6, 0), 0.95)
-    add("rasgulla_bowl", loc=(1.05, 1.7, 0), scale=0.72)
-    b = make_billi((1.5, 3.5, 0), -18, 0.95)
+    rig, g = make_guttu((-0.55, -0.6, 0), 0.86, "stand")
+    rig.rotation_euler = (0, 0, R(8))
+    add("rasgulla_bowl", loc=(1.02, -0.1, 0), scale=0.72)
+    b = make_billi((1.50, 2.6, 0), -18, 0.95)
     head(b, (1, 6, 0, 0), (40, 6, 0, 0), (50, 2, 0, -18), (80, 2, 0, -18))
     tail(b, 80)
-    w = g["Wing_L_pivot"]
-    r = tuple(w.rotation_euler)
-    for f, a in ((1, 0), (30, 0), (38, -14), (44, -10), (80, -10)):
-        key(w, f, rot=(r[0], r[1] + R(a), r[2]))
-    view((1, (-0.1, -9.0, 2.0), (-0.1, 0, 1.12)), (80, (-0.1, -8.3, 1.9), (-0.1, 0, 1.14)), lens=46)
+    # hand on hip; the other wing goes up like a professor's finger on "Main..."
+    bpy.context.view_layer.update()
+    g["Wing_R_pivot"].rotation_euler = (R(14), R(-158), 0)
+    w, low, up = g["Wing_L_pivot"], wing_dir(g, "Wing_L_pivot", (0.75, -0.45, -0.35)), wing_dir(g, "Wing_L_pivot", (0.45, -0.25, 1.0))
+    peak = wing_dir(g, "Wing_L_pivot", (0.36, -0.25, 1.08))
+    for f, v in ((1, low), (22, low), (30, peak), (35, up), (80, up)):
+        key(w, f, rot=v)
+    for f, x, z in ((1, 0, 0), (22, 0, 0), (30, -6, 6), (44, -6, 6), (52, -9, 10), (80, -9, 10)):
+        key(g["Head_pivot"], f, rot=(R(x), 0, R(z)))
+    view((1, (0.05, -9.4, 2.0), (0.05, 0, 1.22)), (80, (0.05, -8.6, 1.95), (0.05, 0, 1.28)), lens=46)
 
 
 # ---------- S3 ----------
@@ -345,8 +369,8 @@ def S4_cash():
     face_change(d, 44, "shock", (-0.45, 0.0))
     for f, x, z in ((1, 0, 0), (42, 0, 0), (46, -9, 0), (52, -5, 0), (100, -5, 0)):
         key(d["DRIVER_head_pivot"], f, rot=(R(x), 0, R(z)))
-    key_label("₹100 CRORE", (0.08, 0.5, 3.72), 0.60, (1, 0.62, 0.02), 40)
-    key_label("= 1 BILLION", (0.08, 0.5, 3.12), 0.56, (0.16, 0.80, 0.32), 58)
+    key_label("₹100 CRORE", (0.08, 0.5, 3.72), 0.60, (1, 0.62, 0.02), 26)
+    key_label("= 1 BILLION", (0.08, 0.5, 3.12), 0.56, (0.16, 0.80, 0.32), 46)
     view((1, (0.05, -11.2, 2.3), (0.08, 0, 1.62)), (100, (0.05, -10.4, 2.2), (0.08, 0, 1.66)), lens=46)
 
 
@@ -450,13 +474,21 @@ def S7_burst():
             key(d[f"DRIVER_leg_{side}_pivot"], f, rot=(R(-12 + 42 * k), 0, 0))
             key(d[f"Driver_knee_{side}_pivot"], f, rot=(R(60), 0, 0))
 
-    rig, g = make_guttu((-0.25, -1.9, 0), 0.60)
+    # leaning back on a stack of cash, one unhurried sip
+    for i, (x, y, z, a) in enumerate(((-0.27, 0.12, 0, 4), (0.27, 0.12, 0, -5), (-0.26, -0.16, 0, -3), (0.27, -0.16, 0, 6), (-0.25, 0.0, 1, 5), (0.26, 0.0, 1, -4), (0.0, 0.0, 2, 2))):
+        c = add("cash_pile", loc=(0.22 + x, -3.0 + y, 0), rot=(0, 0, a))
+        for k in range(1, 10):
+            drop_part(c, f"CASH_b{k}_pivot")
+        c["CASH_b0_pivot"].location = (0, 0, 0.075 + 0.15 * z)
+    rig, g = make_guttu((0.22, -3.0, 0.42), 0.58, "sit")
+    g["Wing_R_pivot"].rotation_euler = (R(8), R(-116), 0)
     cup = chai((0, 0, 0), 2.0)
-    # one unhurried sip
-    for f, p, r in ((1, (-0.36, -2.72, 0.96), -6), (10, (-0.36, -2.72, 0.96), -6), (19, (-0.62, -2.72, 0.92), -34), (30, (-0.62, -2.72, 0.92), -40), (38, (-0.40, -2.72, 0.96), -10)):
-        key(cup, f, p, (0, R(r), 0))
-    for f, y in ((1, 36), (10, 36), (19, 44), (30, 46), (38, 38)):
-        key(g["Head_pivot"], f, rot=(0, R(y), 0))
+    w, hold, sip = "Wing_L_pivot", (0.80, -0.62, 0.05), (-0.50, -0.80, 0.56)
+    for f, way, tip in ((1, hold, 0), (9, hold, 0), (17, sip, -26), (29, sip, -32), (37, hold, 0), (47, hold, 0)):
+        key(g[w], f, rot=wing_dir(g, w, way))
+        key(cup, f, tuple(wing_tip(g, w, way) + Vector((0, -0.05, 0.03))), (R(tip), 0, 0))
+    for f, x in ((1, 0), (9, 0), (17, -8), (29, -12), (37, 0), (47, 0)):
+        key(g["Head_pivot"], f, rot=(R(x), 0, 0))
 
     c, t = view((1, (0.1, -11.8, 2.3), (0.1, 0, 1.75)), (3, (0.1, -11.6, 2.3), (0.1, 0, 1.78)), (47, (0.1, -10.9, 2.2), (0.1, 0, 1.82)), lens=46)
     # cut to black in the middle of the burst

@@ -12,6 +12,20 @@ FONT = str(Path(__file__).resolve().parent.parent / "assets/fonts/Baloo2-ExtraBo
 WHITE, YELLOW, GREEN, ORANGE, INK = (255, 255, 255), (255, 208, 40), (125, 255, 115), (255, 150, 40), (18, 19, 31)
 
 
+# Clear of the buttons and text on both Instagram Reels and YouTube Shorts, on a 1080 x 1920 frame
+SAFE = {"left": 65, "right": 888, "top": 288, "bottom": 1248}
+
+
+def fit_safe(parts, height, size, tilt=0):
+    """Shrink and move one caption so that it stays inside SAFE, also while it pops in at 110%."""
+    half = min(540 - SAFE["left"], SAFE["right"] - 540) / 1.1
+    lean = 0.12 * size if tilt else 0
+    while sum(ImageFont.truetype(FONT, size).getlength(t) for t, _ in parts) / 2 + size * 0.11 + lean > half:
+        size -= 2
+    edge = size * 0.8 + (half * 0.15 if tilt else 0)
+    return min(max(height * 1920, SAFE["top"] + edge), SAFE["bottom"] - edge) / 1920, size
+
+
 def words(s):
     out = []
     for part in re.findall(r"\*[^*]+\*|\+[^+]+\+|[^*+]+", s):
@@ -33,6 +47,8 @@ def events(ep):
         E.append(
             (t, t + w.get("seconds", 0.5), [(w["text"], ORANGE)], w.get("height", 0.14), w.get("size", 150), w.get("tilt", -5), w.get("pop", True))
         )
+    if ep.d.get("safe_zone"):
+        E = [(a, b, p, *fit_safe(p, y, s, r), r, pop) for a, b, p, y, s, r, pop in E]
     return E
 
 
@@ -106,6 +122,8 @@ def sheet(ep, folder="check", cols=12):
     im = Image.new("RGB", (cols * w, -(-len(files) // cols) * 267))
     for i, f in enumerate(files):
         p = cap.on(Image.open(f).convert("RGB").resize((1080, 1920)), (int(f.stem) + 0.5) / ep.fps)
+        if ep.d.get("safe_zone"):  # shown on the contact sheet only, never in the video
+            ImageDraw.Draw(p).rectangle([SAFE[k] for k in ("left", "top", "right", "bottom")], outline=GREEN, width=8)
         im.paste(p.resize((w - 2, 265)), (i % cols * w, i // cols * 267))
     im.save(ep.build / "contact_sheet.jpg", quality=90)
     print("SHEET", ep.build / "contact_sheet.jpg")

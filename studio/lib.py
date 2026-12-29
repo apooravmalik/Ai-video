@@ -194,6 +194,23 @@ def seat_driver(auto, name="tired"):
     return d
 
 
+# ---------- the billi ----------
+BLING = ("chain", "shades", "hat", "teeth")
+
+
+def billi_bling(b, frames=None):
+    """Show her chain, shades, hat and gold teeth. frames: when each one pops in, such as (4, 8, 12, 16); None: from the start."""
+    for i, n in enumerate(BLING):
+        p = b[f"BILLI_{n}_pivot"]
+        if frames is None:
+            p.scale = (1, 1, 1)
+            continue
+        f = frames[i]
+        for at, s in ((1, 0.001), (f - 1, 0.001), (f, 0.7), (f + 1, 1.3), (f + 3, 0.94), (f + 5, 1)):
+            if at >= 1:
+                key(p, at, sc=s)
+
+
 # ---------- small pigeons ----------
 _birds = {}
 

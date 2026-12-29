@@ -287,6 +287,9 @@ While a character talks, keep that part of `timing` at normal speed, or the mout
 - `mood` must match the expression set in `scenes.py`, so blinks close fully.
 - Sounds can repeat: `every [count, seconds apart]`, `spread [count, seconds]`, `slowing [count, seconds]`. `pitch` above 1 is higher.
 - Music drops out in `silent`, where the maker asks for silence.
+- Two pieces of music: `"music": {"tracks": [{"sound": "a", "from": ["S1", 0], "to": ["S5", 0], "gain": 0.9}, ...]}`. Each starts at its first beat and stops dead. `"hard_stop": ["S7", 40]` cuts every sound there.
+- Camera flashes: `"flash": [[frame, x, y, size, light]]` in `acting`, x and y from 0 to 1 across the picture. Keep bright ones (light above 0) to 3 a second at most.
+- Words that grow: give each later sound word `"pop": false`.
 - `sounds`, `sound_words` and `music` hold only what the maker asked for.
 
 ---

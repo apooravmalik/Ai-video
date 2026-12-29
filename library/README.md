@@ -6,6 +6,7 @@ Load any of these in a shot with `add("name")`. This page is written by `build_l
 
 | Preview | Name | What it is | Parts you can move or edit |
 |---|---|---|---|
+| <img src="previews/billi.jpg" width="140"> | **billi** | Bored cream cat with a charcoal patch. Blinks, licks, gulps (three throat lumps), balloons, and pops in a gold chain, shades, top hat and gold teeth with billi_bling(). | `BILLI_body_pivot`, `BILLI_chain_pivot`, `BILLI_earL_pivot`, `BILLI_earR_pivot`, `BILLI_hat_pivot`, `BILLI_head_pivot`, `BILLI_lid0_pivot`, `BILLI_lid1_pivot`, `BILLI_lump0_pivot`, `BILLI_lump1_pivot`, `BILLI_lump2_pivot`, `BILLI_mouth_pivot`, `BILLI_shades_pivot`, `BILLI_tail_pivot`, `BILLI_teeth_pivot`, `BILLI_tongue_pivot`, `Rupee` |
 | <img src="previews/doctor.jpg" width="140"> | **doctor** | 1830s doctor: frock coat, round glasses, side whiskers. Blinks, brows, elbows, wrists. Parent a spoon or pill to DOCTOR_hold (his right hand, screen left). | `DOCTOR_arm_L_pivot`, `DOCTOR_arm_R_pivot`, `DOCTOR_body_pivot`, `DOCTOR_head_pivot`, `DOCTOR_hold`, `DOCTOR_leg_L_pivot`, `DOCTOR_leg_R_pivot`, `Doctor_brow0_pivot`, `Doctor_brow1_pivot`, `Doctor_elbow_L_pivot`, `Doctor_elbow_R_pivot`, `Doctor_hand_L_pivot`, `Doctor_hand_R_pivot`, `Doctor_lid0_pivot`, `Doctor_lid1_pivot`, `Doctor_mouth_pivot` |
 | <img src="previews/driver.jpg" width="140"> | **driver** | Old auto driver, torso up. Kept for Episode 1. Use driver_v2. | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot` |
 | <img src="previews/driver_full.jpg" width="140"> | **driver_full** | Old auto driver, whole body. Use driver_v2. | `DRIVER_arm_L_pivot`, `DRIVER_arm_R_pivot`, `DRIVER_head_pivot`, `DRIVER_leg_L_pivot`, `DRIVER_leg_R_pivot`, `DRIVER_root`, `Driver_mouth_pivot` |
@@ -22,6 +23,7 @@ Load any of these in a shot with `add("name")`. This page is written by `build_l
 | <img src="previews/break_a.jpg" width="140"> | **break_a** | Breakable building, coral, 3 storeys. Closed until its upper parts slide or tip east (+x). | `BREAKA_top2_pivot`, `BREAKA_top_pivot` |
 | <img src="previews/break_b.jpg" width="140"> | **break_b** | Breakable building, teal, wide, 4 storeys. Closed until its upper parts slide or tip east (+x). | `BREAKB_top2_pivot`, `BREAKB_top_pivot` |
 | <img src="previews/break_c.jpg" width="140"> | **break_c** | Breakable building, mango, narrow, 5 storeys. Closed until its upper parts slide or tip east (+x). | `BREAKC_top2_pivot`, `BREAKC_top_pivot` |
+| <img src="previews/cash_pile.jpg" width="140"> | **cash_pile** | Ten bundles of made-up notes in a pyramid. Move CASH_b0_pivot (top) to CASH_b9_pivot one by one. | `CASH_b0_pivot`, `CASH_b1_pivot`, `CASH_b2_pivot`, `CASH_b3_pivot`, `CASH_b4_pivot`, `CASH_b5_pivot`, `CASH_b6_pivot`, `CASH_b7_pivot`, `CASH_b8_pivot`, `CASH_b9_pivot`, `Rupee` |
 | <img src="previews/cloud.jpg" width="140"> | **cloud** | One cartoon cloud. | whole model only |
 | <img src="previews/counter.jpg" width="140"> | **counter** | Five-digit spinning counter. | `WHEEL1_pivot`, `WHEEL2_pivot`, `WHEEL3_pivot`, `WHEEL4_pivot`, `WHEEL5_pivot` |
 | <img src="previews/earth_brake.jpg" width="140"> | **earth_brake** | Toy Earth with India in front, held by a giant red brake. Turn EARTH_spin_pivot +z for west to east; slide the pads to x = -3.4 / 3.4 to clamp. | `DELHI_point`, `EARTH_brake_pivot`, `EARTH_pad_L_pivot`, `EARTH_pad_R_pivot`, `EARTH_spin_pivot` |
@@ -30,6 +32,7 @@ Load any of these in a shot with `add("name")`. This page is written by `build_l
 | <img src="previews/ketchup_bottle.jpg" width="140"> | **ketchup_bottle** | Plain squeeze bottle, blank front panel. Squeeze: BOTTLE_body_pivot scale (1.12, 0.6, 1), keep z at 1. Ketchup starts at BOTTLE_tip. | `BOTTLE_body_pivot`, `BOTTLE_cap_pivot`, `BOTTLE_tip` |
 | <img src="previews/logo.jpg" width="140"> | **logo** | Kaboot-er logo: winged map pin in a kadhai. | `Pin kadhai` |
 | <img src="previews/phone.jpg" width="140"> | **phone** | Phone. Any PNG goes on the screen. | whole model only |
+| <img src="previews/rasgulla_bowl.jpg" width="140"> | **rasgulla_bowl** | Steel katori of syrup with one giant rasgulla. Squash RASGULLA_pivot. | `RASGULLA_pivot` |
 | <img src="previews/scale.jpg" width="140"> | **scale** | Weighing scale with a live number. | `LED` |
 | <img src="previews/seesaw.jpg" width="140"> | **seesaw** | Seesaw. Tilt SEESAW_pivot to launch things. | `SEESAW_pivot` |
 | <img src="previews/speedometer.jpg" width="140"> | **speedometer** | Toy half-dial speedometer with a live number. Turn SPEEDO_needle_pivot about y: -80 degrees is 0, +80 is full. | `SPEEDO_needle_pivot`, `SPEEDO_text` |

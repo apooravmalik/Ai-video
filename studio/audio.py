@@ -178,8 +178,20 @@ def mix(ep):
         c = np.cumsum(np.pad(gate, (ramp, 0), mode="edge"))
         music *= (c[ramp:] - c[:-ramp]) / ramp
 
+    # "tracks": several pieces, each {"sound", "from", "to", "gain", "duck"}. A track starts at its first sample and stops dead.
+    tracks = []
+    for k in m.get("tracks", []):
+        own = ep.dir / "sounds" / f"{k['sound']}.wav"
+        loop = load(own if own.exists() else SOUNDS / f"{k['sound']}.wav")
+        a, b = max(0, int(ep.time(k["from"]) * SR)), min(n, int(ep.time(k["to"]) * SR))
+        y = np.resize(loop, b - a) / np.sqrt(np.mean(loop**2)) * 0.03 * k.get("gain", 1)
+        y[-240:] *= np.linspace(1, 0, 240)
+        tracks.append((a, b, y, k.get("duck", 0.55)))
+
     e = np.clip(np.sqrt(np.convolve(voice**2, np.ones(4800) / 4800, "same")) / 0.06, 0, 1)
     music *= 1 - 0.55 * e
+    for a, b, y, duck in tracks:
+        music[a:b] += y * (1 - duck * e[a:b])
     fx = np.tanh(fx * 0.9) * 0.30 * (1 - 0.6 * e)
     cue, hush = cue_sounds(ep, n)
     fx, music = fx * hush, music * hush
@@ -187,6 +199,10 @@ def mix(ep):
     body, wide = voice * 1.15 + fx + music, np.roll(fx, int(0.012 * SR)) * 0.18
     o = np.stack([np.tanh(body + wide), np.tanh(body - wide)], 1)
     o *= 0.89 / max(np.abs(o).max(), 1e-6)
+    if "hard_stop" in ep.d:  # everything stops dead here, ringing tails too
+        i = int(ep.time(ep.d["hard_stop"]) * SR)
+        o[max(0, i - 240) : i] *= np.linspace(1, 0, min(i, 240))[:, None]
+        o[i:] = 0
     o[-600:] *= np.linspace(1, 0, 600)[:, None]
     sf.write(ep.build / "mix.wav", o, SR)
     (ep.build / "web").mkdir(exist_ok=True)

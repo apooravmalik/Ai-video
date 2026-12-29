@@ -381,5 +381,58 @@
    "FRIES_loose3_pivot",
    "FRIES_root"
   ]
+ },
+ "billi": {
+  "kind": "characters",
+  "about": "Bored cream cat with a charcoal patch. Blinks, licks, gulps (three throat lumps), balloons, and pops in a gold chain, shades, top hat and gold teeth with billi_bling().",
+  "root": "BILLI_root",
+  "move_these": [
+   "BILLI_body_pivot",
+   "BILLI_chain_pivot",
+   "BILLI_earL_pivot",
+   "BILLI_earR_pivot",
+   "BILLI_hat_pivot",
+   "BILLI_head_pivot",
+   "BILLI_lid0_pivot",
+   "BILLI_lid1_pivot",
+   "BILLI_lump0_pivot",
+   "BILLI_lump1_pivot",
+   "BILLI_lump2_pivot",
+   "BILLI_mouth_pivot",
+   "BILLI_root",
+   "BILLI_shades_pivot",
+   "BILLI_tail_pivot",
+   "BILLI_teeth_pivot",
+   "BILLI_tongue_pivot",
+   "Rupee"
+  ]
+ },
+ "rasgulla_bowl": {
+  "kind": "props",
+  "about": "Steel katori of syrup with one giant rasgulla. Squash RASGULLA_pivot.",
+  "root": "BOWL_root",
+  "move_these": [
+   "BOWL_root",
+   "RASGULLA_pivot"
+  ]
+ },
+ "cash_pile": {
+  "kind": "props",
+  "about": "Ten bundles of made-up notes in a pyramid. Move CASH_b0_pivot (top) to CASH_b9_pivot one by one.",
+  "root": "CASH_root",
+  "move_these": [
+   "CASH_b0_pivot",
+   "CASH_b1_pivot",
+   "CASH_b2_pivot",
+   "CASH_b3_pivot",
+   "CASH_b4_pivot",
+   "CASH_b5_pivot",
+   "CASH_b6_pivot",
+   "CASH_b7_pivot",
+   "CASH_b8_pivot",
+   "CASH_b9_pivot",
+   "CASH_root",
+   "Rupee"
+  ]
  }
 }

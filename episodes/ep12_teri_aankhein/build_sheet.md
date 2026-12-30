@@ -1,6 +1,6 @@
 # Build sheet: Teri Aankhein
 
-**Status:** fourth version, one single take, waiting for the maker's OK on the preview. A flirt video, not a facts video.
+**Status:** approved and exported on 2026-12-30 as teri_aankhein.mp4. The video has someone else's music in it, so it is not in the repository. One single take. A flirt video, not a facts video.
 
 9:16, 30 fps, 14.7 seconds. No new models. One shot (S1), no cuts. Frames:
 

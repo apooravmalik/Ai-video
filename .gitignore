@@ -7,3 +7,4 @@ episodes/*/build/
 .venv/
 .env
 .claude/settings.local.json
+episodes/*/sounds/end_music.wav

@@ -1,0 +1,141 @@
+{
+ "title": "Teri Aankhein",
+ "fps": 30,
+ "safe_zone": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "One take",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     471,
+     471
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [],
+    "shake": [
+     [
+      135,
+      142,
+      0.12
+     ],
+     [
+      172,
+      178,
+      0.07
+     ]
+    ],
+    "sky_to": [
+     358,
+     374,
+     [
+      0.92,
+      0.36,
+      0.46
+     ]
+    ]
+   }
+  }
+ ],
+ "lines": {
+  "n01": {
+   "who": "narr",
+   "height": 0.62,
+   "shot": "S1",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/01.wav",
+   "text": "Kya aapko pata hai, kuch saanpon ke zeher ki ek boond bhi jaanleva ho sakti hai?",
+   "captions": [
+    [
+     0.0,
+     "Kya aapko"
+    ],
+    [
+     0.3,
+     "pata hai,"
+    ],
+    [
+     0.82,
+     "*kuch* saanpon ke"
+    ],
+    [
+     1.66,
+     "zeher ki"
+    ],
+    [
+     2.31,
+     "*ek boond* bhi"
+    ],
+    [
+     3.18,
+     "*jaanleva*"
+    ],
+    [
+     3.64,
+     "ho sakti hai?"
+    ],
+    [
+     4.34,
+     null
+    ]
+   ]
+  },
+  "g02": {
+   "who": "guttu",
+   "height": 0.62,
+   "shot": "S1",
+   "at": 202,
+   "file": "voice/02.wav",
+   "text": "Par... teri aankhon se... zyada nahi.",
+   "captions": [
+    [
+     0.05,
+     "Par..."
+    ],
+    [
+     1.04,
+     "teri"
+    ],
+    [
+     1.83,
+     "*aankhon* se..."
+    ],
+    [
+     3.49,
+     "zyada nahi."
+    ],
+    [
+     4.9,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "tracks": [
+   {
+    "sound": "end_music",
+    "from": [
+     "S1",
+     360
+    ],
+    "to": [
+     "S1",
+     471
+    ],
+    "gain": 4.2,
+    "duck": 0.0
+   }
+  ]
+ },
+ "sounds": []
+}

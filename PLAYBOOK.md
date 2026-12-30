@@ -292,6 +292,8 @@ While a character talks, keep that part of `timing` at normal speed, or the mout
 - Camera flashes: `"flash": [[frame, x, y, size, light]]` in `acting`, x and y from 0 to 1 across the picture. Keep bright ones (light above 0) to 3 a second at most.
 - Words that grow: give each later sound word `"pop": false`.
 - Black space or another background: `"sky": [0.004, 0.006, 0.02]` in a shot.
+- A sky that changes colour inside a shot: `"sky_to": [358, 374, [0.92, 0.36, 0.46]]` in `acting` (from frame, to frame, colour).
+- One single take: put everything in one shot function and one entry in `shots`, as in ep12_teri_aankhein.
 - Captions can time themselves: write `lines.json` (phrases grouped by pause) and run `python studio/lines.py episodes/<name>` after recording.
 - `sounds`, `sound_words` and `music` hold only what the maker asked for.
 

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "n01",
+  "clip": "01",
+  "who": "narr",
+  "height": 0.62,
+  "shot": "S1",
+  "at": 3,
+  "speed": 1.13,
+  "say": [
+   [
+    "Kya aapko",
+    "pata hai,"
+   ],
+   [
+    "*kuch* saanpon ke",
+    "zeher ki",
+    "*ek boond* bhi"
+   ],
+   [
+    "*jaanleva*",
+    "ho sakti hai?"
+   ]
+  ]
+ },
+ {
+  "id": "g02",
+  "clip": "02",
+  "who": "guttu",
+  "height": 0.62,
+  "shot": "S1",
+  "at": 202,
+  "pause": 0.6,
+  "say": [
+   [
+    "Par..."
+   ],
+   [
+    "teri",
+    "*aankhon* se..."
+   ],
+   [
+    "zyada nahi."
+   ]
+  ]
+ }
+]

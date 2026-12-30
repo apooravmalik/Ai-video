@@ -33,14 +33,14 @@
   "pause": 0.6,
   "say": [
    [
-    "Par..."
-   ],
-   [
-    "teri",
+    "Par teri",
     "*aankhon* se..."
    ],
    [
-    "zyada nahi."
+    "zyada nahi..."
+   ],
+   [
+    "*janeman*"
    ]
   ]
  }

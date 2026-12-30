@@ -1,4 +1,4 @@
-"""One single take for "Teri Aankhein", the flirt video. No cuts: one scene, one camera, 471 frames.
+"""One single take for "Teri Aankhein", the flirt video. No cuts: one scene, one camera, 441 frames.
 
 Frame numbers are both source and output frames. The nagin never blinks: snakes have no eyelids.
 """
@@ -245,9 +245,9 @@ def face(g, name, frame, over=2):
 
 def S1_take():
     """Fang, drop, pull back, Guttu strolls in, she rises, bites, he tips over, says his line, winks. All in one go."""
-    begin(474)
+    begin(444)
     roof()
-    BITE, DOWN, LINE, WINK = 135, 172, 202, 360
+    BITE, DOWN, LINE, WINK = 135, 172, 202, 330
     REST = GX - 0.36  # where his belly ends up
     # ================= her
     c = nagin((0.45, 1.75, -0.95), hood=SHUT, bend=(8, 6, 10, -14), jaw=0.62)
@@ -274,12 +274,12 @@ def S1_take():
     b = BITE - 15
     pose(c, (-10, -2, 14, 6), b + 9, yaw=-8), pose(c, (25, 17, 14, -22), BITE, yaw=-30), pose(c, (25, 17, 14, -20), BITE + 3, yaw=-30)
     pose(c, (0, 4, 14, 2), BITE + 14, yaw=-10), pose(c, (4, 8, 20, 4), BITE + 29, yaw=-14)
-    rx(m, b + 5, 2), rx(m, b + 11, 58), rx(m, BITE - 1, 58), rx(m, BITE + 1, 8), rx(m, BITE + 14, 1), rx(m, 474, 1)
+    rx(m, b + 5, 2), rx(m, b + 11, 58), rx(m, BITE - 1, 58), rx(m, BITE + 1, 8), rx(m, BITE + 14, 1), rx(m, 444, 1)
     hd = c["COBRA_hood_pivot"]
-    key(hd, 1, sc=SHUT), key(hd, b + 4, sc=SHUT), key(hd, b + 10, sc=OPEN), key(hd, BITE + 15, sc=OPEN), key(hd, BITE + 27, sc=SHUT), key(hd, 474, sc=SHUT)
+    key(hd, 1, sc=SHUT), key(hd, b + 4, sc=SHUT), key(hd, b + 10, sc=OPEN), key(hd, BITE + 15, sc=OPEN), key(hd, BITE + 27, sc=SHUT), key(hd, 444, sc=SHUT)
     # she glides along the wall to look down at him
     sx = REST - 0.18
-    key(r, DOWN - 4, loc=(CX, CY, 0)), key(r, LINE + 6, loc=(sx, 1.9, -0.42)), key(r, 474, loc=(sx, 1.9, -0.42))
+    key(r, DOWN - 4, loc=(CX, CY, 0)), key(r, LINE + 6, loc=(sx, 1.9, -0.42)), key(r, 444, loc=(sx, 1.9, -0.42))
     pose(c, (4, 10, 22, 8), DOWN - 2, yaw=-22, side=(-4, -2, 0, 0))
     pose(c, (6, 14, 26, 12), LINE - 10, yaw=-12, side=(-7, -4, 2, 0), turn=-6)
     pose(c, (8, 16, 28, 16), LINE + 40, side=(-2, -3, 0, 12), turn=-14), pose(c, (8, 16, 28, 16), LINE + 82, side=(-2, -3, 0, 12), turn=-14)
@@ -312,7 +312,7 @@ def S1_take():
         keys.append((START + n * 5, -4 + (7 if n % 2 else -7) * (1 if 0 < n < 8 else 0), -3.35 + (GX + 3.35) * t))
     keys = [(1, -4, -3.35)] + keys
     keys += [(BITE, -4, GX), (BITE + 3, -15, GX - 0.08), (BITE + 8, 3, GX), (BITE + 13, -7, GX - 0.02), (BITE + 19, -2, GX), (BITE + 23, -5, GX)]
-    keys += [(DOWN - 8, -22, GX - 0.08), (DOWN - 3, -52, GX - 0.2), (DOWN, -82, GX - 0.32), (DOWN + 4, -73, GX - 0.34), (DOWN + 8, -81, REST), (DOWN + 14, -80, REST), (474, -80, REST)]
+    keys += [(DOWN - 8, -22, GX - 0.08), (DOWN - 3, -52, GX - 0.2), (DOWN, -82, GX - 0.32), (DOWN + 4, -73, GX - 0.34), (DOWN + 8, -81, REST), (DOWN + 14, -80, REST), (444, -80, REST)]
     for fr, a, x in keys:
         l, q = lying(g, (x, -0.35), a)
         key(g.root, fr, loc=l, rot=q)
@@ -323,7 +323,7 @@ def S1_take():
         for n in range(1, 8):
             up = (n + q) % 2
             key(o, START + n * 5, loc=l + Vector((0, 0, 0.10 * up)), rot=(R(-16 if up else 10), 0, z))
-        key(o, START + 40, loc=l, rot=(0, 0, z)), key(o, 474, loc=l, rot=(0, 0, z))
+        key(o, START + 40, loc=l, rot=(0, 0, z)), key(o, 444, loc=l, rot=(0, 0, z))
     rx(h, 1, 0, 0, -8), rx(h, 98, 0, 0, -8), rx(h, 112, 0, 4, 6), rx(h, BITE, 0, 4, 6), rx(h, BITE + 3, 4, -14, 0), rx(h, BITE + 9), rx(h, DOWN + 2)
     rx(h, DOWN + 14, 0, 30, 0), rx(h, LINE + 4, 0, 30, 0), rx(h, LINE + 20, -6, 24, 16), rx(h, LINE + 56, -6, 24, 18), rx(h, LINE + 82, -2, 34, 10), rx(h, LINE + 118, 0, 30, 4), rx(h, WINK, 0, 34, 0)
     for fr, x, y, z in ((6, 5, 25, -4), (22, 5, 25, -4), (32, 0, 33, 0), (58, 0, 27, 0), (84, 0, 35, 0), (113, 0, 29, 0)):
@@ -332,8 +332,8 @@ def S1_take():
     for n in range(8):
         rx(wl, START + n * 5, 14 + (10 if n % 2 else -10), 150), rx(wr, START + n * 5, 14 + (-10 if n % 2 else 10), -150)
     rx(wl, START + 42, 14, 150), rx(wl, BITE, 14, 150), rx(wl, BITE + 4, 10, 118), rx(wl, BITE + 25, 10, 126), rx(wl, DOWN + 2, 10, 134), rx(wl, LINE, 14, 146)
-    rx(wl, LINE + 20, 14, 146), rx(wl, LINE + 34, 24, 112), rx(wl, LINE + 86, 24, 116), rx(wl, LINE + 106, 14, 146), rx(wl, 474, 14, 146)
-    rx(wr, START + 42, 14, -150), rx(wr, BITE, 14, -150), rx(wr, BITE + 4, 10, -118), rx(wr, BITE + 25, 10, -126), rx(wr, DOWN - 5, 8, -90), rx(wr, DOWN + 1, 6, -30), rx(wr, LINE - 8, 6, -24), rx(wr, 474, 6, -24)
+    rx(wl, LINE + 20, 14, 146), rx(wl, LINE + 34, 24, 112), rx(wl, LINE + 86, 24, 116), rx(wl, LINE + 106, 14, 146), rx(wl, 444, 14, 146)
+    rx(wr, START + 42, 14, -150), rx(wr, BITE, 14, -150), rx(wr, BITE + 4, 10, -118), rx(wr, BITE + 25, 10, -126), rx(wr, DOWN - 5, 8, -90), rx(wr, DOWN + 1, 6, -30), rx(wr, LINE - 8, 6, -24), rx(wr, 444, 6, -24)
 
     # ================= specs fly off and land in front of him
     bpy.context.scene.frame_set(BITE)
@@ -347,7 +347,7 @@ def S1_take():
     key(k, BITE + 24, loc=(fx, -1.35, -0.06), rot=(R(4) - math.tau, 0, R(-14)), sc=sc)
     key(k, BITE + 28, loc=(fx, -1.35, 0.22), rot=(R(-14) - math.tau, 0, R(-10)), sc=sc)
     key(k, BITE + 33, loc=(fx, -1.35, -0.03), rot=(R(4) - math.tau, 0, R(-14)), sc=sc)
-    key(k, 474, loc=(fx, -1.35, -0.03), rot=(R(4) - math.tau, 0, R(-14)), sc=sc)
+    key(k, 444, loc=(fx, -1.35, -0.03), rot=(R(4) - math.tau, 0, R(-14)), sc=sc)
     bpy.context.scene.frame_set(1)
     bare_face(g, BITE)
     hide(k, 1, True), hide(k, BITE, False)
@@ -358,7 +358,7 @@ def S1_take():
         key(q, BITE + 4, loc=((x - 0.25) / 2, -0.8, (z + 2.1) / 2 + 0.3), rot=(R(-20), R(a / 2), 0), sc=0.32)
         key(q, BITE + 13, loc=(x, -1.0, z), rot=(R(-35), R(24), R(la / 2)), sc=0.32)
         key(q, BITE + 32 + 4 * n, loc=((-2.35, -1.25)[n], -1.3, 1.5), rot=(R(-55), R(-26), R(la * 0.7)), sc=0.32)
-        key(q, BITE + 52 + 6 * n, loc=(lx, ly, 0.05), rot=(R(-90), 0, R(la)), sc=0.32), key(q, 474, loc=(lx, ly, 0.05), rot=(R(-90), 0, R(la)), sc=0.32)
+        key(q, BITE + 52 + 6 * n, loc=(lx, ly, 0.05), rot=(R(-90), 0, R(la)), sc=0.32), key(q, 444, loc=(lx, ly, 0.05), rot=(R(-90), 0, R(la)), sc=0.32)
     # the plaster pops on
     skin, pad = mat("Plaster", (0.98, 0.66, 0.42), 0.7), mat("Plaster pad", (1.0, 0.84, 0.66), 0.8)
     q = empty("PLASTER", (0.30, -0.86, 1.02), g.root, (R(12), 0, R(14)))
@@ -418,7 +418,7 @@ def S1_take():
         (WINK + 4, (s_ - 0.72, -5.7, 1.72), (s_ - 0.62, 0, 1.12)),
         (WINK + 26, (s_ - 0.70, -5.6, 1.72), (s_ - 0.60, 0, 1.12)),
         (WINK + 74, (s_ - 0.18, -8.7, 2.55), (s_ - 0.13, 0, 0.98)),
-        (474, (s_ - 0.14, -9.1, 2.65), (s_ - 0.10, 0, 0.98)),
+        (444, (s_ - 0.14, -9.1, 2.65), (s_ - 0.10, 0, 0.98)),
         lens=50,
     )
 

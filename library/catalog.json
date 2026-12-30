@@ -867,5 +867,23 @@
    "SAMOSA_root",
    "SAMOSA_whole_pivot"
   ]
+ },
+ "cobra": {
+  "kind": "characters",
+  "about": "The nagin (Indian cobra), 3.9 tall, body raised from a coil. No eyelids on purpose: never add a blink. Bend: COBRA_body, neck1, neck2 and head pivots (x positive = forward). Hood: COBRA_hood_pivot scale (0.4, 0.9, 1) closed, 1 open. The specs mark is on the back of the hood: turn COBRA_body_pivot z 180. Tongue: COBRA_tongue_pivot scale y 0.01 in, 1 out.",
+  "root": "COBRA_root",
+  "move_these": [
+   "COBRA_body_pivot",
+   "COBRA_flower_pivot",
+   "COBRA_gaze0",
+   "COBRA_gaze1",
+   "COBRA_head_pivot",
+   "COBRA_hood_pivot",
+   "COBRA_mouth_pivot",
+   "COBRA_neck1_pivot",
+   "COBRA_neck2_pivot",
+   "COBRA_root",
+   "COBRA_tongue_pivot"
+  ]
  }
 }

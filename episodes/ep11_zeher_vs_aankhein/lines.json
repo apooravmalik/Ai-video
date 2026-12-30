@@ -1,0 +1,13 @@
+[
+ {"id": "n01", "clip": "01", "who": "narr", "height": 0.62, "shot": "S1", "at": 3, "speed": 1.13,
+  "say": [["Kya aapko", "pata hai,"], ["*kuch* saanpon ke", "zeher ki", "*ek boond* bhi"], ["*jaanleva*", "ho sakti hai?"]]},
+ {"id": "g02", "clip": "02", "who": "guttu", "height": 0.62, "shot": "S3", "at": 20, "pause": 0.6,
+  "say": [["Par..."], ["teri", "*aankhon* se..."], ["zyada nahi."]]},
+ {"id": "g03", "clip": "03", "who": "guttu", "height": 0.62, "shot": "S5", "at": 8, "pause": 1.0,
+  "say": [["Dekha?"], ["Palak tak", "*nahi jhapki.*"], ["*Pyaar* hai."]]},
+ {"id": "n04", "clip": "04", "who": "narr", "height": 0.62, "shot": "S6", "at": 16, "speed": 1.13,
+  "say": [["Saanp palak", "jhapka hi", "*nahi sakte.*"], ["Unki *palkein*", "hoti hi nahi."]]},
+ {"id": "g05", "clip": "05", "who": "guttu", "height": 0.62, "shot": "S7", "at": 10,
+  "say": [["Main ek..."], ["*expert* hoon."]]},
+ {"id": "g06", "clip": "06", "who": "guttu", "height": 0.27, "shot": "S8", "at": 44, "say": [["*Sharma* gayi."]]}
+]

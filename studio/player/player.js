@@ -132,7 +132,7 @@ function act(S, f, t = f) {
   const g = env('guttu'), d = env('driver');
   let b = 0; for (const at of A.blink || []) { const u = t - at; if (u > -2 && u < 4) b = Math.max(b, 1 - Math.abs(u - .7) / 2.8); }
   for (const k of ['Lid0', 'Lid1']) if (N[k]) spin(N[k], X, Math.max(0, Math.min(1, b * 1.3)) * (CLOSE[A.mood || 'smug'] || 1));
-  if (N.Beak_low_pivot && talks) { N.Beak_low_pivot.o.quaternion.copy(N.Beak_low_pivot.q); spin(N.Beak_low_pivot, X, g * .75); }
+  if (N.Beak_low_pivot && talks && (!N.Beak_low_pivot.tr || g > .02)) { N.Beak_low_pivot.o.quaternion.copy(N.Beak_low_pivot.q); spin(N.Beak_low_pivot, X, g * .75); }
   spin(N.Head_pivot, X, -g * .09); spin(N.Head_pivot, Y, Math.sin(t * .13) * .035);
   spin(N.Wing_L_pivot, Y, Math.sin(t * .5) * .12 * (A.waving || .25) + Math.sin(t * .5) * .12 * g);
   const q = spring(f, A.hits) + Math.sin(t * .16) * .006;
@@ -165,6 +165,8 @@ function pose(S, f, t = f) {
       o.scale.set(mix(A[7],B[7],k), mix(A[8],B[8],k), mix(A[9],B[9],k)); }
     if (v) o.visible = !!v[a];
   }
+  const K = S.shot.acting?.sky_to;   // "sky_to": [from frame, to frame, [r, g, b]]: the background changes colour inside the shot
+  if (K) { S.sky0 ??= S.scene.background.clone(); S.scene.background.copy(S.sky0).lerp(new THREE.Color(...K[2]), Math.min(1, Math.max(0, (f - K[0]) / (K[1] - K[0])))); }
   act(S, f, t);
   const wing = ph => .5 + .5 * Math.sin((t + 1) * 1.15 + ph);
   for (const [m, ph] of S.flaps) m.morphTargetInfluences[0] = wing(ph);

@@ -1,0 +1,16 @@
+{
+ "cues": [
+  {
+   "id": "snap",
+   "time": 4.5,
+   "at": [
+    "S1",
+    135
+   ],
+   "query": "snap bite",
+   "max_s": 0.5,
+   "note": "SNAP, the bite",
+   "gain": 4.5
+  }
+ ]
+}

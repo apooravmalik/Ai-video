@@ -214,6 +214,14 @@ MODELS = {
         (0, 0, 0.8),
         122,
     ),
+    "cobra": (
+        "characters",
+        M.cobra,
+        "The nagin (Indian cobra), 3.9 tall, body raised from a coil. No eyelids on purpose: never add a blink. Bend: COBRA_body, neck1, neck2 and head pivots (x positive = forward). Hood: COBRA_hood_pivot scale (0.4, 0.9, 1) closed, 1 open. The specs mark is on the back of the hood: turn COBRA_body_pivot z 180. Tongue: COBRA_tongue_pivot scale y 0.01 in, 1 out.",
+        (-2.0, -11, 3.0),
+        (0, 0, 1.95),
+        88,
+    ),
     "samosa": (
         "props",
         M.samosa,
@@ -308,6 +316,8 @@ def build(name, spec=None):
         lib.sloth_expression(lib.Model(root, parts), "sleepy")
     if name == "crow":
         lib.crow_expression(lib.Model(root, parts), "cool")
+    if name == "cobra":  # stored with the hood open, so the picture shows it
+        lib.Model(root, parts)["COBRA_hood_pivot"].scale = (1, 1, 1)
     if name == "driver_v2":
         lib.driver_expression(lib.Model(root, parts), "panic")
     # a lit camera view, kept outside the model's collection, so the file opens looking right

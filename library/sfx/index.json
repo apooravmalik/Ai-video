@@ -192,5 +192,95 @@
     "source": "https://freesound.org/people/steenish/sounds/528962",
     "url": "https://cdn.freesound.org/previews/528/528962_11720698-hq.mp3",
     "seconds": 0.42
+  },
+  {
+    "id": "ae17397e",
+    "file": "hiss_snake_ae17397e.mp3",
+    "tags": [
+      "hiss",
+      "snake"
+    ],
+    "episodes": [
+      "ep11_zeher_vs_aankhein"
+    ],
+    "title": "Angry snake hissing. OWI.wav",
+    "creator": "JesterWhoo",
+    "license": "cc0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://freesound.org/people/JesterWhoo/sounds/706977",
+    "url": "https://cdn.freesound.org/previews/706/706977_14781925-hq.mp3",
+    "seconds": 10.0
+  },
+  {
+    "id": "74af6cc9",
+    "file": "record_scratch_74af6cc9.mp3",
+    "tags": [
+      "record",
+      "scratch"
+    ],
+    "episodes": [
+      "ep11_zeher_vs_aankhein"
+    ],
+    "title": "Record Scratch #2",
+    "creator": "musicvision31",
+    "license": "cc0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://freesound.org/people/musicvision31/sounds/431773",
+    "url": "https://cdn.freesound.org/previews/431/431773_817038-hq.mp3",
+    "seconds": 1.88
+  },
+  {
+    "id": "9e065251",
+    "file": "cloth_whoosh_9e065251.mp3",
+    "tags": [
+      "cloth",
+      "whoosh"
+    ],
+    "episodes": [
+      "ep11_zeher_vs_aankhein"
+    ],
+    "title": "swipes and whooshes tshirt fast and short swings stereo ORTF 8040.wav",
+    "creator": "Soundholder",
+    "license": "by",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://freesound.org/people/Soundholder/sounds/425856",
+    "url": "https://cdn.freesound.org/previews/425/425856_4421503-hq.mp3",
+    "seconds": 15.98
+  },
+  {
+    "id": "e4f69e06",
+    "file": "dramatic_sting_e4f69e06.mp3",
+    "tags": [
+      "dramatic",
+      "sting"
+    ],
+    "episodes": [
+      "ep11_zeher_vs_aankhein"
+    ],
+    "title": "Dramatic2.wav",
+    "creator": "digifishmusic",
+    "license": "by",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://freesound.org/people/digifishmusic/sounds/76058",
+    "url": "https://cdn.freesound.org/previews/76/76058_29541-hq.mp3",
+    "seconds": 3.25
+  },
+  {
+    "id": "a8da6923",
+    "file": "bite_snap_a8da6923.mp3",
+    "tags": [
+      "bite",
+      "snap"
+    ],
+    "episodes": [
+      "ep11_zeher_vs_aankhein"
+    ],
+    "title": "Crunchy Bite",
+    "creator": "Clearwavsound",
+    "license": "by",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://freesound.org/people/Clearwavsound/sounds/524607",
+    "url": "https://cdn.freesound.org/previews/524/524607_11502151-hq.mp3",
+    "seconds": 0.7
   }
 ]

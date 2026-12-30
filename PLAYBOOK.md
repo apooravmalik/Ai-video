@@ -538,6 +538,7 @@ Then click the link in the email, copy `.env.example` to `.env` and put in the `
 |---|---|
 | `also` | More search words, used if the first find too few |
 | `gain`, `fade` | Level (1 is normal), and seconds of fade at the end |
+| `skip`, `swell` | Seconds to leave out at the start of a long sound, and seconds of fade in |
 | `speed`, `pitch`, `repeat` | Faster at the same pitch; higher or lower; play again after these seconds |
 | `cut_others` | Seconds with no music or other effects, from this cue |
 | `quiet` | `[before, after]`: silence around the sound |

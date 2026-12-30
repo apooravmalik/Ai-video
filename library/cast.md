@@ -8,6 +8,7 @@ One voice per character, so they sound the same in every episode. The maker choo
 |---|---|---|---|
 | Narrator | `narr` | Charon | curious, quick, like sharing a crazy fact with a friend |
 | Guttu | `guttu` | Algenib | smug, lazy, overconfident fake expert, slightly nasal |
+| Guttu in love (Episode 11) | `guttu` | Algenib | extremely slow, lazy and smooth, dreamily in love, stretching the vowels like a sleepy romantic film hero, soft and warm, slightly nasal |
 | Auto driver (model: `driver_v2`) | `driver` | Fenrir | panicking auto driver, high-pitched, shouting |
 | Auto driver as the desi farmer (Episode 6, "Gayi bhains paani mein!") | `driver` | Sadachbia | funny desi village farmer, thick rural Haryanvi accent, wailing loudly in comic despair, voice cracking, dragging out the last word |
 | Slowmato's sloth (Episode 9) | `sloth` | Enceladus | deep, sleepy, very sweet, extremely slow, like a sloth who just woke up |

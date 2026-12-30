@@ -74,7 +74,7 @@ def cue_sounds(ep, n):
         if not pick:
             print(f"  no sound picked for cue {c['id']}")
             continue
-        y = load(files[pick])
+        y = load(files[pick])[int(c.get("skip", 0) * SR) :]  # "skip": seconds to leave out at the start of a long sound
         y = y[np.argmax(np.abs(y) > 0.05 * np.abs(y).max()) :]  # no silence at the start
         if c.get("speed", 1) != 1:
             y = faster(y, c["speed"])
@@ -82,6 +82,8 @@ def cue_sounds(ep, n):
         # even loudness: the loudest 50 ms of every effect lands on the same level, well under the voices
         w = min(len(y), SR // 20)
         y = y * (0.09 * c.get("gain", 1) / max(np.sqrt(np.convolve(y**2, np.ones(w) / w, "valid").max()), 1e-6))
+        k = min(len(y), int(c.get("swell", 0) * SR))
+        y[:k] *= np.linspace(0, 1, k)  # "swell": seconds to fade in
         k = min(len(y), int(c.get("fade", 0.15) * SR))
         y[len(y) - k :] *= np.linspace(1, 0, k)
         for delay, pitch in zip(c.get("repeat", [0]), c.get("pitch", [1] * len(c.get("repeat", [0])))):

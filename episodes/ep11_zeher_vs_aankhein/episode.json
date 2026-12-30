@@ -1,0 +1,427 @@
+{
+ "title": "Zeher vs Aankhein",
+ "fps": 30,
+ "safe_zone": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Ek boond",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     66,
+     75
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": []
+   }
+  },
+  {
+   "id": "S2",
+   "name": "2. Rising",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     62,
+     72
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": []
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. Teri aankhein",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     46,
+     26
+    ],
+    [
+     56,
+     34
+    ],
+    [
+     63,
+     41
+    ],
+    [
+     172,
+     130
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": []
+   }
+  },
+  {
+   "id": "S4",
+   "name": "4. Stare",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "acting": {}
+  },
+  {
+   "id": "S5",
+   "name": "5. Pyaar hai",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     28,
+     28
+    ],
+    [
+     110,
+     88
+    ],
+    [
+     132,
+     112
+    ],
+    [
+     158,
+     136
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": []
+   }
+  },
+  {
+   "id": "S6",
+   "name": "6. Palkein",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     40,
+     48
+    ],
+    [
+     62,
+     66
+    ],
+    [
+     72,
+     78
+    ],
+    [
+     100,
+     112
+    ]
+   ],
+   "acting": {},
+   "studio": true
+  },
+  {
+   "id": "S7",
+   "name": "7. Snap",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     84,
+     48
+    ],
+    [
+     98,
+     62
+    ],
+    [
+     108,
+     72
+    ],
+    [
+     128,
+     100
+    ],
+    [
+     145,
+     117
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "blink": [],
+    "shake": [
+     [
+      112,
+      117,
+      0.12
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "name": "8. Sharma gayi",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     110,
+     110
+    ]
+   ],
+   "acting": {},
+   "sky": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "lines": {
+  "n01": {
+   "who": "narr",
+   "height": 0.62,
+   "shot": "S1",
+   "at": 3,
+   "speed": 1.13,
+   "file": "voice/01.wav",
+   "text": "Kya aapko pata hai, kuch saanpon ke zeher ki ek boond bhi jaanleva ho sakti hai?",
+   "captions": [
+    [
+     0.0,
+     "Kya aapko"
+    ],
+    [
+     0.3,
+     "pata hai,"
+    ],
+    [
+     0.82,
+     "*kuch* saanpon ke"
+    ],
+    [
+     1.66,
+     "zeher ki"
+    ],
+    [
+     2.31,
+     "*ek boond* bhi"
+    ],
+    [
+     3.18,
+     "*jaanleva*"
+    ],
+    [
+     3.64,
+     "ho sakti hai?"
+    ],
+    [
+     4.34,
+     null
+    ]
+   ]
+  },
+  "g02": {
+   "who": "guttu",
+   "height": 0.62,
+   "shot": "S3",
+   "at": 20,
+   "file": "voice/02.wav",
+   "text": "Par... teri aankhon se... zyada nahi.",
+   "captions": [
+    [
+     0.05,
+     "Par..."
+    ],
+    [
+     1.04,
+     "teri"
+    ],
+    [
+     1.83,
+     "*aankhon* se..."
+    ],
+    [
+     3.49,
+     "zyada nahi."
+    ],
+    [
+     4.9,
+     null
+    ]
+   ]
+  },
+  "g03": {
+   "who": "guttu",
+   "height": 0.62,
+   "shot": "S5",
+   "at": 8,
+   "file": "voice/03.wav",
+   "text": "Dekha? Palak tak nahi jhapki. Pyaar hai.",
+   "captions": [
+    [
+     0.05,
+     "Dekha?"
+    ],
+    [
+     1.53,
+     "Palak tak"
+    ],
+    [
+     2.11,
+     "*nahi jhapki.*"
+    ],
+    [
+     3.86,
+     "*Pyaar* hai."
+    ],
+    [
+     4.75,
+     null
+    ]
+   ]
+  },
+  "n04": {
+   "who": "narr",
+   "height": 0.62,
+   "shot": "S6",
+   "at": 16,
+   "speed": 1.13,
+   "file": "voice/04.wav",
+   "text": "Saanp palak jhapka hi nahi sakte. Unki palkein hoti hi nahi.",
+   "captions": [
+    [
+     0.02,
+     "Saanp palak"
+    ],
+    [
+     0.49,
+     "jhapka hi"
+    ],
+    [
+     0.95,
+     "*nahi sakte.*"
+    ],
+    [
+     1.77,
+     "Unki *palkein*"
+    ],
+    [
+     2.25,
+     "hoti hi nahi."
+    ],
+    [
+     2.96,
+     null
+    ]
+   ]
+  },
+  "g05": {
+   "who": "guttu",
+   "height": 0.62,
+   "shot": "S7",
+   "at": 10,
+   "file": "voice/05.wav",
+   "text": "Main ek... expert hoon.",
+   "captions": [
+    [
+     0.0,
+     "Main ek..."
+    ],
+    [
+     1.95,
+     "*expert* hoon."
+    ],
+    [
+     3.28,
+     null
+    ]
+   ]
+  },
+  "g06": {
+   "who": "guttu",
+   "height": 0.27,
+   "shot": "S8",
+   "at": 44,
+   "file": "voice/06.wav",
+   "text": "Sharma gayi.",
+   "captions": [
+    [
+     0.0,
+     "*Sharma* gayi."
+    ],
+    [
+     1.96,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "tracks": [
+   {
+    "sound": "romantic",
+    "from": [
+     "S3",
+     0
+    ],
+    "to": [
+     "S6",
+     0
+    ],
+    "gain": 1.5,
+    "duck": 0.45
+   }
+  ]
+ },
+ "sounds": []
+}

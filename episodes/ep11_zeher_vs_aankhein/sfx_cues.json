@@ -1,0 +1,7 @@
+{"cues": [
+  {"id": "hiss", "time": 2.3, "at": ["S2", 4], "query": "snake hiss", "max_s": 2.0, "skip": 3.9, "swell": 0.5, "note": "soft, as she rises", "gain": 0.9, "fade": 0.5},
+  {"id": "scratch", "time": 17, "at": ["S6", 0], "query": "record scratch", "max_s": 0.8, "note": "stops the romantic tune", "gain": 2.2, "cut_others": 0.55},
+  {"id": "hood", "time": 24, "at": ["S7", 60], "query": "cloth whoosh", "max_s": 0.6, "note": "hood opens", "gain": 1.6},
+  {"id": "danger", "time": 24, "at": ["S7", 58], "query": "dramatic sting", "max_s": 3.0, "note": "horror sound, she turns on him", "gain": 2.4, "cut_at": ["S7", 115]},
+  {"id": "snap", "time": 25.5, "at": ["S7", 115], "query": "snap bite", "max_s": 0.5, "note": "SNAP, then silence", "gain": 4.5, "quiet": [0, 1.4]}
+]}

@@ -357,7 +357,7 @@ def S1_take():
         key(q, 1, loc=(-0.25, -0.6, 2.1), rot=(0, R(a), 0), sc=0.001), key(q, BITE, loc=(-0.25, -0.6, 2.1), rot=(0, R(a), 0), sc=0.001)
         key(q, BITE + 4, loc=((x - 0.25) / 2, -0.8, (z + 2.1) / 2 + 0.3), rot=(R(-20), R(a / 2), 0), sc=0.32)
         key(q, BITE + 13, loc=(x, -1.0, z), rot=(R(-35), R(24), R(la / 2)), sc=0.32)
-        key(q, BITE + 32 + 4 * n, loc=((-2.35, 0.15)[n], -1.3, 1.5), rot=(R(-55), R(-26), R(la * 0.7)), sc=0.32)
+        key(q, BITE + 32 + 4 * n, loc=((-2.35, -1.25)[n], -1.3, 1.5), rot=(R(-55), R(-26), R(la * 0.7)), sc=0.32)
         key(q, BITE + 52 + 6 * n, loc=(lx, ly, 0.05), rot=(R(-90), 0, R(la)), sc=0.32), key(q, 474, loc=(lx, ly, 0.05), rot=(R(-90), 0, R(la)), sc=0.32)
     # the plaster pops on
     skin, pad = mat("Plaster", (0.98, 0.66, 0.42), 0.7), mat("Plaster pad", (1.0, 0.84, 0.66), 0.8)

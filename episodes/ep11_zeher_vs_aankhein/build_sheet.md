@@ -2,7 +2,7 @@
 
 # Build sheet: Zeher vs Aankhein
 
-**Status:** build sheet approved 2026-12-30. Cobra built, all 8 shots animated. Voices, sounds and music are in. Next: the maker's OK on the preview, then export. Final timing is in episode.json.
+**Status:** build sheet approved 2026-12-30. Cobra built, all 8 shots animated. Voices, sounds and music are in. Preview approved and exported on 2026-12-30: zeher_vs_aankhein.mp4. Final timing is in episode.json.
 
 9:16, 30 fps, about 20 to 22 seconds. Frames are source frames inside each shot.
 
@@ -60,7 +60,3 @@ One new model. Everything else is reused or a simple shape.
 - Hiss: Angry snake hissing. Scratch: Record Scratch #2. Hood: T-shirt swipes. Horror sound as she turns on him: Dramatic2. SNAP: Crunchy Bite. Then silence.
 - Guttu's voice: smoother, slower, lazily in love (see voice_list.md). Long silences inside clips are trimmed by studio/lines.py; originals are in voice/raw/.
 - n01 runs over S1 and S2 on purpose, so ignore the "FIX: line n01" message.
-
-## Still open
-
-- The maker's OK on the preview with sound, then `film` and `finish`.

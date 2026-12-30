@@ -1,6 +1,6 @@
 # Build sheet: Teri Aankhein
 
-**Status:** approved and exported on 2026-12-30 as teri_aankhein.mp4. The video has someone else's music in it, so it is not in the repository. One single take. A flirt video, not a facts video.
+**Status:** approved and exported on 2026-12-30. `teri_aankhein_no_song.mp4` is the reel without the end song: the song belongs to someone else, so neither it nor the version with it is in this public repository. To rebuild with the song, put it at `sounds/end_music.wav`. One single take. A flirt video, not a facts video.
 
 9:16, 30 fps, 14.7 seconds. No new models. One shot (S1), no cuts. Frames:
 

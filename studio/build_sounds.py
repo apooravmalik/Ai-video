@@ -306,8 +306,10 @@ def skid(d=1.7):
     return lp(x * flutter, 6500) * np.interp(t, [0, 0.03, d - 0.3, d], [0, 1, 0.9, 0])
 
 
-def rock(bars=8, bpm=156):
-    """A heavy rock riff: two distorted guitars, bass and drums. Starts on a crash and loops."""
+def rock(bars=8, bpm=156, tune=0, drive=14, double=False):
+    """A heavy rock riff: two distorted guitars, bass and drums. Starts on a crash and loops.
+
+    tune: semitones lower. drive: distortion. double: double-kick drums and a crash every bar, for the loudest moments."""
     beat = 60 / bpm
     n = int(SR * beat * 4 * bars)
     out = np.zeros(n)
@@ -339,14 +341,14 @@ def rock(bars=8, bpm=156):
         g = np.zeros(n)
         for bar in range(bars):
             for t, d, note, mute in (b if bar % 2 else a):
-                add(chord(40 + note, d * beat / 2 * 0.97, mute, 10 * bar + int(t * 2) + 500 * side), (bar * 4 + t / 2) * beat + 0.007 * side, 1.0, g)
-        g = np.tanh(14 * bp(g, 110, 3800))
+                add(chord(40 - tune + note, d * beat / 2 * 0.97, mute, 10 * bar + int(t * 2) + 500 * side), (bar * 4 + t / 2) * beat + 0.007 * side, 1.0, g)
+        g = np.tanh(drive * bp(g, 110 if not tune else 75, 3800))
         out += lp(bp(g, 90, 4200), 4300) * 0.42
     bass = np.zeros(n)
     for bar in range(bars):
         for t, d, note, mute in (b if bar % 2 else a):
             q = tm(d * beat / 2 * 0.95)
-            f = hz(28 + note)
+            f = hz(28 - tune + note)
             add((np.sin(2 * np.pi * f * q) + 0.5 * np.sin(4 * np.pi * f * q) + 0.25 * np.sin(6 * np.pi * f * q)) * np.exp(-q * 2), (bar * 4 + t / 2) * beat, 1, bass)
     out += np.tanh(bass * 1.5) * 0.4
     q = tm(0.22)
@@ -363,9 +365,12 @@ def rock(bars=8, bpm=156):
             add(hat, t, 0.5 if e % 2 else 0.8)
             if e in (0, 3, 4, 7) if bar % 2 else e in (0, 3, 5):
                 add(kick, t, 1.25)
+            if double:
+                add(kick, t, 0.7)
+                add(kick, t + beat / 4, 0.85)
             if e in (2, 6):
-                add(snare, t, 1.05)
-        if bar % 4 == 0:
+                add(snare, t, 1.05 if not double else 1.5)
+        if bar % 4 == 0 or double:
             add(cym, bar * 4 * beat, 0.75)
     x = np.tanh(out * 0.9)
     return x / np.sqrt(np.mean(x**2)) * 0.2
@@ -479,6 +484,7 @@ SOUNDS = dict(
     skid=skid,
     skid_short=lambda: skid(0.6),
     rock=rock,
+    rock_heavy=lambda: rock(8, 178, 4, 30, True),
 )
 if __name__ == "__main__":
     import sys

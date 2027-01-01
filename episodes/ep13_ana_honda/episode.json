@@ -1,0 +1,976 @@
+{
+ "title": "Ana-Honda",
+ "fps": 30,
+ "reel_safe": true,
+ "shots": [
+  {
+   "id": "S1",
+   "name": "1. Dinner",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     94,
+     94
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      11,
+      20,
+      0.1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "name": "2. Expert",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     150,
+     150
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "blink": [
+     44,
+     130
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "name": "3. Store",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     104,
+     104
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      3,
+      12,
+      0.08
+     ]
+    ]
+   },
+   "studio": true
+  },
+  {
+   "id": "S4",
+   "name": "4. Super slow",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     116,
+     116
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    }
+   },
+   "studio": true
+  },
+  {
+   "id": "S5",
+   "name": "5. Do tyre",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     98,
+     98
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      76,
+      98,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "name": "6. Ana-Honda",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     90,
+     90
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      17,
+      28,
+      0.1
+     ],
+     [
+      42,
+      90,
+      0.07
+     ]
+    ],
+    "hits": [
+     [
+      34,
+      0.12
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "name": "7. Vroom",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     68,
+     68
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      4,
+      62,
+      0.09
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S7B",
+   "name": "7B. Phat phat",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     70,
+     70
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "shake": [
+     [
+      6,
+      13,
+      0.22
+     ],
+     [
+      18,
+      30,
+      0.24
+     ],
+     [
+      34,
+      48,
+      0.28
+     ],
+     [
+      54,
+      68,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "name": "8. Kitna deti hai",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     76,
+     76
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.3
+    },
+    "blink": [
+     32,
+     60
+    ],
+    "shake": [
+     [
+      13,
+      22,
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "name": "9. Teen mahine",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     92
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.9
+    },
+    "blink": [
+     30,
+     64
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "name": "10. Tanki full",
+   "timing": [
+    [
+     0,
+     0
+    ],
+    [
+     118,
+     118
+    ]
+   ],
+   "acting": {
+    "mood": "smug",
+    "waving": 0.001,
+    "close": {
+     "driver": 2.3
+    },
+    "blink": [
+     60
+    ],
+    "shake": [
+     [
+      11,
+      22,
+      0.14
+     ]
+    ]
+   }
+  }
+ ],
+ "lines": {
+  "n01": {
+   "file": "voice/01.wav",
+   "who": "narr",
+   "shot": "S1",
+   "at": 5,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Agar *anaconda*"
+    ],
+    [
+     0.75,
+     "aaj +dinner+ kare,"
+    ],
+    [
+     1.65,
+     "toh agla dinner..."
+    ],
+    [
+     2.5,
+     "*kab* karegi?"
+    ],
+    [
+     3.25,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "g02": {
+   "file": "voice/02.wav",
+   "who": "guttu",
+   "shot": "S2",
+   "at": 10,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*Salary*"
+    ],
+    [
+     0.75,
+     "aane ke baad."
+    ],
+    [
+     1.9,
+     null
+    ]
+   ]
+  },
+  "g03": {
+   "file": "voice/03.wav",
+   "who": "guttu",
+   "shot": "S2",
+   "at": 78,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Main ek"
+    ],
+    [
+     0.9,
+     "*expert* hoon."
+    ],
+    [
+     2.2,
+     null
+    ]
+   ]
+  },
+  "n04": {
+   "file": "voice/04.wav",
+   "who": "narr",
+   "shot": "S3",
+   "at": 3,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*NAHI!*"
+    ],
+    [
+     0.6,
+     "Ek bada shikaar,"
+    ],
+    [
+     1.5,
+     "aur +mahino+ ka"
+    ],
+    [
+     2.15,
+     "khaana andar"
+    ],
+    [
+     2.75,
+     "*STORE!*"
+    ],
+    [
+     3.7,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n05": {
+   "file": "voice/05.wav",
+   "who": "narr",
+   "shot": "S4",
+   "at": 4,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Uska metabolism"
+    ],
+    [
+     0.95,
+     "hai *super*"
+    ],
+    [
+     1.45,
+     "*sloooow.*"
+    ],
+    [
+     2.1,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n06": {
+   "file": "voice/06.wav",
+   "who": "narr",
+   "shot": "S4",
+   "at": 60,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Ek baar +tanki full,+"
+    ],
+    [
+     1.05,
+     "toh *mahino*"
+    ],
+    [
+     1.6,
+     "chal jaaye!"
+    ],
+    [
+     2.15,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n07": {
+   "file": "voice/07.wav",
+   "who": "narr",
+   "shot": "S5",
+   "at": 3,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Toh agar anaconda"
+    ],
+    [
+     1.1,
+     "*do tyre*"
+    ],
+    [
+     1.75,
+     "nigal le,"
+    ],
+    [
+     2.4,
+     "toh ban jaayegi..."
+    ],
+    [
+     3.5,
+     null
+    ]
+   ],
+   "speed": 1.13
+  },
+  "n08": {
+   "file": "voice/08.wav",
+   "who": "narr",
+   "shot": "S6",
+   "at": 6,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*ANA*"
+    ],
+    [
+     0.6,
+     "*HONDA!*"
+    ],
+    [
+     1.1,
+     "*HONDAAA!*"
+    ],
+    [
+     1.55,
+     "*HONDAAAAA!*"
+    ],
+    [
+     2.9,
+     null
+    ]
+   ],
+   "speed": 1.13,
+   "size": 138
+  },
+  "a09": {
+   "file": "voice/09.wav",
+   "who": "anaconda",
+   "shot": "S7",
+   "at": 0,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*VROOM!*"
+    ],
+    [
+     0.34,
+     "*VROOM!*"
+    ],
+    [
+     0.68,
+     "*VROOOM!*"
+    ],
+    [
+     1.1,
+     "*VROOOOOM!*"
+    ],
+    [
+     2.1,
+     null
+    ]
+   ],
+   "size": 150,
+   "gain": 1.7
+  },
+  "a13": {
+   "file": "voice/13.wav",
+   "who": "anaconda",
+   "shot": "S7B",
+   "at": 6,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "*PHAT!*"
+    ],
+    [
+     0.4,
+     "*PHAT-PHAT!*"
+    ],
+    [
+     0.93,
+     "*PHAT-PHAT-PHAT!*"
+    ],
+    [
+     1.6,
+     "*PHATAAAK!*"
+    ],
+    [
+     2.1,
+     null
+    ]
+   ],
+   "size": 150,
+   "gain": 1.7
+  },
+  "d10": {
+   "file": "voice/10.wav",
+   "who": "driver",
+   "shot": "S8",
+   "at": 26,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Bhai,"
+    ],
+    [
+     0.45,
+     "*kitna* deti hai?"
+    ],
+    [
+     1.5,
+     null
+    ]
+   ]
+  },
+  "g11": {
+   "file": "voice/11.wav",
+   "who": "guttu",
+   "shot": "S9",
+   "at": 8,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Ek dinner mein..."
+    ],
+    [
+     1.3,
+     "*teen mahine.*"
+    ],
+    [
+     2.5,
+     null
+    ]
+   ]
+  },
+  "g12": {
+   "file": "voice/12.wav",
+   "who": "guttu",
+   "shot": "S10",
+   "at": 44,
+   "height": 0.66,
+   "captions": [
+    [
+     0,
+     "Tanki"
+    ],
+    [
+     0.45,
+     "*full.*"
+    ],
+    [
+     1.2,
+     null
+    ]
+   ]
+  }
+ },
+ "sound_words": [],
+ "music": {
+  "tracks": [
+   {
+    "sound": "rock_heavy",
+    "from": [
+     "S6",
+     6
+    ],
+    "to": [
+     "S8",
+     13
+    ],
+    "gain": 5.2,
+    "duck": 0.22
+   }
+  ]
+ },
+ "sounds": [
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S1",
+    5
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S1",
+    13
+   ],
+   "gain": 1.1,
+   "pitch": 0.8
+  },
+  {
+   "sound": "puff",
+   "at": [
+    "S1",
+    66
+   ],
+   "gain": 0.7
+  },
+  {
+   "sound": "pop",
+   "at": [
+    "S3",
+    12
+   ],
+   "every": [
+    10,
+    0.167
+   ],
+   "gain": 0.3,
+   "pitch": 1.3
+  },
+  {
+   "sound": "ding",
+   "at": [
+    "S3",
+    72
+   ],
+   "gain": 0.5
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S4",
+    58
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S4",
+    72
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "whoosh_short",
+   "at": [
+    "S4",
+    86
+   ],
+   "gain": 0.6
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S5",
+    23
+   ],
+   "gain": 0.95
+  },
+  {
+   "sound": "gulp",
+   "at": [
+    "S5",
+    51
+   ],
+   "gain": 0.95,
+   "pitch": 0.85
+  },
+  {
+   "sound": "rumble",
+   "at": [
+    "S5",
+    74
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "rev",
+   "at": [
+    "S6",
+    42
+   ],
+   "gain": 0.9
+  },
+  {
+   "sound": "boom",
+   "at": [
+    "S6",
+    6
+   ],
+   "gain": 1.3
+  },
+  {
+   "sound": "rev",
+   "at": [
+    "S6",
+    14
+   ],
+   "gain": 1.3,
+   "pitch": 0.8
+  },
+  {
+   "sound": "rev",
+   "at": [
+    "S6",
+    66
+   ],
+   "gain": 1.6
+  },
+  {
+   "sound": "rev_off",
+   "at": [
+    "S7",
+    0
+   ],
+   "gain": 1.6
+  },
+  {
+   "sound": "rev",
+   "at": [
+    "S7",
+    34
+   ],
+   "gain": 1.5,
+   "pitch": 1.15
+  },
+  {
+   "sound": "rev_off",
+   "at": [
+    "S7B",
+    0
+   ],
+   "gain": 1.0,
+   "pitch": 0.85
+  },
+  {
+   "sound": "backfire",
+   "at": [
+    "S7B",
+    6
+   ],
+   "gain": 1.35,
+   "pitch": 1.0
+  },
+  {
+   "sound": "backfire",
+   "at": [
+    "S7B",
+    18
+   ],
+   "gain": 1.35,
+   "pitch": 1.05
+  },
+  {
+   "sound": "backfire",
+   "at": [
+    "S7B",
+    24
+   ],
+   "gain": 1.35,
+   "pitch": 1.1
+  },
+  {
+   "sound": "backfire",
+   "at": [
+    "S7B",
+    34
+   ],
+   "gain": 1.35,
+   "pitch": 1.15
+  },
+  {
+   "sound": "backfire",
+   "at": [
+    "S7B",
+    38
+   ],
+   "gain": 1.35,
+   "pitch": 1.2
+  },
+  {
+   "sound": "backfire",
+   "at": [
+    "S7B",
+    42
+   ],
+   "gain": 1.35,
+   "pitch": 1.25
+  },
+  {
+   "sound": "backfire",
+   "at": [
+    "S7B",
+    54
+   ],
+   "gain": 1.9,
+   "pitch": 0.72
+  },
+  {
+   "sound": "boom",
+   "at": [
+    "S7B",
+    54
+   ],
+   "gain": 1.4
+  },
+  {
+   "sound": "rev_off",
+   "at": [
+    "S8",
+    0
+   ],
+   "gain": 1.0
+  },
+  {
+   "sound": "skid_short",
+   "at": [
+    "S8",
+    5
+   ],
+   "gain": 1.1
+  },
+  {
+   "sound": "whoosh",
+   "at": [
+    "S10",
+    5
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "lion_gulp",
+   "at": [
+    "S10",
+    11
+   ],
+   "gain": 1.2
+  },
+  {
+   "sound": "puff",
+   "at": [
+    "S10",
+    69
+   ],
+   "gain": 0.8
+  },
+  {
+   "sound": "whoosh_big",
+   "at": [
+    "S10",
+    102
+   ],
+   "gain": 0.8
+  }
+ ]
+}

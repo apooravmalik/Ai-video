@@ -214,6 +214,8 @@ MODELS = {
         (0, 0, 0.8),
         122,
     ),
+    "anaconda": ("characters", M.anaconda, "Ana, a green anaconda. Her body is a chain of links: pose her along any curve with slither() and slide() in lib.py, with lumps for swallowed things. Brows with ana_face(), eyes with ana_eyes(). No eyelids on purpose: never add a blink. Jaw: ANACONDA_mouth_pivot x, 1.0 is a gulp.", (-1.9, -11, 3.0), (0.1, 0, 1.15), 84),
+    "ana_bike": ("props", M.ana_bike, "Bike kit for Ana: wheels, forks, handlebar, seat, tank, exhaust. Faces +x. Lay Ana along models.ANA_BIKE_CURVE with slither(). Wheels turn about y.", (1.5, -13, 3.0), (-0.3, 0, 1.55), 78),
     "cobra": (
         "characters",
         M.cobra,

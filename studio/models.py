@@ -4677,3 +4677,153 @@ def cobra():
     ball("Cobra pollen", (0, 0, 0.03), (0.06, 0.06, 0.045), pollen, fl, seg=20)
     hd.scale = (0.4, 0.9, 1)
     return root
+
+
+# ---------- Ana-Honda: the anaconda and the bike kit ----------
+ANA_LINKS = 56
+
+
+def anaconda():
+    """Ana, a green anaconda. Her body is 56 overlapping links, posed along any curve with slither() in lib.py.
+
+    Head faces -y, about 1.1 wide. ANACONDA_mouth_pivot x positive opens the jaw (1.0 is a gulp). No eyelids: snakes have none.
+    Brows: ANACONDA_brow0 and brow1_pivot, z down and y tilt for bored or angry. ANACONDA_tongue_pivot scale y 0.01 in, 1 out.
+    ANACONDA_gaze0 and gaze1 turn the eyes.
+    """
+    green, belly = mat("Ana skin", (0.13, 0.33, 0.045), 0.36, coat=0.5), mat("Ana belly", (0.95, 0.74, 0.22), 0.5, coat=0.2)
+    line_, spot = mat("Ana belly line", (0.78, 0.53, 0.1), 0.55), mat("Ana spot", (0.018, 0.045, 0.018), 0.42, coat=0.4)
+    maw, tong = mat("Ana mouth", (0.6, 0.05, 0.1), 0.5, coat=0.4), mat("Ana tongue", (0.9, 0.12, 0.25), 0.4)
+    ivory, dark = mat("Ana tooth", (0.98, 0.96, 0.88), 0.2, coat=1), mat("Ana brow", (0.045, 0.14, 0.02), 0.45, coat=0.4)
+
+    root = empty("ANACONDA_root", (0, 0, 0))
+    seg = 40
+    for i in range(ANA_LINKS):
+        r = ana_radius(i)
+        half = 0.13
+        rings = [(-half - r * math.sin(a), r * math.cos(a)) for a in (1.45, 1.1, 0.75, 0.38)] + [(-half, r), (0, r), (half, r)] + [(half + r * math.sin(a), r * math.cos(a)) for a in (0.38, 0.75, 1.1, 1.45)]
+        rings = [(y, q * ana_radius(min(ANA_LINKS - 1, max(0, i - y / 0.18))) / r) for y, q in rings]  # taper along the link, so the tail is smooth
+        v = [(math.cos(a * math.tau / seg) * q, y, math.sin(a * math.tau / seg) * q) for y, q in rings for a in range(seg)]
+        f, mi = [], []
+        for k in range(len(rings) - 1):
+            for a in range(seg):
+                f.append((k * seg + a, (k + 1) * seg + a, (k + 1) * seg + (a + 1) % seg, k * seg + (a + 1) % seg))
+                low = abs((a + 0.5) / seg - 0.75) < 0.145
+                mi.append((2 if i % 2 else 1) if low else 0)
+        f += [tuple(range(seg)), tuple(reversed(range((len(rings) - 1) * seg, len(rings) * seg)))]
+        me = bpy.data.meshes.new(f"Ana link{i}")
+        me.from_pydata(v, [], f)
+        for m in (green, belly, line_):
+            me.materials.append(m)
+        me.polygons.foreach_set("material_index", mi + [0, 0])
+        o = bpy.data.objects.new(f"Ana link{i}", me)
+        bpy.context.collection.objects.link(o)
+        p = empty(f"ANACONDA_link{i}_pivot", (0, i * 0.18, r), root)
+        fin(o, f"Ana link{i}", None, p)
+        if r > 0.11 and i > 1:
+            if i % 3 == 0:  # two rows of big saddle spots on the back
+                s = 1 if i % 6 == 0 else -1
+                a = R(90 - s * 24)
+                ball("Ana spot", (math.cos(a) * r * 0.93, 0, math.sin(a) * r * 0.93), (r * 0.56, 0.2, r * 0.11), spot, p, (0, R(s * 24), 0), 24)
+            if i % 3 == 1:  # eye-shaped spots along both sides
+                for s in (-1, 1):
+                    ball("Ana side spot", (s * r * 0.95, 0, r * 0.14), (r * 0.1, 0.13, r * 0.3), spot, p, seg=20)
+                    ball("Ana side dot", (s * r * 1.0, 0, r * 0.14), (r * 0.08, 0.065, r * 0.15), belly, p, seg=16)
+
+    h = empty("ANACONDA_head_pivot", (0, -0.05, 0.36), root)
+    h.scale = (1.3,) * 3
+    clay("Ana head", [((0, 0.06, 0.10), (0.36, 0.38, 0.25)), ((0, -0.24, 0.10), (0.42, 0.40, 0.21)), ((0, -0.56, 0.07), (0.37, 0.34, 0.155)), ((0.26, -0.08, 0.06), (0.20, 0.32, 0.17)), ((-0.26, -0.08, 0.06), (0.20, 0.32, 0.17))], green, h, voxel=0.03, keep=0.5)
+    ball("Ana palate", (0, -0.42, -0.035), (0.33, 0.42, 0.06), maw, h)
+    for s in (-1, 1):
+        k = 0 if s < 0 else 1
+        ball("Ana nostril", (s * 0.13, -0.86, 0.13), (0.032, 0.022, 0.024), spot, h, seg=16)
+        eye("ANACONDA", k, h, (s * 0.235, -0.26, 0.33), 0.205, "cobra", angle=46)
+        b = empty(f"ANACONDA_brow{k}_pivot", (s * 0.235, -0.28, 0.50), h)
+        taper("Ana brow", [(-0.2, -0.05, -0.02), (-0.1, -0.13, 0.03), (0, -0.16, 0.045), (0.1, -0.13, 0.03), (0.2, -0.05, -0.02)], [0.035, 0.06, 0.068, 0.06, 0.035], dark, b)
+        ball("Ana cheek line", (s * 0.40, -0.14, 0.05), (0.055, 0.2, 0.04), spot, h, (0, 0, R(s * 12)), 20)
+        for q, y in enumerate((-0.78, -0.62, -0.44)):
+            x = s * (0.16 + 0.075 * q)
+            taper("Ana tooth", [(x, y, -0.03), (x, y, -0.09), (x * 0.98, y + 0.01, -0.13 + 0.015 * q)], [0.038, 0.028, 0.005], ivory, h)
+    deep = mat("Ana throat", (0.22, 0.01, 0.03), 0.6, coat=0.3)
+    ball("Ana throat", (0, -0.15, -0.055), (0.335, 0.24, 0.125), deep, h)
+    ball("Ana throat", (0, -0.05, -0.05), (0.32, 0.20, 0.20), deep, h)
+    j = empty("ANACONDA_mouth_pivot", (0, 0.04, -0.03), h)
+    ball("Ana throat", (0, -0.17, 0.0), (0.325, 0.22, 0.09), deep, j)
+    clay("Ana jaw", [((0, -0.14, -0.07), (0.38, 0.30, 0.10)), ((0, -0.42, -0.065), (0.37, 0.34, 0.085)), ((0, -0.66, -0.055), (0.28, 0.22, 0.07))], belly, j, voxel=0.03, keep=0.5)
+    ball("Ana mouth floor", (0, -0.46, 0.0), (0.30, 0.38, 0.035), maw, j)
+    tg = empty("ANACONDA_tongue_pivot", (0, -0.78, 0.0), j)
+    tube("Ana tongue", [(0, 0.05, 0), (0, -0.12, 0.012), (0, -0.28, 0.0), (0, -0.36, -0.03)], 0.03, tong, tg)
+    for s in (-1, 1):
+        taper("Ana tongue tip", [(0, -0.35, -0.028), (s * 0.03, -0.42, -0.05), (s * 0.085, -0.49, -0.05), (s * 0.12, -0.53, -0.03)], [0.028, 0.023, 0.014, 0.003], tong, tg)
+    tg.scale = (1, 0.01, 1)
+    import lib
+
+    bpy.context.view_layer.update()
+    lib.slither(lib.Model(root, [root, *root.children_recursive]), None, [(0.15, -0.55, 2.0), (0.1, 0.1, 1.75), (0, 0.35, 1.0), (-0.1, 0.1, 0.42), (-0.9, -0.35, 0.3), (-1.5, 0.5, 0.3), (-0.4, 1.3, 0.3), (1.2, 1.1, 0.3), (1.9, 0.1, 0.28), (1.2, -0.9, 0.2), (0.3, -1.25, 0.1)])
+    return root
+
+
+def ana_radius(i):
+    """Thickness of link i, from the neck (0) to the tail tip."""
+    t = i / (ANA_LINKS - 1)
+    return 0.30 + 0.05 * math.sin(math.pi * min(1, t * 1.6)) if t < 0.62 else 0.30 * max(0.1, (1 - ((t - 0.62) / 0.38) ** 1.5))
+
+
+# Ana's body on the bike, seen from the side: head first, in the x-z plane, nose to +x
+ANA_BIKE_CURVE = [(1.28, 0, 2.62), (1.0, 0, 2.3), (0.55, 0, 2.02), (0, 0, 1.92), (-0.7, 0, 1.86), (-1.4, 0, 1.95), (-1.86, 0, 1.72), (-1.55, 0, 1.36), (-0.9, 0, 1.28), (0, 0, 1.3), (0.62, 0, 1.18), (0.72, 0, 0.8), (0.3, 0, 0.6), (-0.5, 0, 0.58), (-1.2, 0, 0.5), (-2.1, 0, 0.56), (-2.75, 0, 0.85)]
+
+
+def ana_bike():
+    """Everything that turns Ana into a motorbike: wheels, forks, handlebar, seat, exhaust, lamp and plate. Faces +x, 4.4 long.
+
+    ABIKE_wheel_front_pivot and ABIKE_wheel_rear_pivot turn about y (positive rolls forward). ABIKE_trim_pivot holds the rest.
+    Ana's body follows M.ANA_BIKE_CURVE. Her seat is at (-0.75, 0, 2.28). Original design: no real brand on it.
+    """
+    chrome, red = mat("Abike chrome", (0.9, 0.91, 0.95), 0.1, 1), mat("Abike red", (0.85, 0.02, 0.03), 0.22, coat=0.9)
+    blk, lamp = mat("Abike black", (0.03, 0.03, 0.035), 0.6), mat("Abike lamp", (1, 0.93, 0.65), 0.1, emit=1.5)
+    wh, ink = mat("Abike plate", (0.98, 0.97, 0.92), 0.4), mat("Abike ink", (0.02, 0.02, 0.03), 0.5)
+    tail, hot = mat("Abike tail light", (1, 0.05, 0.03), 0.2, emit=1.2), mat("Abike pipe hole", (0.02, 0.02, 0.02), 0.9)
+    root = empty("ABIKE_root", (0, 0, 0))
+    rad, fx, rx = 0.80, 1.72, -1.72
+    for n, x in (("front", fx), ("rear", rx)):
+        p = empty(f"ABIKE_wheel_{n}_pivot", (x, 0, rad), root)
+        t = tyre()
+        t.name = f"Abike tyre {n}"
+        t.parent, t.rotation_euler, t.scale = p, (0, 0, R(90)), (rad / 0.424,) * 3
+    b = empty("ABIKE_trim_pivot", (0, 0, 0), root)
+    for s in (-1, 1):
+        y = s * 0.30
+        tube("Abike fork", [(fx, y, rad), (fx - 0.16, y, 1.3), (fx - 0.34, y, 1.85), (fx - 0.5, y * 0.9, 2.3)], 0.06, chrome, b)
+        tube("Abike swing arm", [(rx, y, rad), (rx + 0.5, y * 1.25, 0.86), (rx + 1.1, y * 1.3, 0.95)], 0.055, chrome, b)
+        cyl("Abike axle", (fx, y, rad), 0.1, 0.1, red, b, (R(90), 0, 0))
+        cyl("Abike axle", (rx, y, rad), 0.1, 0.1, red, b, (R(90), 0, 0))
+        tube("Abike bar", [(0.95, 0, 2.68), (0.92, s * 0.25, 2.8), (0.82, s * 0.5, 2.9), (0.68, s * 0.72, 2.84), (0.55, s * 0.86, 2.8)], 0.042, chrome, b)
+        cyl("Abike grip", (0.58, s * 0.83, 2.81), 0.068, 0.3, blk, b, (R(90), 0, R(s * 42)), 0.02)
+        tube("Abike mirror stem", [(0.82, s * 0.5, 2.9), (0.85, s * 0.6, 3.15), (0.82, s * 0.72, 3.3)], 0.022, chrome, b)
+        ball("Abike mirror", (0.82, s * 0.78, 3.38), (0.05, 0.17, 0.12), red, b)
+        tube("Abike exhaust", [(0.55, s * 0.36, 0.75), (-0.2, s * 0.44, 0.52), (-1.1, s * 0.46, 0.5), (-1.7, s * 0.46, 0.62)], 0.075, chrome, b)
+        cyl("Abike muffler", (-2.1, s * 0.46, 0.75), 0.115, 0.95, chrome, b, (0, R(-72), 0), 0.03, 0.15)
+        cyl("Abike muffler hole", (-2.56, s * 0.46, 0.898), 0.095, 0.04, hot, b, (0, R(-72), 0), 0)
+    me = bpy.data.meshes.new("Abike mudguard")
+    v, n = [], 22
+    for k in range(n + 1):
+        q = R(28 + 122 * k / n)
+        for y, d in ((-0.25, 0.90), (-0.17, 0.97), (0, 1.0), (0.17, 0.97), (0.25, 0.90)):
+            v.append((fx + math.cos(q) * d, y, rad + math.sin(q) * d))
+    me.from_pydata(v, [], [(k * 5 + w, k * 5 + w + 1, k * 5 + w + 6, k * 5 + w + 5) for k in range(n) for w in range(4)])
+    o = bpy.data.objects.new("Abike mudguard", me)
+    bpy.context.collection.objects.link(o)
+    fin(o, "Abike mudguard", red, b).modifiers.new("s", "SOLIDIFY").thickness = 0.05
+    bpy.context.view_layer.update()
+    pill = ball("Abike seat", (-0.85, 0, 2.2), (0.78, 0.36, 0.13), blk, b, (0, R(4), 0))
+    ball("Abike seat hump", (-1.55, 0, 2.3), (0.3, 0.33, 0.17), red, b)
+    ball("Abike tank", (0.18, 0, 2.18), (0.56, 0.42, 0.25), red, b, (0, R(-10), 0))
+    cyl("Abike tank cap", (0.18, 0, 2.44), 0.11, 0.05, chrome, b, (0, R(-10), 0))
+    ball("Abike tail light", (-2.0, 0, 2.02), (0.08, 0.2, 0.08), tail, b)
+    box("Abike plate", (-2.18, 0, 1.55), (0.05, 0.66, 0.26), wh, b, bev=0.02)
+    for s in (-1, 1):
+        box("Abike side plate", (-0.15, s * 0.40, 1.58), (1.0, 0.05, 0.3), wh, b, bev=0.022)
+        txt("Abike text", "ANA", (-0.15, s * 0.432, 1.58), 0.3, ink, b, (R(90), 0, 0 if s < 0 else R(180)), ex=0.004, bev=0)
+    for s in (-1, 1):
+        cyl("Abike engine fin", (0.2, s * 0.3, 0.95), 0.27, 0.16, chrome, b, (R(90), 0, 0), 0.04)
+        cyl("Abike engine cap", (0.2, s * 0.4, 0.95), 0.15, 0.06, red, b, (R(90), 0, 0), 0.02)
+    return root

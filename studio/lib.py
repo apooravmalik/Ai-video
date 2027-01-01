@@ -658,6 +658,113 @@ def count(counter, start, end, f0, f1):
         key(p, f1 + i * 3, rot=at(b, turn))
 
 
+# ---------- Ana the anaconda ----------
+def _path(pts, n=400):
+    """Even samples along a smooth curve through pts (head first)."""
+    P = [Vector(p) for p in pts]
+    P = [P[0] * 2 - P[1], *P, P[-1] * 2 - P[-2]]
+    out = []
+    for i in range(1, len(P) - 2):
+        a, b, c, d = P[i - 1 : i + 3]
+        for k in range(24):
+            t = k / 24
+            out.append(0.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t**3))
+    out.append(P[-2])
+    d = [0]
+    for a, b in zip(out, out[1:]):
+        d.append(d[-1] + (b - a).length)
+    res, j = [], 0
+    for i in range(n + 1):
+        s = d[-1] * i / n
+        while j < len(d) - 2 and d[j + 1] < s:
+            j += 1
+        k = (s - d[j]) / max(1e-9, d[j + 1] - d[j])
+        res.append(out[j].lerp(out[j + 1], min(1, k)))
+    return res, d[-1]
+
+
+def slither(a, frame, pts, look=None, lumps=(), up=None, head=True, fat=1.0):
+    """Lay Ana's body along the points, head first. frame=None only poses her, a number also sets keys.
+
+    look: direction her face points (default: along the body). lumps: [(place 0-1 from head to tail, size, width)] for swallowed things.
+    up: her "up" at the tail, default z. head=False leaves the head alone.
+    """
+    S, L = _path(pts)
+    links = sorted((o for o in a.parts if re.match(r"ANACONDA_link\d+_pivot", o.name)), key=lambda o: int(re.search(r"\d+", o.name)[0]))
+    n = len(links)
+    stretch = L / (n * 0.18)
+    k0 = 400 * 0.36 / L   # the neck starts a little behind the head, so it never shows in her open mouth
+    u = Vector(up or (0, 0, 1))
+    for i in reversed(range(n)):
+        k = int(k0 + (400 - k0) * i / (n - 1))
+        t = (S[max(0, k - 5)] - S[min(400, k + 5)]).normalized()   # towards the head
+        u = (u - t * u.dot(t)).normalized()
+        q = Matrix((u.cross(t) * -1, t, u)).transposed().to_euler()
+        g = fat * (1 + sum(z * math.exp(-(((i / (n - 1)) - c) / w) ** 2) for c, z, w in lumps))
+        o = links[i]
+        sc = (g, max(1.0, stretch), g)
+        if frame is None:
+            o.location, o.rotation_euler, o.scale = S[k], q, sc
+        else:
+            key(o, frame, tuple(S[k]), tuple(q), sc)
+    if head:
+        t = Vector(look).normalized() if look else (S[0] - S[8]).normalized()
+        q = Matrix.Identity(3)
+        z = Vector((0, 0, 1)) if abs(t.z) < 0.97 else Vector((0, 1, 0))
+        x = (t * -1).cross(z).normalized()
+        q = Matrix((x, t * -1, x.cross(t * -1))).transposed().to_euler()
+        h = a["ANACONDA_head_pivot"]
+        if frame is None:
+            h.location, h.rotation_euler = S[0], q
+        else:
+            key(h, frame, tuple(S[0]), tuple(q))
+
+
+def slide(a, keys, looks=None, lumps=None, up=None, step=1, wave=0.0, fat=None):
+    """Move Ana through several poses: keys = [(frame, points)], all with the same number of points. Eases between them.
+
+    looks = [(frame, direction)]. lumps = function(frame) -> lumps list. wave: size of a small breathing ripple.
+    """
+    def ease(t):
+        return t * t * (3 - 2 * t)
+
+    def between(ks, f):
+        if f <= ks[0][0]:
+            return ks[0][1]
+        for (f0, a0), (f1, a1) in zip(ks, ks[1:]):
+            if f <= f1:
+                t = ease((f - f0) / (f1 - f0))
+                if isinstance(a0[0], (int, float)):
+                    return tuple(x + (y - x) * t for x, y in zip(a0, a1))
+                return [tuple(x + (y - x) * t for x, y in zip(p, q)) for p, q in zip(a0, a1)]
+        return ks[-1][1]
+
+    last = bpy.context.scene.frame_end
+    for f in [*range(1, last, step), last]:
+        p = between(keys, f)
+        if wave:
+            p = [(x, y, z + wave * math.sin(f * 0.16 - i * 0.9) * (1 if z > 0.6 else 0)) for i, (x, y, z) in enumerate(p)]
+        slither(a, f, p, between(looks, f) if looks else None, lumps(f) if lumps else (), up, fat=fat(f) if fat else 1.0)
+
+
+def ana_face(a, *keys):
+    """Ana's brows: (frame, mood). Moods: calm, bored, angry, shock."""
+    M_ = {"calm": (0.50, 0), "bored": (0.40, 0.02), "angry": (0.43, -0.42), "shock": (0.62, 0.2)}
+    for k, s in enumerate((-1, 1)):
+        b = a[f"ANACONDA_brow{k}_pivot"]
+        x, y, _ = b.location
+        for f, mood in keys:
+            z, t = M_[mood]
+            key(b, f, (x, y, z), (0, s * t * -1, 0))
+
+
+def ana_eyes(a, *keys):
+    """Turn both eyes: (frame, x, z), + is screen right and up when she faces us."""
+    for k in (0, 1):
+        for f, x, z in keys:
+            key(a[f"ANACONDA_gaze{k}"], f, rot=(-math.atan(z), 0, math.atan(x)))
+
+
 def studio_colour(studio, wall, lines):
     """Recolour the grid studio, e.g. wall=(0.55, 0.10, 0.16), lines=(1, 0.5, 0.4)."""
     m = studio["Studio floor"].data.materials[0]
